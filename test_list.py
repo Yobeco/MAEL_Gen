@@ -34,10 +34,10 @@ strings_to_obfus = (
     # "<frCA>El niño est fort ! À Managua.",
     # "Du maïs à Noël !",
     # "<es>« Qué lindo »",
-    "« C'est génial ! »",
-    "« C'est génial ! »#e",
-    "« C'est génial ! »#d",
-    # "<en>She says: “That's nice!”",       # Problème avec le "!" et le "?" si "”" --> font entendre "guilemets double"
+    # "« C'est génial ! »",
+    # "« C'est génial ! »#e",
+    # "« C'est génial ! »#d",
+    "<en>She says: “That's nice!”",       # /!\ Problème avec le "!" et le "?" si "”" --> font entendre "guilemets double"
     # "Elle dit : “C'est sympa ! C'est vrai.”",
     # "<ko>안녕하세요! 제 이름은... 입니다. 만나서 반갑습니다.",
     # "<ko>입니다. 만나서  반갑습니다.#e",

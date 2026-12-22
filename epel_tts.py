@@ -112,9 +112,9 @@ epel_tts_fr = {
     "\u0074": "t",                               # [t]
     "\u0075": "u",                               # [u]
     "\u0076": "v",                               # [v]
-    "\u0077": "double v",                        # [w]
+    # "\u0077": "double v",                        # [w]
     "\u0078": "x",                               # [x]
-    "\u0079": "i grec",                          # [y]
+    # "\u0079": "i grec",                          # [y]
     "\u007a": "z",                               # [z]
 
     # ==================================================================
@@ -703,7 +703,7 @@ epel_tts_en = {
     "\u201c": "open quotation mark",              # [“] double, opening
     "\u201d": "close quotation mark",             # [”] double, closing
     "\u2018": "open quotation mark",              # [‘] single, opening
-    "\u2019": "close quotation mark",             # [’] — comment. : same codepoint as the apostrophe; also closes single quotes
+    # "\u2019": "close quotation mark",             # [’] — comment. : same codepoint as the apostrophe; also closes single quotes
     "\u0022": "open quotation mark",              # ["] straight — comment. : opening or closing depending on context
     "\u00ab": "open quotation mark",              # [«] guillemets — comment. : used in some UK styles, same value
     "\u00bb": "close quotation mark",             # [»] — comment. : same value
@@ -1258,16 +1258,16 @@ epel_tts_de = {
     # Englische "…" werden zunehmend verwendet.
     # ==================================================================
     "\u201e": "anführungszeichen auf",           # [„] — comment. : deutsches öffnen, unten
-    "\u201c": "anführungszeichen auf",           # [“] — comment. : englisches öffnen, oben
-    "\u201c": "anführungszeichen auf",           # [“] — comment. : gleiches zeichen, siehe oben
+    "\u201c": "anführungszeichen zu",           # [“] — comment. : englisches öffnen, oben
+    # "\u201c": "anführungszeichen auf",           # [“] — comment. : gleiches zeichen, siehe oben
     "\u201d": "anführungszeichen zu",            # [”] — comment. : englisches schliessen, oben
-    "\u201e": "anführungszeichen auf",           # [„] — comment. : deutsches öffnen
+    # "\u201e": "anführungszeichen auf",           # [„] — comment. : deutsches öffnen
     "\u201f": "anführungszeichen zu",            # [‟] — comment. : selten
     "\u00bb": "anführungszeichen auf",           # [»] — comment. : französisches/deutsches innen-öffnen
     "\u00ab": "anführungszeichen zu",            # [«] — comment. : französisches/deutsches innen-schliessen
     "\u0022": "anführungszeichen",               # ["] — comment. : gerade, kontextabhängig auf/zu
-    "\u2018": "anführungszeichen auf",           # [‘] — comment. : einfaches öffnen
-    "\u2019": "anführungszeichen zu",            # [’] — comment. : einfaches schliessen, gleiches zeichen wie apostroph
+    "\u2018": "anführungszeichen zu",           # [‘] — comment. : einfaches öffnen
+    # "\u2019": "anführungszeichen zu",            # [’] — comment. : einfaches schliessen, gleiches zeichen wie apostroph
     "\u201a": "anführungszeichen auf",           # [‚] — comment. : einfach, unten
     "\u201b": "anführungszeichen zu",            # [‛] — comment. : selten
     "\u2039": "anführungszeichen auf",           # [‹] — comment. : einfach, innen-öffnen
@@ -1539,7 +1539,7 @@ epel_tts_it = {
     "\u201f": "chiudi virgolette",               # [‟] — comment. : rara
     "\u0022": "virgolette",                      # ["] dritte — comment. : apertura o chiusura a seconda del contesto
     "\u2018": "apri virgolette",                 # [‘] virgolette singole basse
-    "\u2019": "chiudi virgolette",               # [’] — comment. : stesso codice dell'apostrofo; chiude anche le virgolette singole
+    # "\u2019": "chiudi virgolette",               # [’] — comment. : stesso codice dell'apostrofo; chiude anche le virgolette singole
     "\u201b": "chiudi virgolette",               # [‛] — comment. : rara
     "\u201a": "virgola",                         # [‚] virgola singola bassa
     "\u2039": "apri virgolette",                 # [‹] virgolette singole basse — comment. : rara

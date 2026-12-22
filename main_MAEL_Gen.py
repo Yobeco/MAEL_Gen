@@ -99,12 +99,13 @@ from tkinter import filedialog           # Sélecteur de fichiers (pas d'équiva
 import qrcode
 from PIL import Image, ImageTk
 
-import os        # Pour utiliser "xclip" et copier le png dans le presse-papier sous Linux.
-import sys       # Pour chemin relatif
-import shutil    # Pour vérifier la présence de "xclip" sous Linux
-import tempfile  # Pour écrire les fichiers temporaires hors du dossier des ressources
-import threading # Pour lancer le traitement PDF dans un thread séparé
-import queue     # Pour la communication thread → UI
+import os           # Chemins, dossier temporaire et fichiers (os.path, os.makedirs)
+import subprocess   # Pour appeler "xclip" sans passer par le shell
+import sys          # Pour chemin relatif
+import shutil       # Pour vérifier la présence de "xclip" sous Linux
+import tempfile     # Pour écrire les fichiers temporaires hors du dossier des ressources
+import threading    # Pour lancer le traitement PDF dans un thread séparé
+import queue        # Pour la communication thread → UI
 
 from pathlib import Path   # Pour la manipulation des chemins PDF
 
@@ -235,6 +236,135 @@ ICONES_AVEC_VARIANTE_SOMBRE = {
 
 # Instance unique de la classe d'obfuscation (aucun état d'instance : un singleton suffit)
 obfusor = Obfus()
+
+
+# ================================================================= #
+#   Aides indépendantes de l’interface                               #
+# ================================================================= #
+
+class _QWriter:
+    """Adaptateur de sortie texte vers une file de messages."""
+
+    def __init__(self, output_queue):
+        self._output_queue = output_queue
+
+    def write(self, text):
+        if text:
+            self._output_queue.put(text)
+
+    def flush(self):
+        pass
+
+
+class _ProgressWindow:
+    """Fenêtre réutilisable de progression; les widgets Tk sont actualisés par Tk."""
+
+    def __init__(self, root, title, header):
+        self.window = ttkb.Toplevel(root)
+        self.window.title(title)
+        self.window.attributes('-topmost', 1)
+        self.window.geometry("780x500")
+        self.window.resizable(True, True)
+        self.window.transient(root)
+        self.window.grab_set()
+
+        ttkb.Label(
+            self.window, text=header, font=("Arial", 11, "bold")
+        ).pack(pady=(10, 5))
+
+        log_frame = ttkb.Frame(self.window)
+        log_frame.pack(fill="both", expand=True, padx=10, pady=5)
+        self.log_text = ttkb.Text(
+            log_frame, font=("Courier", 9), wrap="word", height=20
+        )
+        self.log_text.pack(side="left", fill="both", expand=True)
+        scroll = ttkb.Scrollbar(log_frame, command=self.log_text.yview)
+        scroll.pack(side="right", fill="y")
+        self.log_text.config(yscrollcommand=scroll.set)
+
+        self.status = ttkb.Label(
+            self.window, text="Traitement en cours...",
+            font=("Arial", 10, "italic"), bootstyle="info",
+        )
+        self.status.pack(pady=(0, 5))
+        self.close_btn = ttkb.Button(
+            self.window, text="Fermer", bootstyle="secondary",
+            state="disabled", width=12,
+        )
+        self.close_btn.pack(pady=(0, 10))
+
+        self._messages = queue.Queue()
+        self._done = False
+        self._old_stdout = None
+        self._stdout_writer = None
+        self.window.protocol("WM_DELETE_WINDOW", self._on_close)
+
+    def start(self, worker, success_status, capture_stdout=False,
+              on_success=None, on_error=None):
+        """Exécute worker(emit) sur un thread et consomme sa sortie sur le thread Tk."""
+        if capture_stdout:
+            self._old_stdout = sys.stdout
+            self._stdout_writer = _QWriter(self._messages)
+            sys.stdout = self._stdout_writer
+
+        def run_worker():
+            try:
+                result = worker(self._messages.put)
+                self._messages.put(("__PROGRESS_DONE__", True, result, None))
+            except Exception as exc:
+                self._messages.put(f"\n[ERREUR] {exc}\n")
+                self._messages.put(("__PROGRESS_DONE__", False, None, str(exc)))
+
+        threading.Thread(target=run_worker, daemon=True).start()
+        self.window.after(100, lambda: self._poll(success_status, on_success, on_error))
+
+    def _poll(self, success_status, on_success, on_error):
+        completed = None
+        try:
+            while True:
+                message = self._messages.get_nowait()
+                if isinstance(message, tuple) and message[:1] == ("__PROGRESS_DONE__",):
+                    completed = message
+                else:
+                    self.log_text.insert(tk.END, message)
+        except queue.Empty:
+            pass
+        self.log_text.see(tk.END)
+
+        if completed is None:
+            self.window.after(100, lambda: self._poll(success_status, on_success, on_error))
+            return
+
+        _, success, result, error = completed
+        if self._stdout_writer is not None and sys.stdout is self._stdout_writer:
+            sys.stdout = self._old_stdout
+
+        if success:
+            text = success_status(result) if callable(success_status) else success_status
+            self.status.config(text=text, bootstyle="success")
+            if on_success is not None:
+                on_success(result)
+        else:
+            self.status.config(text=f"Erreur : {error}", bootstyle="danger")
+            if on_error is not None:
+                on_error(error)
+
+        self._done = True
+        self.close_btn.config(state="normal", command=self.window.destroy)
+        self.window.grab_release()
+
+    def _on_close(self):
+        if self._done:
+            if self._stdout_writer is not None and sys.stdout is self._stdout_writer:
+                sys.stdout = self._old_stdout
+            self.window.destroy()
+        else:
+            Messagebox.show_info(
+                "Veuillez attendre la fin du traitement avant de fermer "
+                "cette fenêtre.",
+                "Traitement en cours", parent=self.window,
+            )
+
 
 
 # ================================================================= #
@@ -679,7 +809,7 @@ def application(disp):
                 )
                 return
 
-            image_path = tempPath("QR_Tempor.png")
+            image_path = QR_TEMP_PATH
             image = Image.open(image_path)
 
             with BytesIO() as buffer:
@@ -705,8 +835,21 @@ def application(disp):
                 )
                 return
 
-            image_path = tempPath("QR_Tempor.png")
-            os.system(f'xclip -selection clipboard -t image/png -i "{image_path}"')
+            image_path = QR_TEMP_PATH
+            try:
+                subprocess.run(
+                    ["xclip", "-selection", "clipboard",
+                     "-t", "image/png", "-i", str(image_path)],
+                    check=True,
+                    timeout=5,
+                )
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired,
+                    FileNotFoundError) as err:
+                Messagebox.show_error(
+                    f"La copie du code QR dans le presse-papier a échoué :\n{err}",
+                    "Erreur xclip",
+                    parent=root,
+                )
 
         else:
             Messagebox.show_error(
@@ -799,131 +942,38 @@ def application(disp):
     # ================================================================ #
 
     def _launch_pdf_processing(input_pdf, output_pdf):
-        """
-        Lance le traitement PDF dans un thread séparé et affiche une
-        fenêtre de progression avec le log du processeur.
-        """
-        prog = ttkb.Toplevel(root)
-        prog.title("Vérification PDF - Traitement en cours")
-        prog.attributes('-topmost', 1)
-        prog.geometry("780x500")
-        prog.resizable(True, True)
-        prog.transient(root)
-        prog.grab_set()
-
-        header = ttkb.Label(
-            prog,
-            text=f"Traitement de : {Path(input_pdf).name}",
-            font=("Arial", 11, "bold"),
+        """Lance la vérification dans la fenêtre de progression partagée."""
+        prog = _ProgressWindow(
+            root,
+            "Vérification PDF - Traitement en cours",
+            f"Traitement de : {Path(input_pdf).name}",
         )
-        header.pack(pady=(10, 5))
 
-        log_frame = ttkb.Frame(prog)
-        log_frame.pack(fill="both", expand=True, padx=10, pady=5)
+        def worker(_emit):
+            VerifPdf(ProcessingConfig(dpi=250, fallback_dpi=400, verbose=True)).run(
+                input_pdf, output_pdf
+            )
+            return output_pdf
 
-        log_text = ttkb.Text(
-            log_frame,
-            font=("Courier", 9),
-            wrap="word",
-            height=20,
+        def show_success(_result):
+            Messagebox.show_info(
+                f"Le PDF annoté a été généré :\n\n{output_pdf}",
+                "Traitement terminé", parent=prog.window,
+            )
+
+        def show_error(error):
+            Messagebox.show_error(
+                f"Une erreur est survenue :\n\n{error}",
+                "Erreur de traitement", parent=prog.window,
+            )
+
+        prog.start(
+            worker,
+            lambda _result: f"Terminé - PDF écrit : {output_pdf}",
+            capture_stdout=True,
+            on_success=show_success,
+            on_error=show_error,
         )
-        log_text.pack(side="left", fill="both", expand=True)
-
-        scroll = ttkb.Scrollbar(log_frame, command=log_text.yview)
-        scroll.pack(side="right", fill="y")
-        log_text.config(yscrollcommand=scroll.set)
-
-        status = ttkb.Label(
-            prog,
-            text="Traitement en cours...",
-            font=("Arial", 10, "italic"),
-            bootstyle="info",
-        )
-        status.pack(pady=(0, 5))
-
-        close_btn = ttkb.Button(
-            prog, text="Fermer", bootstyle="secondary",
-            state="disabled", width=12,
-        )
-        close_btn.pack(pady=(0, 10))
-
-        done_flag = {"done": False, "success": False, "error": None}
-        old_stdout = sys.stdout
-        msg_queue = queue.Queue()
-
-        class _QWriter:
-            def write(self, s):
-                if s:
-                    msg_queue.put(s)
-            def flush(self):
-                pass
-
-        def worker():
-            try:
-                VerifPdf(ProcessingConfig(dpi=250, fallback_dpi=400, verbose=True)).run(input_pdf, output_pdf)
-                done_flag["success"] = True
-            except Exception as exc:
-                done_flag["error"] = str(exc)
-                msg_queue.put(f"\n[ERREUR] {exc}\n")
-            finally:
-                done_flag["done"] = True
-
-        def poll():
-            try:
-                while True:
-                    msg = msg_queue.get_nowait()
-                    log_text.insert(tk.END, msg)
-            except queue.Empty:
-                pass
-            log_text.see(tk.END)
-
-            if done_flag["done"]:
-                sys.stdout = old_stdout
-
-                if done_flag["success"]:
-                    status.config(
-                        text=f"Terminé - PDF écrit : {output_pdf}",
-                        bootstyle="success",
-                    )
-                    Messagebox.show_info(
-                        f"Le PDF annoté a été généré :\n\n{output_pdf}",
-                        "Traitement terminé",
-                        parent=prog,
-                    )
-                else:
-                    status.config(
-                        text=f"Erreur : {done_flag['error']}",
-                        bootstyle="danger",
-                    )
-                    Messagebox.show_error(
-                        f"Une erreur est survenue :\n\n{done_flag['error']}",
-                        "Erreur de traitement",
-                        parent=prog,
-                    )
-
-                close_btn.config(state="normal", command=prog.destroy)
-                prog.grab_release()
-            else:
-                prog.after(100, poll)
-
-        def on_close():
-            if done_flag["done"]:
-                sys.stdout = old_stdout
-                prog.destroy()
-            else:
-                Messagebox.show_info(
-                    "Veuillez attendre la fin du traitement avant de fermer "
-                    "cette fenêtre.",
-                    "Traitement en cours",
-                    parent=prog,
-                )
-
-        prog.protocol("WM_DELETE_WINDOW", on_close)
-
-        sys.stdout = _QWriter()
-        thread = threading.Thread(target=worker, daemon=True)
-        thread.start()
-        prog.after(100, poll)
 
     def verif_pdf():
         """
@@ -952,32 +1002,75 @@ def application(disp):
             return
 
         input_path = Path(input_pdf)
-        suggested_output = input_path.with_name(f"{input_path.stem}_annotated.pdf")
+        # Écrit directement à côté de la source, sans demander de destination.
+        # En cas de collision, ajoute un numéro pour ne pas écraser un résultat.
+        output_pdf = input_path.with_name(f"{input_path.stem}_annotated.pdf")
+        suffix = 1
+        while output_pdf.exists():
+            output_pdf = input_path.with_name(
+                f"{input_path.stem}_annotated_{suffix}.pdf"
+            )
+            suffix += 1
 
+        _launch_pdf_processing(input_pdf, output_pdf)
+
+    def pdf2app():
+        """Sélectionne un PDF puis affiche la sortie de MAEL_pdf2app.py."""
         root.attributes('-topmost', 0)
-        output_pdf = filedialog.asksaveasfilename(
+        input_pdf = filedialog.askopenfilename(
             parent=root,
-            title="Enregistrer le PDF annoté",
-            initialfile=suggested_output.name,
-            initialdir=str(input_path.parent),
-            defaultextension=".pdf",
-            filetypes=[("Fichiers PDF", "*.pdf")],
+            title="Sélectionner le PDF à convertir en application",
+            filetypes=[("Fichiers PDF", "*.pdf"), ("Tous les fichiers", "*.*")],
         )
         root.attributes('-topmost', 1)
 
-        if not output_pdf:
+        if not input_pdf:
             return
 
-        if Path(input_pdf).resolve() == Path(output_pdf).resolve():
+        # Garder le cwd du projet pour les imports et chemins relatifs du CLI.
+        project_dir = Path(BASE_DIR).resolve()
+        script_path = project_dir / "MAEL_pdf2app.py"
+        if not script_path.is_file():
             Messagebox.show_error(
-                "Le fichier de sortie ne peut pas être identique au fichier "
-                "d'entrée. Choisissez un autre nom.",
-                "Chemins identiques",
-                parent=root,
+                f"Impossible de trouver le script :\n{script_path}",
+                "Script introuvable", parent=root,
             )
             return
 
-        _launch_pdf_processing(input_pdf, output_pdf)
+        output_html = Path(input_pdf).with_suffix(".html")
+        prog = _ProgressWindow(
+            root,
+            "PDF2App - Création en cours",
+            f"Conversion de : {Path(input_pdf).name}",
+        )
+
+        def worker(emit):
+            # Le subprocess ne touche jamais aux widgets Tk. stdout/stderr combinés
+            # sont lus ici, puis acheminés vers la fenêtre par la file thread-safe.
+            process = subprocess.Popen(
+                [sys.executable, "-u", str(script_path), input_pdf],
+                cwd=str(project_dir),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                bufsize=1,
+            )
+            assert process.stdout is not None
+            for line in process.stdout:
+                emit(line)
+            return_code = process.wait()
+            if return_code != 0:
+                raise RuntimeError(
+                    f"MAEL_pdf2app.py s'est terminé avec le code {return_code}."
+                )
+            return output_html
+
+        prog.start(
+            worker,
+            lambda html_path: f"Terminé - Lecteur HTML créé : {html_path}",
+        )
 
     ###### WIDGETS ######
 
@@ -1391,7 +1484,8 @@ def application(disp):
     menuOutils = ttkb.Menu(menuBar, tearoff=0)
     menuBar.add_cascade(label="Outils", menu=menuOutils)
 
-    menuOutils.add_command(label="Vérification", command=verif_pdf)
+    menuOutils.add_command(label="Verf-PDF", command=verif_pdf)
+    menuOutils.add_command(label="PDF2App", command=pdf2app)
 
     # ---------   Menu "Information"   ---------#
 
@@ -1676,6 +1770,11 @@ def application(disp):
 
     root.mainloop()
 
+def main() -> None:
+    """Point d'entrée : lance MAEL Gen en mode horizontal."""
+    disp = "h"               # Commencer en mode horizontal
+    application(disp)        # Lancer la fonction principale
 
-disp = "h"               # Commencer en mode horizontal
-application(disp)        # Lancer la fonction principale
+
+if __name__ == "__main__":
+    main()
