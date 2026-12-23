@@ -1,4 +1,4 @@
-"""Lecteur MP3 local asynchrone, avec arrêt coopératif de la sortie audio."""
+"""Lecteur MP3 local asynchrone, avec arrêt coopératif, pause et seek de ±2 s."""
 from __future__ import annotations
 
 import logging
@@ -9,6 +9,9 @@ from pathlib import Path
 from typing import Any
 
 logger = logging.getLogger(__name__)
+
+# Pas de recherche (seek) en secondes, appliqué par seek_forward / seek_backward.
+SEEK_STEP_SECONDS = 2.0
 
 
 class Mp3Reader(ABC):
@@ -31,6 +34,40 @@ class Mp3Reader(ABC):
     def wait(self, timeout: float | None = None) -> bool:
         raise NotImplementedError
 
+    # Méthodes optionnelles (non abstraites) : les lecteurs existants restent valides.
+    def pause(self) -> None:
+        """Met la lecture en pause (sans arrêter le périphérique)."""
+        raise NotImplementedError
+
+    def resume(self) -> None:
+        """Reprend une lecture mise en pause."""
+        raise NotImplementedError
+
+    def seek_forward(self) -> None:
+        """Avance la lecture de SEEK_STEP_SECONDS secondes."""
+        raise NotImplementedError
+
+    def seek_backward(self) -> None:
+        """Recule la lecture de SEEK_STEP_SECONDS secondes."""
+        raise NotImplementedError
+
+    @property
+    def is_paused(self) -> bool:
+        return False
+
+
+class _Playback:
+    """État d'une lecture. `lock` ne protège que des entiers/booléens : jamais d'appel miniaudio dessous."""
+
+    def __init__(self, path: str) -> None:
+        self.path = path
+        self.lock = threading.Lock()
+        self.stop_event = threading.Event()
+        self.done = threading.Event()
+        self.paused = False
+        self.frame = 0                 # position courante, en frames PCM
+        self.pending_seconds = 0.0     # seeks demandés, appliqués par le callback audio
+
 
 class MiniaudioMp3Reader(Mp3Reader):
     """Lit un fichier MP3 local via miniaudio (le téléchargement est externe)."""
@@ -38,17 +75,22 @@ class MiniaudioMp3Reader(Mp3Reader):
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._thread: threading.Thread | None = None
-        self._stop_event = threading.Event()
-        self._stop_event.set()
-        self._done = threading.Event()
-        self._done.set()
+        self._playback: _Playback | None = None
         self._device: Any = None
 
     @property
     def is_playing(self) -> bool:
         with self._lock:
-            done = self._done
-        return not done.is_set()
+            pb = self._playback
+        return pb is not None and not pb.done.is_set()
+
+    @property
+    def is_paused(self) -> bool:
+        pb = self._current()
+        if pb is None or pb.done.is_set():
+            return False
+        with pb.lock:
+            return pb.paused
 
     def play(self, path: str) -> None:
         """Démarre la lecture d'un fichier MP3 local existant."""
@@ -59,27 +101,25 @@ class MiniaudioMp3Reader(Mp3Reader):
             raise ValueError("Le chemin MP3 doit désigner un fichier local .mp3 existant.")
 
         self.stop()
-        event = threading.Event()
-        done = threading.Event()
+        playback = _Playback(str(file_path))
         thread = threading.Thread(
             target=self._play_file,
-            args=(str(file_path), event, done),
+            args=(playback,),
             name="Mp3Reader",
             daemon=True,
         )
         with self._lock:
-            self._stop_event = event
-            self._done = done
+            self._playback = playback
             self._thread = thread
         thread.start()
 
     def stop(self) -> None:
         """Demande l'arrêt, ferme la sortie et attend le thread au plus 0,5 s."""
         with self._lock:
-            event, thread, device = self._stop_event, self._thread, self._device
-            event.set()
-            if self._device is device:
-                self._device = None
+            pb, thread, device = self._playback, self._thread, self._device
+            if pb is not None:
+                pb.stop_event.set()
+            self._device = None
         # Aucun appel miniaudio (y compris stop/close) ne se fait sous _lock.
         self._close_device(device)
         if thread is not None and thread is not threading.current_thread():
@@ -88,34 +128,96 @@ class MiniaudioMp3Reader(Mp3Reader):
     def wait(self, timeout: float | None = None) -> bool:
         """Attend la fin de la lecture courante; True signifie qu'elle est terminée."""
         with self._lock:
-            done = self._done
-        return done.wait(timeout)
+            pb = self._playback
+        if pb is None:
+            return True
+        return pb.done.wait(timeout)
 
-    def _play_file(self, path: str, event: threading.Event,
-                   done: threading.Event) -> None:
+    def pause(self) -> None:
+        """Met en pause la lecture courante ; sans effet si rien ne joue."""
+        self._set_paused(True)
+
+    def resume(self) -> None:
+        """Reprend la lecture ; sans effet si rien n'est en pause."""
+        self._set_paused(False)
+
+    def seek_forward(self) -> None:
+        """Avance de SEEK_STEP_SECONDS ; fonctionne aussi pendant une pause."""
+        self._request_seek(SEEK_STEP_SECONDS)
+
+    def seek_backward(self) -> None:
+        """Recule de SEEK_STEP_SECONDS, borné au début du fichier."""
+        self._request_seek(-SEEK_STEP_SECONDS)
+
+    def _current(self) -> _Playback | None:
+        with self._lock:
+            return self._playback
+
+    def _set_paused(self, value: bool) -> None:
+        pb = self._current()
+        if pb is None or pb.done.is_set() or pb.stop_event.is_set():
+            return
+        with pb.lock:
+            pb.paused = value
+
+    def _request_seek(self, delta_seconds: float) -> None:
+        pb = self._current()
+        if pb is None or pb.done.is_set() or pb.stop_event.is_set():
+            return
+        with pb.lock:
+            # Les seeks sont cumulés et convertis en frames par le callback, une fois
+            # le sample rate connu (le décodage peut ne pas être terminé).
+            pb.pending_seconds += delta_seconds
+
+    def _play_file(self, pb: _Playback) -> None:
+        path = pb.path
         device = stream = None
         ended = threading.Event()
         try:
             import miniaudio
 
             decoded = miniaudio.decode_file(path)
-            if event.is_set():
+            if pb.stop_event.is_set():
                 return
 
-            def pcm_stream():
-                # Callback miniaudio : volontairement indépendant de tout verrou.
-                frame = 0
-                requested = yield b""
-                try:
-                    while not event.is_set() and frame < decoded.num_frames:
-                        count = min(requested, decoded.num_frames - frame)
+            total = decoded.num_frames
+            nchannels = decoded.nchannels
+            width = decoded.sample_width
+            # Silence : 0 pour les formats signés/flottants, 0x80 pour l'8 bits non signé.
+            silence_byte = 0x80 if decoded.sample_format == miniaudio.SampleFormat.UNSIGNED8 else 0x00
+
+            def next_chunk(requested: int) -> bytes | None:
+                """Retourne les octets à jouer, b"" si rien, None si la fin est atteinte."""
+                with pb.lock:
+                    if pb.pending_seconds:
+                        shift = round(pb.pending_seconds * decoded.sample_rate)
+                        pb.pending_seconds = 0.0
+                        pb.frame = min(max(pb.frame + shift, 0), total)
+                    paused = pb.paused
+                    if not paused:
+                        if pb.frame >= total:
+                            return None
+                        count = min(requested, total - pb.frame)
                         if count <= 0:
-                            requested = yield b""
-                            continue
-                        first = frame * decoded.nchannels
-                        last = (frame + count) * decoded.nchannels
-                        frame += count
-                        requested = yield decoded.samples[first:last].tobytes()
+                            return b""
+                        first = pb.frame * nchannels
+                        pb.frame += count
+                if paused:
+                    if requested <= 0:
+                        return b""
+                    return bytes([silence_byte]) * (requested * nchannels * width)
+                last = first + count * nchannels
+                return decoded.samples[first:last].tobytes()
+
+            def pcm_stream():
+                # Callback miniaudio : n'utilise que pb.lock (jamais tenu pendant un appel miniaudio).
+                try:
+                    requested = yield b""
+                    while not pb.stop_event.is_set():
+                        chunk = next_chunk(requested)
+                        if chunk is None:
+                            break
+                        requested = yield chunk
                 finally:
                     ended.set()
 
@@ -123,20 +225,24 @@ class MiniaudioMp3Reader(Mp3Reader):
             next(stream)
             device = miniaudio.PlaybackDevice(
                 output_format=decoded.sample_format,
-                nchannels=decoded.nchannels,
+                nchannels=nchannels,
                 sample_rate=decoded.sample_rate,
             )
             with self._lock:
-                if event.is_set():
-                    return
+                # Enregistré même si stop() a déjà eu lieu : le finally le fermera.
                 self._device = device
+            if pb.stop_event.is_set():
+                return
 
             # start peut exécuter le callback synchrone; ne jamais le tenir sous _lock.
             device.start(stream)
-            if not event.is_set():
-                ended.wait()
+            # Attente par tranches : après stop(), le générateur n'est pas forcément
+            # fermé par miniaudio; on doit donc revérifier stop_event régulièrement.
+            while not ended.wait(0.05):
+                if pb.stop_event.is_set():
+                    break
         except Exception:
-            if not event.is_set():
+            if not pb.stop_event.is_set():
                 logger.exception("Impossible de lire le MP3 local : %s", path)
         finally:
             if stream is not None:
@@ -145,8 +251,8 @@ class MiniaudioMp3Reader(Mp3Reader):
                 except Exception:
                     pass
             with self._lock:
-                owned = device if self._device is device else None
-                if self._device is device:
+                owned = device if device is not None and self._device is device else None
+                if owned is not None:
                     self._device = None
             self._close_device(owned)
             # Mp3Fetch nomme ses temporaires mael_cloud_*.mp3; les autres fichiers
@@ -157,7 +263,7 @@ class MiniaudioMp3Reader(Mp3Reader):
                     candidate.unlink(missing_ok=True)
                 except OSError:
                     logger.warning("Impossible de supprimer le MP3 temporaire %s", candidate)
-            done.set()
+            pb.done.set()
 
     @staticmethod
     def _close_device(device: Any) -> None:
