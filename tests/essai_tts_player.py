@@ -18,8 +18,8 @@ import sys
 import time
 
 from qr_dto import RawQr, TtsItem, TtsSetup
-from tts_player import TtsPlayer
-from tts_player_gtts import GttsPlayer
+from mael_scan.tts_player import TtsPlayer
+from mael_scan.tts_player_gtts import GttsPlayer
 
 PHRASE = "Où vas-tu Zaïn ?"
 PRONONCER_DICtee = ("Où", "vas-tu", "Zaïn", "point d'interrogation")

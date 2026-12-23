@@ -2,8 +2,8 @@
 import pytest
 
 from qr_scan import ImageScanner, QrScanner
-from qr_scan_virtual import VirtualScanner
-from scanner_factory import create_scanner
+from mael_scan.qr_scan_virtual import VirtualScanner
+from mael_scan.scanner_factory import create_scanner
 
 
 def test_hardware_defaut_et_virtual():

@@ -1,7 +1,7 @@
 """Tests unitaires de MaelController (sans écran ni dépendance audio)."""
 import unittest
 
-from mael_Scan_gui import MaelController
+from mael_scan_gui import MaelController
 
 
 class FakeSetup:

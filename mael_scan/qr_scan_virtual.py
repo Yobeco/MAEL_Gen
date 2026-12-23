@@ -6,7 +6,7 @@ import random
 from typing import Iterable
 
 import mael_obfus
-import test_list
+from . import test_list
 from verif_pdf.qr_scan import QrScanner, ScanError
 from verif_pdf.qr_dto import RawQr
 

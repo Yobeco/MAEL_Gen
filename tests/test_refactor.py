@@ -129,7 +129,7 @@ class RefactorTests(unittest.TestCase):
             importlib.import_module(path.stem)
 
     def test_mp3_fetch_returns_file_without_playing(self):
-        from mp3_fetch import Mp3Fetch
+        from mael_scan.mp3_fetch import Mp3Fetch
         from qr_dto import CloudItem, RawQr
 
         class Response:

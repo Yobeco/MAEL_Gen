@@ -288,7 +288,8 @@ if __name__ == "__main__":
     # ``test_list`` qu'à l'intérieur du bloc __main__ pour
     # ne créer aucune dépendance au niveau module — et donc
     # aucun risque d'import circulaire avec les modules métier.
-    import test_list
+    from mael_scan import test_list
+
     strings_to_obfus = list(test_list.strings_to_obfus)
 
     for string_to_obfus in strings_to_obfus:

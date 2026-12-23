@@ -53,7 +53,7 @@ import qr_parse  # noqa: E402
 from tts_setup import TtsSetupBuilder, TtsSetup  # noqa: E402
 
 # Contenus de QR simulés (déjà obfusqués).
-import qr_scan_virtual  # noqa: E402
+from mael_scan import qr_scan_virtual
 
 EXAMPLES: list[str] = list(qr_scan_virtual._DEFAULT_OBFUSCATED_TEXTS)
 

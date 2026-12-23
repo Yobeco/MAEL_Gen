@@ -51,7 +51,7 @@ from .qr_dto import (
     WifiItem,
 )
 
-from MAEL_obfus import Obfus
+from mael_obfus import Obfus
 
 
 # Modes du domaine — définis ici pour que qr_dto reste limité aux DTO.

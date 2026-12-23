@@ -233,7 +233,7 @@ class MaelGui:
 
 def main() -> None:
     from mael_scan import MaelScan
-    from tts_player_gtts import GttsPlayer
+    from mael_scan.tts_player_gtts import GttsPlayer
 
     MaelGui(MaelController(MaelScan(tts_player=GttsPlayer()))).run()
 

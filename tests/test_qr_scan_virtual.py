@@ -2,7 +2,7 @@
 import pytest
 
 from qr_scan import ScanError
-from qr_scan_virtual import VirtualScanner
+from mael_scan.qr_scan_virtual import VirtualScanner
 
 
 def test_un_cycle_aleatoire_couvre_chaque_element_sans_doublon():

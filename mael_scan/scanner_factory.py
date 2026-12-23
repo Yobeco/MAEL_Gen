@@ -15,7 +15,7 @@ def create_scanner(hw: str | None = None, **kwargs: Any) -> "QrScanner":
         from verif_pdf.qr_scan import ImageScanner
         return ImageScanner(**kwargs)
     if selected == "pc_virtual":
-        from qr_scan_virtual import VirtualScanner
+        from .qr_scan_virtual import VirtualScanner
         return VirtualScanner(**kwargs)
     if selected in {"rpi", "android", "ios", "web"}:
         raise NotImplementedError(f"Le scanner pour le hardware {selected!r} n'est pas implémenté.")

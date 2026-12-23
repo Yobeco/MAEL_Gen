@@ -136,7 +136,7 @@ source .venv/bin/activate
 
 # 4. Lancer les scripts
 python MAEL_V6.0.py
-python MAEL_Verif_PDF.py <fichier.pdf>
+python mael_verif_pdf.py <fichier.pdf>
 ```
 
 ---

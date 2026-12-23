@@ -8,7 +8,7 @@ import tempfile
 import threading
 from pathlib import Path
 
-from tts_player import TtsPlayer
+from .tts_player import TtsPlayer
 
 
 class GttsPlayer(TtsPlayer):
