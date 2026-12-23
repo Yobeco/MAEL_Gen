@@ -1484,7 +1484,7 @@ def application(disp):
     menuOutils = ttkb.Menu(menuBar, tearoff=0)
     menuBar.add_cascade(label="Outils", menu=menuOutils)
 
-    menuOutils.add_command(label="Verf-PDF", command=verif_pdf)
+    menuOutils.add_command(label="Verif-PDF", command=verif_pdf)
     menuOutils.add_command(label="PDF2App", command=pdf2app)
 
     # ---------   Menu "Information"   ---------#

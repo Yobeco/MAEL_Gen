@@ -19,9 +19,9 @@ class MaelScan:
     """Coordonne scanner, parsing, synthèse et lecture séquentielle."""
 
     SPEED_PCT_NORMAL = 100
-    SPEED_PCT_SLOW = 80
+    SPEED_PCT_SLOW = 70
     PAUSE_NORMAL = 0.05
-    PAUSE_SLOW = 0.3
+    PAUSE_SLOW = 0.4
     PAUSE_FACT_NORMAL = 0.3
     PAUSE_FACT_SLOW = 0.5
     PAUSE_REPEAT = 1.0

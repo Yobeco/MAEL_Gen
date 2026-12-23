@@ -25,10 +25,10 @@ strings_to_obfus = (
     # "Ils aiment ça parce que c'est bon !#d",
     # "Où vas-tu Zaïn ?#d",
     # "Coucou tout le monde !#e",
-    # "Ça va les élèves ?",
+    "Ça va les élèves ?",
     # "Un maître à œil vif.#c",
     # "C’eût été drôle pour Æsius.#e",
-    # "Une île",
+    "Une île",
     # "<frCH>À Noël, l'œuf est dans l'âtre contre le mûr de la façade.",
     # "<frBE>Est-ce que le caractère ~ est accepté ?#e",
     # "<frCA>El niño est fort ! À Managua.",
@@ -37,7 +37,7 @@ strings_to_obfus = (
     # "« C'est génial ! »",
     # "« C'est génial ! »#e",
     # "« C'est génial ! »#d",
-    "<en>She says: “That's nice!”",       # /!\ Problème avec le "!" et le "?" si "”" --> font entendre "guilemets double"
+    # "<en>She says: “That's nice!”",       # /!\ Problème avec le "!" et le "?" si "”" --> font entendre "guilemets double"
     # "Elle dit : “C'est sympa ! C'est vrai.”",
     # "<ko>안녕하세요! 제 이름은... 입니다. 만나서 반갑습니다.",
     # "<ko>입니다. 만나서  반갑습니다.#e",
