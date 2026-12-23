@@ -36,20 +36,20 @@ class Mp3Reader(ABC):
 
     # Méthodes optionnelles (non abstraites) : les lecteurs existants restent valides.
     def pause(self) -> None:
-        """Met la lecture en pause (sans arrêter le périphérique)."""
-        raise NotImplementedError
+        """Optionally pause playback; default is a no-op for legacy readers."""
+        return None
 
     def resume(self) -> None:
-        """Reprend une lecture mise en pause."""
-        raise NotImplementedError
+        """Optionally resume playback; default is a no-op for legacy readers."""
+        return None
 
     def seek_forward(self) -> None:
-        """Avance la lecture de SEEK_STEP_SECONDS secondes."""
-        raise NotImplementedError
+        """Optionally seek forward; default is a no-op for legacy readers."""
+        return None
 
     def seek_backward(self) -> None:
-        """Recule la lecture de SEEK_STEP_SECONDS secondes."""
-        raise NotImplementedError
+        """Optionally seek backward; default is a no-op for legacy readers."""
+        return None
 
     @property
     def is_paused(self) -> bool:
@@ -77,6 +77,12 @@ class MiniaudioMp3Reader(Mp3Reader):
         self._thread: threading.Thread | None = None
         self._playback: _Playback | None = None
         self._device: Any = None
+        # Optional observer used by the GUI; payload keys are visible/playing/paused.
+        self.on_playback_status: Any = None
+
+    def set_on_playback_status(self, callback: Any | None) -> None:
+        """Register an optional playback-state observer without changing the reader API."""
+        self.on_playback_status = callback
 
     @property
     def is_playing(self) -> bool:
@@ -121,6 +127,8 @@ class MiniaudioMp3Reader(Mp3Reader):
                 pb.stop_event.set()
             self._device = None
         # Aucun appel miniaudio (y compris stop/close) ne se fait sous _lock.
+        if pb is not None:
+            self._notify_playback_status(pb)
         self._close_device(device)
         if thread is not None and thread is not threading.current_thread():
             thread.join(timeout=0.5)
@@ -159,6 +167,23 @@ class MiniaudioMp3Reader(Mp3Reader):
             return
         with pb.lock:
             pb.paused = value
+        self._notify_playback_status(pb)
+
+    def _notify_playback_status(self, pb: _Playback) -> None:
+        """Publish current state; only downloaded Drive MP3 files are transport-visible."""
+        if self._current() is not pb:
+            return
+        with pb.lock:
+            paused = pb.paused
+        is_cloud_mp3 = Path(pb.path).name.startswith("mael_cloud_") and Path(pb.path).suffix.lower() == ".mp3"
+        visible = is_cloud_mp3 and not pb.done.is_set() and not pb.stop_event.is_set()
+        callback = self.on_playback_status
+        if callback is not None:
+            try:
+                callback({"visible": visible, "playing": visible and not paused,
+                          "paused": visible and paused})
+            except Exception:
+                logger.exception("Erreur du callback d'état de lecture MP3.")
 
     def _request_seek(self, delta_seconds: float) -> None:
         pb = self._current()
@@ -236,6 +261,7 @@ class MiniaudioMp3Reader(Mp3Reader):
 
             # start peut exécuter le callback synchrone; ne jamais le tenir sous _lock.
             device.start(stream)
+            self._notify_playback_status(pb)
             # Attente par tranches : après stop(), le générateur n'est pas forcément
             # fermé par miniaudio; on doit donc revérifier stop_event régulièrement.
             while not ended.wait(0.05):
@@ -264,6 +290,7 @@ class MiniaudioMp3Reader(Mp3Reader):
                 except OSError:
                     logger.warning("Impossible de supprimer le MP3 temporaire %s", candidate)
             pb.done.set()
+            self._notify_playback_status(pb)
 
     @staticmethod
     def _close_device(device: Any) -> None:

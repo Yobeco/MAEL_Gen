@@ -31,6 +31,27 @@ class MaelController:
             return
         self.scan_service.repeat(slow=slow)
 
+    def toggle_play_pause(self) -> None:
+        reader = getattr(self.scan_service, "reader", None)
+        if reader is None:
+            return
+        paused = bool(getattr(reader, "is_paused", False))
+        method = getattr(reader, "resume" if paused else "pause", None)
+        if callable(method):
+            method()
+
+    def seek_backward(self) -> None:
+        reader = getattr(self.scan_service, "reader", None)
+        method = getattr(reader, "seek_backward", None)
+        if callable(method):
+            method()
+
+    def seek_forward(self) -> None:
+        reader = getattr(self.scan_service, "reader", None)
+        method = getattr(reader, "seek_forward", None)
+        if callable(method):
+            method()
+
 
 class MaelGui:
     """Fenêtre verticale simulant un téléphone, avec ressources PNG facultatives."""
@@ -51,6 +72,17 @@ class MaelGui:
         self._events: queue.Queue[tuple[str, Any]] = queue.Queue()
         self._busy = False
         self._images: dict[str, Any] = {}
+        self._transport_images: dict[str, Any] = {}
+        reader = getattr(self.controller.scan_service, "reader", None)
+        if reader is not None:
+            setter = getattr(reader, "set_on_playback_status", None)
+            try:
+                if callable(setter):
+                    setter(self._queue_playback_status)
+                else:
+                    reader.on_playback_status = self._queue_playback_status
+            except (AttributeError, TypeError):
+                logging.debug("Le lecteur MP3 n'accepte pas les notifications d'état.")
 
         self.root.title("MAEL Scan")
         self.root.geometry(f"{self.WIDTH}x{self.HEIGHT}")
@@ -113,7 +145,8 @@ class MaelGui:
         body.grid_columnconfigure(0, weight=1)
         # Contenu en haut, puis zone centrale répartie équitablement entre les actions.
         body.grid_rowconfigure(0, weight=0)
-        for row in (1, 2, 3):
+        body.grid_rowconfigure(1, weight=0)
+        for row in (2, 3, 4):
             body.grid_rowconfigure(row, weight=1, uniform="actions")
 
         self.text = tk.Text(body, wrap="word", height=5, state="disabled",
@@ -123,13 +156,51 @@ class MaelGui:
                             padx=8, pady=6)
         self.text.grid(row=0, column=0, sticky="ew", pady=(0, 5))
 
-        self.scan_button = self._make_button(body, "Scanner.png", "Scanner", self._start_scan, 1)
+        self._build_frame1a(body, 1)
+
+        self.scan_button = self._make_button(body, "Scanner.png", "Scanner", self._start_scan, 2)
         self.repeat_button = self._make_button(
-            body, "Reecouter.png", "Répéter", lambda: self._start_repeat(False), 2,
+            body, "Reecouter.png", "Répéter", lambda: self._start_repeat(False), 3,
             state="disabled")
         self.slow_button = self._make_button(
-            body, "Lent.png", "Répéter lentement", lambda: self._start_repeat(True), 3,
+            body, "Lent.png", "Répéter lentement", lambda: self._start_repeat(True), 4,
             state="disabled")
+
+    def _build_frame1a(self, parent: Any, row: int) -> None:
+        """Build the Drive-MP3-only transport row, hidden until playback begins."""
+        tk = self.tk
+        frame1a = tk.Frame(parent, bg="white", bd=0, highlightthickness=0)
+        self._transport_frame = frame1a
+        frame1a.grid(row=row, column=0, sticky="ew", pady=3)
+        frame1a.grid_columnconfigure(0, weight=1)
+        frame1a.grid_columnconfigure(1, weight=1)
+        frame1a.grid_columnconfigure(2, weight=1)
+        self._transport_images["playing"] = self._load_image("Pause.png")
+        self._transport_images["paused"] = self._load_image("Play.png")
+        self._transport_buttons = {
+            "back": self._make_transport_button(
+                frame1a, "Back2s.png", "◀◀", 0, self.controller.seek_backward),
+            "play": self._make_transport_button(
+                frame1a, "Pause.png", "▶", 1, self.controller.toggle_play_pause),
+            "forward": self._make_transport_button(
+                frame1a, "Foward2s.png", "▶▶", 2, self.controller.seek_forward),
+        }
+        # Keep the ordinary layout unchanged in every mode other than cloud MP3 playback.
+        frame1a.grid_remove()
+
+    def _make_transport_button(self, parent: Any, filename: str, fallback: str,
+                               column: int, command: Any) -> Any:
+        image = self._load_image(filename)
+        options = dict(command=command, bg="white", activebackground="white",
+                       disabledforeground="#999999", relief="flat", borderwidth=0,
+                       highlightthickness=0, bd=0, padx=0, pady=0, takefocus=0)
+        if image is not None:
+            options["image"] = image
+        else:
+            options.update(text=fallback, font=("Arial", 13))
+        button = self.tk.Button(parent, **options)
+        button.grid(row=0, column=column, sticky="nsew")
+        return button
 
     def _make_button(self, parent: Any, filename: str, label: str, command: Any,
                      row: int, state: str = "normal") -> Any:
@@ -202,6 +273,30 @@ class MaelGui:
         # Le callback peut partir du worker MP3 : la file est lue depuis after().
         self._events.put(("audio_status", setup.to_show))
 
+    def _queue_playback_status(self, status: Any) -> None:
+        """Marshal reader-thread state changes onto tkinter's event loop."""
+        self._events.put(("mp3_playback", dict(status)))
+
+    def _set_transport_status(self, status: Any) -> None:
+        visible = bool(status.get("visible", False)) if isinstance(status, dict) else False
+        playing = bool(status.get("playing", False)) if isinstance(status, dict) else False
+        if visible:
+            self._transport_frame.grid()
+            image = self._transport_images.get("playing" if playing else "paused")
+            if image is not None:
+                self._transport_buttons["play"].configure(image=image, text="")
+            else:
+                self._transport_buttons["play"].configure(
+                    image="", text="Ⅱ" if playing else "▶")
+        else:
+            self._transport_frame.grid_remove()
+            # Retain the correct stopped default even while the row is hidden.
+            image = self._transport_images.get("paused")
+            if image is not None:
+                self._transport_buttons["play"].configure(image=image, text="")
+            else:
+                self._transport_buttons["play"].configure(image="", text="▶")
+
     def _run_background(self, kind: str, action: Any) -> None:
         def work() -> None:
             try:
@@ -216,7 +311,9 @@ class MaelGui:
                 kind, value = self._events.get_nowait()
                 if kind in {"scan", "error", "audio_status"}:
                     self._show_text(value)
-                if kind != "audio_status":
+                elif kind == "mp3_playback":
+                    self._set_transport_status(value)
+                if kind not in {"audio_status", "mp3_playback"}:
                     self._set_busy(False)
         except queue.Empty:
             pass

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.request import Request, urlopen
 
-import dico_url
+from . import dico_url
 from verif_pdf.qr_dto import CloudItem
 
 logger = logging.getLogger(__name__)

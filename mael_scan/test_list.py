@@ -18,17 +18,17 @@ strings_to_obfus : tuple[str, ...]
 """
 
 strings_to_obfus = (
-    # "/gd/1IHf9ayDGjCthJhKmzstr0ZUUvZVcJH8P",
+    "/gd/1IHf9ayDGjCthJhKmzstr0ZUUvZVcJH8P",
     # "WIFI:T:WPA;S:CLARO1_F53E79;P:c024ZwRKpG;H:;;",
     # "C'est ce que l'on dit…#d",
     # "C'est ce que l'on dit...#d",
     # "Ils aiment ça parce que c'est bon !#d",
     # "Où vas-tu Zaïn ?#d",
     # "Coucou tout le monde !#e",
-    "Ça va les élèves ?",
+    # "Ça va les élèves ?",
     # "Un maître à œil vif.#c",
     # "C’eût été drôle pour Æsius.#e",
-    "Une île",
+    # "Une île",
     # "<frCH>À Noël, l'œuf est dans l'âtre contre le mûr de la façade.",
     # "<frBE>Est-ce que le caractère ~ est accepté ?#e",
     # "<frCA>El niño est fort ! À Managua.",
