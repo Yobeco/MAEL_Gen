@@ -8,7 +8,7 @@ from dataclasses import replace
 from typing import Any
 
 from verif_pdf.qr_dto import CloudItem, TtsItem, TtsSetup, WifiItem
-from wifi_setup import WifiSetup
+from mael_scan.wifi_setup import WifiSetup
 from tts_setup import TtsSetupBuilder
 from mode_msg import MsgKey, get_mode_message
 
@@ -40,7 +40,7 @@ class MaelScan:
         self.last_tts_item: TtsItem | None = None
         self.last_tts_setup: TtsSetup | None = None
         if reader is None:
-            from mp3_read import create_mp3_reader
+            from mael_scan.mp3_read import create_mp3_reader
             reader = create_mp3_reader()
         self.reader = reader
         self._generation = 0
@@ -72,7 +72,7 @@ class MaelScan:
         """Scanne et analyse les QR; exécute leurs actions audio en fond."""
         generation, event = self._new_request()
         if self.scanner is None:
-            from scanner_factory import create_scanner
+            from mael_scan.scanner_factory import create_scanner
             self.scanner = create_scanner("pc_pdf" if source is not None else None)
         raws = self.scanner.scan(source)
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
@@ -138,7 +138,7 @@ class MaelScan:
                 self.on_audio_status(replace(base_setup, to_pronounce=(), to_show=""))
 
         if self.mp3_fetch is None:
-            from mp3_fetch import Mp3Fetch
+            from mael_scan.mp3_fetch import Mp3Fetch
             self.mp3_fetch = Mp3Fetch(
                 on_download_start=download_start, on_download_end=download_end
             )

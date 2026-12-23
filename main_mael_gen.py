@@ -111,13 +111,13 @@ from pathlib import Path   # Pour la manipulation des chemins PDF
 
 import platform  # Pour détecter l'OS et choisir le module correspondant
 
-# Import de la classe d'obfuscation depuis le fichier externe MAEL_obfus.py
-from MAEL_obfus import Obfus
+# Import de la classe d'obfuscation depuis le fichier externe mael_obfus.py
+from mael_obfus import Obfus
 
 # Import conditionnel du traitement PDF (peut échouer si les dépendances ne sont pas installées).
 # Un flag et un message d'erreur permettent de dégrader proprement l'application au lieu de planter au démarrage.
 try:
-    from MAEL_Verif_PDF import VerifPdf, ProcessingConfig
+    from mael_verif_pdf import VerifPdf, ProcessingConfig
     PDF_VERIF_AVAILABLE = True
     PDF_VERIF_ERROR = ""
 except ImportError as exc:
@@ -1015,7 +1015,7 @@ def application(disp):
         _launch_pdf_processing(input_pdf, output_pdf)
 
     def pdf2app():
-        """Sélectionne un PDF puis affiche la sortie de MAEL_pdf2app.py."""
+        """Sélectionne un PDF puis affiche la sortie de mael_pdf2app.py."""
         root.attributes('-topmost', 0)
         input_pdf = filedialog.askopenfilename(
             parent=root,
@@ -1029,7 +1029,7 @@ def application(disp):
 
         # Garder le cwd du projet pour les imports et chemins relatifs du CLI.
         project_dir = Path(BASE_DIR).resolve()
-        script_path = project_dir / "MAEL_pdf2app.py"
+        script_path = project_dir / "mael_pdf2app.py"
         if not script_path.is_file():
             Messagebox.show_error(
                 f"Impossible de trouver le script :\n{script_path}",
@@ -1063,7 +1063,7 @@ def application(disp):
             return_code = process.wait()
             if return_code != 0:
                 raise RuntimeError(
-                    f"MAEL_pdf2app.py s'est terminé avec le code {return_code}."
+                    f"mael_pdf2app.py s'est terminé avec le code {return_code}."
                 )
             return output_html
 

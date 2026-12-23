@@ -5,12 +5,12 @@ from __future__ import annotations
 import random
 from typing import Iterable
 
-import MAEL_obfus
+import mael_obfus
 import test_list
 from verif_pdf.qr_scan import QrScanner, ScanError
 from verif_pdf.qr_dto import RawQr
 
-_obfusor = MAEL_obfus.Obfus()
+_obfusor = mael_obfus.Obfus()
 
 
 def _prepare_text(text: str) -> str:
