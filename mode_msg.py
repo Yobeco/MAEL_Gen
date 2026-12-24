@@ -362,6 +362,7 @@ traductions = {
         "Mode cacher": "👂 Écoute bien.",
         "Mode dicter": "🖉 Écris la dictée.",
         "Mode Epeler": "👂 Écoute les lettres.",
+        "Mode Drive" : "♫ Écoute l'audio",
         "Mode epeler non implemente":
             "⚙ Mode épeler pas encore implémenté dans cette langue",
         "Mode epeler emoji":

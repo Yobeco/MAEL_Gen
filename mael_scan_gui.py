@@ -14,22 +14,49 @@ class MaelController:
     def __init__(self, scan_service: Any) -> None:
         self.scan_service = scan_service
         self.last_setup = None
+        self.last_cloud_item = None
+        self.last_action: str | None = None
 
     @property
     def can_repeat(self) -> bool:
-        return self.last_setup is not None
+        if self.last_action == "cloud":
+            return callable(getattr(self.scan_service, "repeat_cloud", None))
+        return self.last_action == "tts" and self.last_setup is not None
 
     def on_scan(self) -> str:
-        self.scan_service.scan()
+        # Invalider l'action précédente avant une nouvelle tentative de scan, pour
+        # qu'une erreur ou un scan sans action ne laisse pas un Repeat obsolète.
+        self.last_action = None
+        self.last_cloud_item = None
+        items = self.scan_service.scan()
         self.last_setup = getattr(self.scan_service, "last_tts_setup", None)
+        try:
+            from verif_pdf.qr_dto import CloudItem, TtsItem, WifiItem
+            for item in items or ():
+                if isinstance(item, CloudItem):
+                    self.last_action = "cloud"
+                    self.last_cloud_item = item
+                elif isinstance(item, (TtsItem, WifiItem)):
+                    self.last_action = "tts"
+                    self.last_cloud_item = None
+        except ImportError:
+            # Keep the GUI importable without the QR DTO package; in the real app
+            # the package is present and these exact DTO types drive dispatch.
+            pass
         if self.last_setup is None:
             return "Aucun texte à lire pour ce scan."
         return self.last_setup.to_show
 
     def on_repeat(self, slow: bool = False) -> None:
-        if self.last_setup is None:
+        # Snapshot the dispatch target before invoking the asynchronous service API.
+        action, cloud_item, setup = self.last_action, self.last_cloud_item, self.last_setup
+        if action == "cloud" and cloud_item is not None:
+            repeat_cloud = getattr(self.scan_service, "repeat_cloud", None)
+            if callable(repeat_cloud):
+                repeat_cloud(cloud_item)
             return
-        self.scan_service.repeat(slow=slow)
+        if action == "tts" and setup is not None:
+            self.scan_service.repeat(slow=slow)
 
     def toggle_play_pause(self) -> None:
         reader = getattr(self.scan_service, "reader", None)
@@ -57,7 +84,7 @@ class MaelGui:
     """Fenêtre verticale simulant un téléphone, avec ressources PNG facultatives."""
 
     WIDTH = 360
-    HEIGHT = 640
+    HEIGHT = 750
     BLUE = "#238ffe"
     ASSETS = Path(__file__).resolve().parent / "mael_scan_assets"
 
@@ -252,7 +279,9 @@ class MaelGui:
         self.scan_button.configure(state="disabled" if busy else "normal")
         repeat_state = "normal" if self.controller.can_repeat and not busy else "disabled"
         self.repeat_button.configure(state=repeat_state)
-        self.slow_button.configure(state=repeat_state)
+        can_repeat_slow = (self.controller.last_action == "tts"
+                           and self.controller.last_setup is not None and not busy)
+        self.slow_button.configure(state="normal" if can_repeat_slow else "disabled")
 
     def _start_scan(self) -> None:
         if self._busy:

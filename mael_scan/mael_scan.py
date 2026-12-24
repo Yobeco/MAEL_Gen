@@ -45,6 +45,9 @@ class MaelScan:
         self.reader = reader
         self._generation = 0
         self._generation_lock = threading.RLock()
+        self._cloud_lock = threading.RLock()
+        self._last_cloud_item: CloudItem | None = None
+        self._last_cloud_path: str | None = None
         self._cancel = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -77,6 +80,11 @@ class MaelScan:
         raws = self.scanner.scan(source)
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
         items = parse_all(raws)
+        # Un nouveau QR Drive marque le remplacement du temporaire retenu.
+        # Les scans sans QR Drive ne touchent pas au fichier, afin que Repeat
+        # reste possible après un autre type de scan.
+        if any(isinstance(item, CloudItem) for item in items):
+            self._discard_retained_cloud()
         actions: list[tuple[str, Any]] = []
         for item in items:
             if isinstance(item, TtsItem):
@@ -114,14 +122,49 @@ class MaelScan:
             try:
                 if kind == "cloud":
                     self._play_cloud(item, generation, event)
+                elif kind == "cloud_repeat":
+                    self._play_cloud(item, generation, event, reuse_retained=True)
                 else:
                     self._play_setup(item, slow, generation, event)
             except Exception:
                 if self._current(generation, event):
                     logger.exception("Erreur pendant l'action audio MAEL Scan.")
 
-    def _play_cloud(self, item: CloudItem, generation: int, event: threading.Event) -> None:
-        """Télécharge un MP3 cloud, puis en confie la lecture au lecteur."""
+    def _discard_retained_cloud(self) -> None:
+        """Supprime le MP3 cloud retenu à l'arrivée d'un nouveau QR Drive."""
+        with self._cloud_lock:
+            path = self._last_cloud_path
+            self._last_cloud_path = None
+            self._last_cloud_item = None
+        if path:
+            try:
+                os.unlink(path)
+            except FileNotFoundError:
+                pass
+            except OSError:
+                logger.warning("Impossible de supprimer le MP3 temporaire %s", path)
+
+    def _retain_cloud(self, item: CloudItem, path: str, generation: int,
+                      event: threading.Event) -> bool:
+        """Mémorise le téléchargement courant sans supplanter une nouvelle requête."""
+        with self._generation_lock:
+            if generation != self._generation or event.is_set():
+                return False
+            with self._cloud_lock:
+                self._last_cloud_path = path
+                self._last_cloud_item = item
+        return True
+
+    def _play_cloud(self, item: CloudItem, generation: int, event: threading.Event,
+                    reuse_retained: bool = False) -> None:
+        """Lit le MP3 cloud retenu ou, si nécessaire, le télécharge."""
+        if reuse_retained:
+            with self._cloud_lock:
+                retained_item, retained_path = self._last_cloud_item, self._last_cloud_path
+            if retained_item == item and retained_path and os.path.isfile(retained_path):
+                if self._current(generation, event) and self._play_if_current(retained_path, generation, event):
+                    self._wait_reader(generation, event)
+                return
         base_setup = self.tts_setup_builder.build(TtsItem(
             raw=item.raw, original=item.text, text=item.text, lang="fr", mode="lire"
         ))
@@ -160,6 +203,12 @@ class MaelScan:
             raise
 
         if not self._current(generation, event):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+            return
+        if not self._retain_cloud(item, path, generation, event):
             try:
                 os.unlink(path)
             except OSError:
@@ -266,6 +315,22 @@ class MaelScan:
         self._thread = threading.Thread(
             target=self._run_actions, args=([("tts", self.last_tts_setup)], generation, event, slow),
             name="MaelScanRepeat", daemon=True,
+        )
+        self._thread.start()
+
+    def repeat_cloud(self, item: CloudItem) -> None:
+        """Répète un MP3 Drive en réutilisant le fichier téléchargé s'il existe.
+
+        Un nouveau téléchargement n'est nécessaire que si aucun fichier retenu
+        ne correspond à cet élément (par exemple après une reprise de service).
+        """
+        if not isinstance(item, CloudItem):
+            raise TypeError("repeat_cloud attend un CloudItem.")
+        generation, event = self._new_request()
+        self._thread = threading.Thread(
+            target=self._run_actions,
+            args=([("cloud_repeat", item)], generation, event),
+            name="MaelScanRepeatCloud", daemon=True,
         )
         self._thread.start()
 

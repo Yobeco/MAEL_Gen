@@ -281,14 +281,9 @@ class MiniaudioMp3Reader(Mp3Reader):
                 if owned is not None:
                     self._device = None
             self._close_device(owned)
-            # Mp3Fetch nomme ses temporaires mael_cloud_*.mp3; les autres fichiers
-            # locaux appartiennent à l'appelant et ne sont jamais supprimés.
-            candidate = Path(path)
-            if candidate.name.startswith("mael_cloud_") and candidate.suffix.lower() == ".mp3":
-                try:
-                    candidate.unlink(missing_ok=True)
-                except OSError:
-                    logger.warning("Impossible de supprimer le MP3 temporaire %s", candidate)
+            # Les MP3 téléchargés par Mp3Fetch sont conservés par MaelScan pour
+            # permettre une répétition sans nouveau téléchargement. Le lecteur ne
+            # possède pas ces fichiers et ne les supprime donc pas à la fin.
             pb.done.set()
             self._notify_playback_status(pb)
 
