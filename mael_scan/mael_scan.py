@@ -82,11 +82,8 @@ class MaelScan:
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
         items = parse_all(raws)
         self.last_tts_item = None
-        # Un nouveau QR Drive marque le remplacement du temporaire retenu.
-        # Les scans sans QR Drive ne touchent pas au fichier, afin que Repeat
-        # reste possible après un autre type de scan.
-        if any(isinstance(item, CloudItem) for item in items):
-            self._discard_retained_cloud()
+        # Le temporaire cloud reste utilisable pendant une nouvelle tentative.
+        # Il n’est remplacé et supprimé qu’après le succès du téléchargement.
         actions: list[tuple[str, Any]] = []
         for item in items:
             if isinstance(item, TtsItem):
@@ -133,30 +130,17 @@ class MaelScan:
                 if self._current(generation, event):
                     logger.exception("Erreur pendant l'action audio MAEL Scan.")
 
-    def _discard_retained_cloud(self) -> None:
-        """Supprime le MP3 cloud retenu à l'arrivée d'un nouveau QR Drive."""
-        with self._cloud_lock:
-            path = self._last_cloud_path
-            self._last_cloud_path = None
-            self._last_cloud_item = None
-        if path:
-            try:
-                os.unlink(path)
-            except FileNotFoundError:
-                pass
-            except OSError:
-                logger.warning("Impossible de supprimer le MP3 temporaire %s", path)
-
     def _retain_cloud(self, item: CloudItem, path: str, generation: int,
-                      event: threading.Event) -> bool:
-        """Mémorise le téléchargement courant sans supplanter une nouvelle requête."""
+                      event: threading.Event) -> tuple[bool, str | None]:
+        """Remplace le temporaire retenu et renvoie l’ancien chemin à nettoyer."""
         with self._generation_lock:
             if generation != self._generation or event.is_set():
-                return False
+                return False, None
             with self._cloud_lock:
+                previous_path = self._last_cloud_path
                 self._last_cloud_path = path
                 self._last_cloud_item = item
-        return True
+        return True, previous_path
 
     def _play_cloud(self, item: CloudItem, generation: int, event: threading.Event,
                     reuse_retained: bool = False) -> None:
@@ -216,18 +200,36 @@ class MaelScan:
             except OSError:
                 pass
             return
-        if not self._retain_cloud(item, path, generation, event):
+        # Démarrer le nouveau MP3 avant de remplacer le fichier retenu : si
+        # le lecteur refuse le fichier, l’ancien téléchargement reste intact.
+        try:
+            started = self._play_if_current(path, generation, event)
+        except Exception:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+            raise
+        if not started:
             try:
                 os.unlink(path)
             except OSError:
                 pass
             return
-        if not self._play_if_current(path, generation, event):
+        retained, previous_path = self._retain_cloud(item, path, generation, event)
+        if not retained:
             try:
                 os.unlink(path)
             except OSError:
                 pass
             return
+        if previous_path and previous_path != path:
+            try:
+                os.unlink(previous_path)
+            except FileNotFoundError:
+                pass
+            except OSError:
+                logger.warning("Impossible de supprimer l’ancien MP3 temporaire %s", previous_path)
         self._publish_cloud_playing(base_setup, generation, event, True)
         try:
             self._wait_reader(generation, event)
@@ -236,7 +238,7 @@ class MaelScan:
 
     def _publish_cloud_playing(self, setup: TtsSetup, generation: int,
                                event: threading.Event, playing: bool) -> None:
-        """Affiche le libellé Drive localisé pendant la lecture du MP3."""
+        """Affiche le libellé cloud localisé pendant la lecture du MP3."""
         if self.on_audio_status and self._current(generation, event):
             message = (get_mode_message(MsgKey.MODE_DRIVE, setup.item.lang)
                        if playing else "")

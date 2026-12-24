@@ -6,7 +6,7 @@ mode_msg.py
 Traductions des **messages courts** affichés à l'écran par la couche
 ``TtsSetupBuilder``.
 
-Les clés internes (``"Mode cacher"``, ``"Mode dicter"``, ``"Mode Epeler"``, ``"Mode Drive"``,
+Les clés internes (``"Mode cacher"``, ``"Mode dicter"``, ``"Mode Epeler"``, ``"Mode Drive"`` (Drive/La Suite),
 ``"Mode épeler indisponible"``, ``"Mode épeler émojis"``) sont consommées
 par la fonction utilitaire :func:`get_mode_message` (mode, langue) qui
 renvoie le texte traduit, avec un repli français en cas de langue ou

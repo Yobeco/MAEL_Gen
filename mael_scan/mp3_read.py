@@ -170,7 +170,7 @@ class MiniaudioMp3Reader(Mp3Reader):
         self._notify_playback_status(pb)
 
     def _notify_playback_status(self, pb: _Playback) -> None:
-        """Publish current state; only downloaded Drive MP3 files are transport-visible."""
+        """Publish current state; only downloaded cloud MP3 files are transport-visible."""
         if self._current() is not pb:
             return
         with pb.lock:
