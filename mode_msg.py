@@ -6,7 +6,7 @@ mode_msg.py
 Traductions des **messages courts** affichés à l'écran par la couche
 ``TtsSetupBuilder``.
 
-Les clés internes (``"Mode cacher"``, ``"Mode dicter"``, ``"Mode Epeler"``,
+Les clés internes (``"Mode cacher"``, ``"Mode dicter"``, ``"Mode Epeler"``, ``"Mode Drive"``,
 ``"Mode épeler indisponible"``, ``"Mode épeler émojis"``) sont consommées
 par la fonction utilitaire :func:`get_mode_message` (mode, langue) qui
 renvoie le texte traduit, avec un repli français en cas de langue ou
@@ -41,6 +41,7 @@ class MsgKey(StrEnum):
     MODE_EPELER = "Mode Epeler"
     MODE_EPELER_NON_IMPLEMENTE = "Mode epeler non implemente"
     MODE_EPELER_EMOJI = "Mode epeler emoji"
+    MODE_DRIVE = "Mode Drive"
     MODE_MP3_TELECHARGEMENT = "Mode mp3 telechargement "
     MODE_MP3_ERREUR = "Mode mp3 erreur "
     LANGUE_INCONNUE = "Langue inconnue"
@@ -140,10 +141,9 @@ traductions = {
             "Spelmodus nog nie in hierdie taal geïmplementeer nie",
         "Mode epeler emoji":
             "⚠ MAEL verwerk nie emoji's nie",
-        "Mode mp3 telechargement ":
-            "🡇 Klank aflaai...",
-        "Mode mp3 erreur ":
-            "⚠ Aflaai fout...",
+        "Mode Drive": '♫ Luister na die klank',
+        "Mode mp3 telechargement ": '🡇 Klank aflaai...',
+        "Mode mp3 erreur ": '⚠ Aflaai fout...',
     },
     # Amharique
     "am": {
@@ -154,10 +154,9 @@ traductions = {
             "የፊደል አጻጻፍ ሁነታ በዚህ ቋንቋ ገና አልተተገበረም",
         "Mode epeler emoji":
             "⚠ MAEL ኢሞጂዎችን አያስኬድም",
-        "Mode mp3 telechargement ":
-            "🡇 ድምጽ በማውረድ ላይ...",
-        "Mode mp3 erreur ":
-            "⚠ የማውረድ ስህተት...",
+        "Mode Drive": '♫ ድምጹን ያዳምጡ',
+        "Mode mp3 telechargement ": '🡇 ድምጽ በማውረድ ላይ...',
+        "Mode mp3 erreur ": '⚠ የማውረድ ስህተት...',
     },
     # Arabe
     "ar": {
@@ -168,10 +167,9 @@ traductions = {
             "وضع التهجئة لم يتم تنفيذه بعد في هذه اللغة",
         "Mode epeler emoji":
             "⚠ MAEL لا يعالج الرموز التعبيرية",
-        "Mode mp3 telechargement ":
-            "🡇 جارٍ تنزيل الصوت...",
-        "Mode mp3 erreur ":
-            "⚠ خطأ في التنزيل...",
+        "Mode Drive": '♫ استمع إلى الصوت',
+        "Mode mp3 telechargement ": '🡇 جارٍ تنزيل الصوت...',
+        "Mode mp3 erreur ": '⚠ خطأ في التنزيل...',
     },
     # Bengali
     "bn": {
@@ -182,10 +180,9 @@ traductions = {
             "এই ভাষায় বানান মোড এখনও প্রয়োগ করা হয়নি",
         "Mode epeler emoji":
             "⚠ MAEL ইমোজি প্রক্রিয়া করে না",
-        "Mode mp3 telechargement ":
-            "🡇 অডিও ডাউনলোড হচ্ছে...",
-        "Mode mp3 erreur ":
-            "⚠ ডাউনলোড ত্রুটি...",
+        "Mode Drive": '♫ অডিও শুনুন',
+        "Mode mp3 telechargement ": '🡇 অডিও ডাউনলোড হচ্ছে...',
+        "Mode mp3 erreur ": '⚠ ডাউনলোড ত্রুটি...',
     },
     # Bosniaque
     "bs": {
@@ -196,10 +193,9 @@ traductions = {
             "Način sricanja još nije implementiran na ovom jeziku",
         "Mode epeler emoji":
             "⚠ MAEL ne obrađuje emodžije",
-        "Mode mp3 telechargement ":
-            "🡇 Preuzimanje zvuka...",
-        "Mode mp3 erreur ":
-            "⚠ Greška pri preuzimanju...",
+        "Mode Drive": '♫ Slušaj audio',
+        "Mode mp3 telechargement ": '🡇 Preuzimanje zvuka...',
+        "Mode mp3 erreur ": '⚠ Greška pri preuzimanju...',
     },
     # Bulgare
     "bg": {
@@ -210,10 +206,9 @@ traductions = {
             "Режимът за правопис все още не е внедрен на този език",
         "Mode epeler emoji":
             "⚠ MAEL не обработва емоджита",
-        "Mode mp3 telechargement ":
-            "🡇 Изтегляне на аудио...",
-        "Mode mp3 erreur ":
-            "⚠ Грешка при изтегляне...",
+        "Mode Drive": '♫ Слушай аудиото',
+        "Mode mp3 telechargement ": '🡇 Изтегляне на аудио...',
+        "Mode mp3 erreur ": '⚠ Грешка при изтегляне...',
     },
     # Catalan
     "ca": {
@@ -224,10 +219,9 @@ traductions = {
             "El mode de lletrejar encara no està implementat en aquest idioma",
         "Mode epeler emoji":
             "⚠ MAEL no processa els emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Descarregant àudio...",
-        "Mode mp3 erreur ":
-            "⚠ Error de descàrrega...",
+        "Mode Drive": "♫ Escolta l'àudio",
+        "Mode mp3 telechargement ": '🡇 Descarregant àudio...',
+        "Mode mp3 erreur ": '⚠ Error de descàrrega...',
     },
     # Chinois
     "zh": {
@@ -238,10 +232,9 @@ traductions = {
             "该语言尚未实现拼写模式",
         "Mode epeler emoji":
             "⚠ MAEL 不处理表情符号",
-        "Mode mp3 telechargement ":
-            "🡇 正在下载音频...",
-        "Mode mp3 erreur ":
-            "⚠ 下载错误...",
+        "Mode Drive": '♫ 收听音频',
+        "Mode mp3 telechargement ": '🡇 正在下载音频...',
+        "Mode mp3 erreur ": '⚠ 下载错误...',
     },
     # Croate
     "hr": {
@@ -252,10 +245,9 @@ traductions = {
             "Način sricanja još nije implementiran na ovom jeziku",
         "Mode epeler emoji":
             "⚠ MAEL ne obrađuje emoji znakove",
-        "Mode mp3 telechargement ":
-            "🡇 Preuzimanje zvuka...",
-        "Mode mp3 erreur ":
-            "⚠ Pogreška pri preuzimanju...",
+        "Mode Drive": '♫ Slušaj audio',
+        "Mode mp3 telechargement ": '🡇 Preuzimanje zvuka...',
+        "Mode mp3 erreur ": '⚠ Pogreška pri preuzimanju...',
     },
     # Tchèque
     "cs": {
@@ -266,10 +258,9 @@ traductions = {
             "Režim hláskování zatím není v tomto jazyce implementován",
         "Mode epeler emoji":
             "⚠ MAEL nezpracovává emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Stahování zvuku...",
-        "Mode mp3 erreur ":
-            "⚠ Chyba stahování...",
+        "Mode Drive": '♫ Poslouchej zvuk',
+        "Mode mp3 telechargement ": '🡇 Stahování zvuku...',
+        "Mode mp3 erreur ": '⚠ Chyba stahování...',
     },
     # Danois
     "da": {
@@ -280,10 +271,9 @@ traductions = {
             "Stavemåde er endnu ikke implementeret på dette sprog",
         "Mode epeler emoji":
             "⚠ MAEL behandler ikke emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Downloader lyd...",
-        "Mode mp3 erreur ":
-            "⚠ Downloadfejl...",
+        "Mode Drive": '♫ Lyt til lyden',
+        "Mode mp3 telechargement ": '🡇 Downloader lyd...',
+        "Mode mp3 erreur ": '⚠ Downloadfejl...',
     },
     # Néerlandais
     "nl": {
@@ -294,10 +284,9 @@ traductions = {
             "Spelmodus is nog niet geïmplementeerd in deze taal",
         "Mode epeler emoji":
             "⚠ MAEL verwerkt geen emoji's",
-        "Mode mp3 telechargement ":
-            "🡇 Audio downloaden...",
-        "Mode mp3 erreur ":
-            "⚠ Downloadfout...",
+        "Mode Drive": '♫ Luister naar de audio',
+        "Mode mp3 telechargement ": '🡇 Audio downloaden...',
+        "Mode mp3 erreur ": '⚠ Downloadfout...',
     },
     # Anglais
     "en": {
@@ -308,12 +297,11 @@ traductions = {
             "Spelling mode not yet implemented in this language",
         "Mode epeler emoji":
             "⚠ MAEL does not process emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Audio downloading...",
-        "Mode mp3 erreur ":
-            "⚠ Download Error...",
         "Langue inconnue": "⚠ Unknown language",
         "Mode non géré": "⚠ Unsupported mode",
+        "Mode Drive": '♫ Listen to the audio',
+        "Mode mp3 telechargement ": '🡇 Audio downloading...',
+        "Mode mp3 erreur ": '⚠ Download Error...',
     },
     # Estonien
     "et": {
@@ -324,10 +312,9 @@ traductions = {
             "Õigekirjarežiim pole selles keeles veel rakendatud",
         "Mode epeler emoji":
             "⚠ MAEL ei töötle emotikone",
-        "Mode mp3 telechargement ":
-            "🡇 Heli allalaadimine...",
-        "Mode mp3 erreur ":
-            "⚠ Allalaadimise viga...",
+        "Mode Drive": '♫ Kuula heli',
+        "Mode mp3 telechargement ": '🡇 Heli allalaadimine...',
+        "Mode mp3 erreur ": '⚠ Allalaadimise viga...',
     },
     # Filipino
     "tl": {
@@ -338,10 +325,9 @@ traductions = {
             "Ang spelling mode ay hindi pa naipapatupad sa wikang ito",
         "Mode epeler emoji":
             "⚠ Hindi pinoproseso ng MAEL ang mga emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Nagda-download ng audio...",
-        "Mode mp3 erreur ":
-            "⚠ Error sa pag-download...",
+        "Mode Drive": '♫ Pakinggan ang audio',
+        "Mode mp3 telechargement ": '🡇 Nagda-download ng audio...',
+        "Mode mp3 erreur ": '⚠ Error sa pag-download...',
     },
     # Finnois
     "fi": {
@@ -352,27 +338,24 @@ traductions = {
             "⚙ Tavausmoodia ei ole vielä toteutettu tällä kielellä",
         "Mode epeler emoji":
             "⚠ MAEL ei käsittele emojeita",
-        "Mode mp3 telechargement ":
-            "🡇 Ladataan ääntä...",
-        "Mode mp3 erreur ":
-            "⚠ Latausvirhe...",
+        "Mode Drive": '♫ Kuuntele ääntä',
+        "Mode mp3 telechargement ": '🡇 Ladataan ääntä...',
+        "Mode mp3 erreur ": '⚠ Latausvirhe...',
     },
     # Français
     "fr": {
         "Mode cacher": "👂 Écoute bien.",
         "Mode dicter": "🖉 Écris la dictée.",
         "Mode Epeler": "👂 Écoute les lettres.",
-        "Mode Drive" : "♫ Écoute l'audio",
         "Mode epeler non implemente":
             "⚙ Mode épeler pas encore implémenté dans cette langue",
         "Mode epeler emoji":
             "⚠ MAEL ne traite pas les émojis",
-        "Mode mp3 telechargement ":
-            "🡇 Téléchargement de l'audio...",
-        "Mode mp3 erreur ":
-            "⚠ Erreur de téléchargement...",
         "Langue inconnue": "⚠ Langue inconnue",
         "Mode non géré": "⚠ Mode non géré",
+        "Mode Drive": "♫ Écoute l'audio",
+        "Mode mp3 telechargement ": "🡇 Téléchargement de l'audio...",
+        "Mode mp3 erreur ": '⚠ Erreur de téléchargement...',
     },
     # Galicien
     "gl": {
@@ -383,10 +366,9 @@ traductions = {
             "O modo de deletrear aínda non está implementado neste idioma",
         "Mode epeler emoji":
             "⚠ MAEL non procesa os emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Descargando o audio...",
-        "Mode mp3 erreur ":
-            "⚠ Erro de descarga...",
+        "Mode Drive": '♫ Escoita o audio',
+        "Mode mp3 telechargement ": '🡇 Descargando o audio...',
+        "Mode mp3 erreur ": '⚠ Erro de descarga...',
     },
     # Allemand
     "de": {
@@ -397,10 +379,9 @@ traductions = {
             "Buchstabiermodus in dieser Sprache noch nicht implementiert",
         "Mode epeler emoji":
             "⚠ MAEL verarbeitet keine Emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Audio wird heruntergeladen...",
-        "Mode mp3 erreur ":
-            "⚠ Download-Fehler...",
+        "Mode Drive": '♫ Audio anhören',
+        "Mode mp3 telechargement ": '🡇 Audio wird heruntergeladen...',
+        "Mode mp3 erreur ": '⚠ Download-Fehler...',
     },
     # Grec
     "el": {
@@ -411,10 +392,9 @@ traductions = {
             "Η λειτουργία συλλαβισμού δεν έχει ακόμη υλοποιηθεί σε αυτή τη γλώσσα",
         "Mode epeler emoji":
             "⚠ Το MAEL δεν επεξεργάζεται emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Λήψη ήχου...",
-        "Mode mp3 erreur ":
-            "⚠ Σφάλμα λήψης...",
+        "Mode Drive": '♫ Άκουσε τον ήχο',
+        "Mode mp3 telechargement ": '🡇 Λήψη ήχου...',
+        "Mode mp3 erreur ": '⚠ Σφάλμα λήψης...',
     },
     # Gujarati
     "gu": {
@@ -425,10 +405,9 @@ traductions = {
             "આ ભાષામાં જોડણી મોડ હજી લાગુ કરવામાં આવ્યો નથી",
         "Mode epeler emoji":
             "⚠ MAEL ઇમોજી પ્રક્રિયા કરતું નથી",
-        "Mode mp3 telechargement ":
-            "🡇 ઓડિયો ડાઉનલોડ થઈ રહ્યું છે...",
-        "Mode mp3 erreur ":
-            "⚠ ડાઉનલોડ ભૂલ...",
+        "Mode Drive": '♫ ઑડિયો સાંભળો',
+        "Mode mp3 telechargement ": '🡇 ઓડિયો ડાઉનલોડ થઈ રહ્યું છે...',
+        "Mode mp3 erreur ": '⚠ ડાઉનલોડ ભૂલ...',
     },
     # Haoussa
     "ha": {
@@ -439,10 +418,9 @@ traductions = {
             "Ba a aiwatar da yanayin rubutu a wannan harshe ba tukuna",
         "Mode epeler emoji":
             "⚠ MAEL baya sarrafa emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Ana sauke sauti...",
-        "Mode mp3 erreur ":
-            "⚠ Kuskuren saukewa...",
+        "Mode Drive": '♫ Saurari sautin',
+        "Mode mp3 telechargement ": '🡇 Ana sauke sauti...',
+        "Mode mp3 erreur ": '⚠ Kuskuren saukewa...',
     },
     # Hébreu
     "he": {
@@ -453,10 +431,9 @@ traductions = {
             "מצב איות עדיין לא מיושם בשפה זו",
         "Mode epeler emoji":
             "⚠ MAEL לא מעבד אימוג'ים",
-        "Mode mp3 telechargement ":
-            "🡇 מוריד שמע...",
-        "Mode mp3 erreur ":
-            "⚠ שגיאת הורדה...",
+        "Mode Drive": '♫ האזן לשמע',
+        "Mode mp3 telechargement ": '🡇 מוריד שמע...',
+        "Mode mp3 erreur ": '⚠ שגיאת הורדה...',
     },
     # Hindi
     "hi": {
@@ -467,10 +444,9 @@ traductions = {
             "इस भाषा में वर्तनी मोड अभी लागू नहीं किया गया है",
         "Mode epeler emoji":
             "⚠ MAEL इमोजी को प्रोसेस नहीं करता",
-        "Mode mp3 telechargement ":
-            "🡇 ऑडियो डाउनलोड हो रहा है...",
-        "Mode mp3 erreur ":
-            "⚠ डाउनलोड त्रुटि...",
+        "Mode Drive": '♫ ऑडियो सुनें',
+        "Mode mp3 telechargement ": '🡇 ऑडियो डाउनलोड हो रहा है...',
+        "Mode mp3 erreur ": '⚠ डाउनलोड त्रुटि...',
     },
     # Hongrois
     "hu": {
@@ -481,10 +457,9 @@ traductions = {
             "A betűzési mód még nincs megvalósítva ezen a nyelven",
         "Mode epeler emoji":
             "⚠ A MAEL nem dolgoz fel emojikat",
-        "Mode mp3 telechargement ":
-            "🡇 Hang letöltése...",
-        "Mode mp3 erreur ":
-            "⚠ Letöltési hiba...",
+        "Mode Drive": '♫ Hallgasd meg a hangot',
+        "Mode mp3 telechargement ": '🡇 Hang letöltése...',
+        "Mode mp3 erreur ": '⚠ Letöltési hiba...',
     },
     # Islandais
     "is": {
@@ -495,10 +470,9 @@ traductions = {
             "Stafsetningahamur hefur ekki verið útfærður á þessu tungumáli ennþá",
         "Mode epeler emoji":
             "⚠ MAEL vinnur ekki með emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Hleð niður hljóði...",
-        "Mode mp3 erreur ":
-            "⚠ Niðurhalsvilla...",
+        "Mode Drive": '♫ Hlustaðu á hljóðið',
+        "Mode mp3 telechargement ": '🡇 Hleð niður hljóði...',
+        "Mode mp3 erreur ": '⚠ Niðurhalsvilla...',
     },
     # Indonésien
     "id": {
@@ -509,10 +483,9 @@ traductions = {
             "Mode ejaan belum diterapkan dalam bahasa ini",
         "Mode epeler emoji":
             "⚠ MAEL tidak memproses emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Mengunduh audio...",
-        "Mode mp3 erreur ":
-            "⚠ Kesalahan unduhan...",
+        "Mode Drive": '♫ Dengarkan audio',
+        "Mode mp3 telechargement ": '🡇 Mengunduh audio...',
+        "Mode mp3 erreur ": '⚠ Kesalahan unduhan...',
     },
     # Italien
     "it": {
@@ -523,10 +496,9 @@ traductions = {
             "Modalità spelling non ancora implementata in questa lingua",
         "Mode epeler emoji":
             "⚠ MAEL non gestisce le emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Download dell'audio in corso...",
-        "Mode mp3 erreur ":
-            "⚠ Errore di download...",
+        "Mode Drive": "♫ Ascolta l'audio",
+        "Mode mp3 telechargement ": "🡇 Download dell'audio in corso...",
+        "Mode mp3 erreur ": '⚠ Errore di download...',
     },
     # Japonais
     "ja": {
@@ -537,10 +509,9 @@ traductions = {
             "この言語ではスペルモードはまだ実装されていません",
         "Mode epeler emoji":
             "⚠ MAELは絵文字を処理しません",
-        "Mode mp3 telechargement ":
-            "🡇 音声をダウンロード中...",
-        "Mode mp3 erreur ":
-            "⚠ ダウンロードエラー...",
+        "Mode Drive": '♫ 音声を聴く',
+        "Mode mp3 telechargement ": '🡇 音声をダウンロード中...',
+        "Mode mp3 erreur ": '⚠ ダウンロードエラー...',
     },
     # Javanais
     "jv": {
@@ -551,10 +522,9 @@ traductions = {
             "Mode ejaan durung ditrapake ing basa iki",
         "Mode epeler emoji":
             "⚠ MAEL ora ngolah emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Ngundhuh audio...",
-        "Mode mp3 erreur ":
-            "⚠ Kesalahan undhuhan...",
+        "Mode Drive": '♫ Rungokna audio',
+        "Mode mp3 telechargement ": '🡇 Ngundhuh audio...',
+        "Mode mp3 erreur ": '⚠ Kesalahan undhuhan...',
     },
     # Kannada
     "kn": {
@@ -565,10 +535,9 @@ traductions = {
             "ಈ ಭಾಷೆಯಲ್ಲಿ ಕಾಗುಣಿತ ಮೋಡ್ ಇನ್ನೂ ಜಾರಿಗೆ ಬಂದಿಲ್ಲ",
         "Mode epeler emoji":
             "⚠ MAEL ಎಮೋಜಿಗಳನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವುದಿಲ್ಲ",
-        "Mode mp3 telechargement ":
-            "🡇 ಆಡಿಯೋ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
-        "Mode mp3 erreur ":
-            "⚠ ಡೌನ್‌ಲೋಡ್ ದೋಷ...",
+        "Mode Drive": '♫ ಆಡಿಯೊವನ್ನು ಆಲಿಸಿ',
+        "Mode mp3 telechargement ": '🡇 ಆಡಿಯೋ ಡೌನ್\u200cಲೋಡ್ ಆಗುತ್ತಿದೆ...',
+        "Mode mp3 erreur ": '⚠ ಡೌನ್\u200cಲೋಡ್ ದೋಷ...',
     },
     # Khmer
     "km": {
@@ -579,10 +548,9 @@ traductions = {
             "របៀបប្រកបមិនទាន់ត្រូវបានអនុវត្តនៅក្នុងភាសានេះទេ",
         "Mode epeler emoji":
             "⚠ MAEL មិនដំណើរការអេម៉ូជីទេ",
-        "Mode mp3 telechargement ":
-            "🡇 កំពុងទាញយកសំឡេង...",
-        "Mode mp3 erreur ":
-            "⚠ កំហុសក្នុងការទាញយក...",
+        "Mode Drive": '♫ ស្តាប់សំឡេង',
+        "Mode mp3 telechargement ": '🡇 កំពុងទាញយកសំឡេង...',
+        "Mode mp3 erreur ": '⚠ កំហុសក្នុងការទាញយក...',
     },
     # Coréen
     "ko": {
@@ -593,10 +561,9 @@ traductions = {
             "⚠ 이 언어에서는 철자 모드가 아직 구현되지 않았습니다",
         "Mode epeler emoji":
             "⚠ MAEL은 이모지를 처리하지 않습니다",
-        "Mode mp3 telechargement ":
-            "🡇 오디오 다운로드 중...",
-        "Mode mp3 erreur ":
-            "⚠ 다운로드 오류...",
+        "Mode Drive": '♫ 오디오 듣기',
+        "Mode mp3 telechargement ": '🡇 오디오 다운로드 중...',
+        "Mode mp3 erreur ": '⚠ 다운로드 오류...',
     },
     # Letton
     "lv": {
@@ -607,10 +574,9 @@ traductions = {
             "Pareizrakstības režīms šajā valodā vēl nav ieviests",
         "Mode epeler emoji":
             "⚠ MAEL neapstrādā emocijzīmes",
-        "Mode mp3 telechargement ":
-            "🡇 Lejupielādē audio...",
-        "Mode mp3 erreur ":
-            "⚠ Lejupielādes kļūda...",
+        "Mode Drive": '♫ Klausies audio',
+        "Mode mp3 telechargement ": '🡇 Lejupielādē audio...',
+        "Mode mp3 erreur ": '⚠ Lejupielādes kļūda...',
     },
     # Lituanien
     "lt": {
@@ -621,10 +587,9 @@ traductions = {
             "Rašybos režimas šioje kalboje dar neįdiegtas",
         "Mode epeler emoji":
             "⚠ MAEL neapdoroja jaustukų",
-        "Mode mp3 telechargement ":
-            "🡇 Atsisiunčiamas garsas...",
-        "Mode mp3 erreur ":
-            "⚠ Atsisiuntimo klaida...",
+        "Mode Drive": '♫ Klausykis garso įrašo',
+        "Mode mp3 telechargement ": '🡇 Atsisiunčiamas garsas...',
+        "Mode mp3 erreur ": '⚠ Atsisiuntimo klaida...',
     },
     # Malais
     "ms": {
@@ -635,10 +600,9 @@ traductions = {
             "Mod ejaan belum dilaksanakan dalam bahasa ini",
         "Mode epeler emoji":
             "⚠ MAEL tidak memproses emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Memuat turun audio...",
-        "Mode mp3 erreur ":
-            "⚠ Ralat muat turun...",
+        "Mode Drive": '♫ Dengar audio',
+        "Mode mp3 telechargement ": '🡇 Memuat turun audio...',
+        "Mode mp3 erreur ": '⚠ Ralat muat turun...',
     },
     # Malayalam
     "ml": {
@@ -649,10 +613,9 @@ traductions = {
             "ഈ ഭാഷയിൽ അക്ഷരവിന്യാസ മോഡ് ഇതുവരെ നടപ്പിലാക്കിയിട്ടില്ല",
         "Mode epeler emoji":
             "⚠ MAEL ഇമോജികൾ പ്രോസസ്സ് ചെയ്യുന്നില്ല",
-        "Mode mp3 telechargement ":
-            "🡇 ഓഡിയോ ഡൗൺലോഡ് ചെയ്യുന്നു...",
-        "Mode mp3 erreur ":
-            "⚠ ഡൗൺലോഡ് പിശക്...",
+        "Mode Drive": '♫ ഓഡിയോ കേൾക്കുക',
+        "Mode mp3 telechargement ": '🡇 ഓഡിയോ ഡൗൺലോഡ് ചെയ്യുന്നു...',
+        "Mode mp3 erreur ": '⚠ ഡൗൺലോഡ് പിശക്...',
     },
     # Marathi
     "mr": {
@@ -663,10 +626,9 @@ traductions = {
             "या भाषेत स्पेलिंग मोड अद्याप लागू केलेला नाही",
         "Mode epeler emoji":
             "⚠ MAEL इमोजी प्रक्रिया करत नाही",
-        "Mode mp3 telechargement ":
-            "🡇 ऑडिओ डाउनलोड होत आहे...",
-        "Mode mp3 erreur ":
-            "⚠ डाउनलोड त्रुटी...",
+        "Mode Drive": '♫ ऑडिओ ऐका',
+        "Mode mp3 telechargement ": '🡇 ऑडिओ डाउनलोड होत आहे...',
+        "Mode mp3 erreur ": '⚠ डाउनलोड त्रुटी...',
     },
     # Birman
     "my": {
@@ -677,10 +639,9 @@ traductions = {
             "ဤဘာသာစကားတွင် စာလုံးပေါင်းမုဒ်ကို မအကောင်အထည်ဖော်ရသေးပါ",
         "Mode epeler emoji":
             "⚠ MAEL သည် အီမိုဂျီများကို မလုပ်ဆောင်ပါ",
-        "Mode mp3 telechargement ":
-            "🡇 အသံဒေါင်းလုဒ်လုပ်နေသည်...",
-        "Mode mp3 erreur ":
-            "⚠ ဒေါင်းလုဒ်အမှား...",
+        "Mode Drive": '♫ အသံကို နားထောင်ပါ',
+        "Mode mp3 telechargement ": '🡇 အသံဒေါင်းလုဒ်လုပ်နေသည်...',
+        "Mode mp3 erreur ": '⚠ ဒေါင်းလုဒ်အမှား...',
     },
     # Népalais
     "ne": {
@@ -691,10 +652,9 @@ traductions = {
             "यो भाषामा हिज्जे मोड अझै लागू गरिएको छैन",
         "Mode epeler emoji":
             "⚠ MAEL ले इमोजी प्रशोधन गर्दैन",
-        "Mode mp3 telechargement ":
-            "🡇 अडियो डाउनलोड हुँदैछ...",
-        "Mode mp3 erreur ":
-            "⚠ डाउनलोड त्रुटि...",
+        "Mode Drive": '♫ अडियो सुन्नुहोस्',
+        "Mode mp3 telechargement ": '🡇 अडियो डाउनलोड हुँदैछ...',
+        "Mode mp3 erreur ": '⚠ डाउनलोड त्रुटि...',
     },
     # Norvégien
     "no": {
@@ -705,10 +665,9 @@ traductions = {
             "Stavemodus er ennå ikke implementert på dette språket",
         "Mode epeler emoji":
             "⚠ MAEL behandler ikke emojier",
-        "Mode mp3 telechargement ":
-            "🡇 Laster ned lyd...",
-        "Mode mp3 erreur ":
-            "⚠ Nedlastingsfeil...",
+        "Mode Drive": '♫ Lytt til lyden',
+        "Mode mp3 telechargement ": '🡇 Laster ned lyd...',
+        "Mode mp3 erreur ": '⚠ Nedlastingsfeil...',
     },
     # Polonais
     "pl": {
@@ -719,10 +678,9 @@ traductions = {
             "Tryb literowania nie został jeszcze zaimplementowany w tym języku",
         "Mode epeler emoji":
             "⚠ MAEL nie przetwarza emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Pobieranie dźwięku...",
-        "Mode mp3 erreur ":
-            "⚠ Błąd pobierania...",
+        "Mode Drive": '♫ Posłuchaj dźwięku',
+        "Mode mp3 telechargement ": '🡇 Pobieranie dźwięku...',
+        "Mode mp3 erreur ": '⚠ Błąd pobierania...',
     },
     # Portugais
     "pt": {
@@ -733,10 +691,9 @@ traductions = {
             "Modo soletrar ainda não implementado neste idioma",
         "Mode epeler emoji":
             "⚠ O MAEL não processa emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Baixando áudio...",
-        "Mode mp3 erreur ":
-            "⚠ Erro de download...",
+        "Mode Drive": '♫ Ouça o áudio',
+        "Mode mp3 telechargement ": '🡇 Baixando áudio...',
+        "Mode mp3 erreur ": '⚠ Erro de download...',
     },
     # Pendjabi
     "pa": {
@@ -747,10 +704,9 @@ traductions = {
             "ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਸਪੈਲਿੰਗ ਮੋਡ ਅਜੇ ਲਾਗੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ",
         "Mode epeler emoji":
             "⚠ MAEL ਇਮੋਜੀ ਨੂੰ ਪ੍ਰੋਸੈਸ ਨਹੀਂ ਕਰਦਾ",
-        "Mode mp3 telechargement ":
-            "🡇 ਆਡੀਓ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...",
-        "Mode mp3 erreur ":
-            "⚠ ਡਾਊਨਲੋਡ ਗਲਤੀ...",
+        "Mode Drive": '♫ ਆਡੀਓ ਸੁਣੋ',
+        "Mode mp3 telechargement ": '🡇 ਆਡੀਓ ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...',
+        "Mode mp3 erreur ": '⚠ ਡਾਊਨਲੋਡ ਗਲਤੀ...',
     },
     # Roumain
     "ro": {
@@ -761,10 +717,9 @@ traductions = {
             "Modul de silabisire nu este încă implementat în această limbă",
         "Mode epeler emoji":
             "⚠ MAEL nu procesează emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Se descarcă audio...",
-        "Mode mp3 erreur ":
-            "⚠ Eroare de descărcare...",
+        "Mode Drive": '♫ Ascultă sunetul',
+        "Mode mp3 telechargement ": '🡇 Se descarcă audio...',
+        "Mode mp3 erreur ": '⚠ Eroare de descărcare...',
     },
     # Russe
     "ru": {
@@ -775,10 +730,9 @@ traductions = {
             "Режим произношения по буквам ещё не реализован в этом языке",
         "Mode epeler emoji":
             "⚠ MAEL не обрабатывает эмодзи",
-        "Mode mp3 telechargement ":
-            "🡇 Загрузка аудио...",
-        "Mode mp3 erreur ":
-            "⚠ Ошибка загрузки...",
+        "Mode Drive": '♫ Слушай аудио',
+        "Mode mp3 telechargement ": '🡇 Загрузка аудио...',
+        "Mode mp3 erreur ": '⚠ Ошибка загрузки...',
     },
     # Serbe
     "sr": {
@@ -789,10 +743,9 @@ traductions = {
             "Način sricanja još nije implementiran na ovom jeziku",
         "Mode epeler emoji":
             "⚠ MAEL ne obrađuje emodžije",
-        "Mode mp3 telechargement ":
-            "🡇 Preuzimanje zvuka...",
-        "Mode mp3 erreur ":
-            "⚠ Greška pri preuzimanju...",
+        "Mode Drive": '♫ Слушај аудио',
+        "Mode mp3 telechargement ": '🡇 Preuzimanje zvuka...',
+        "Mode mp3 erreur ": '⚠ Greška pri preuzimanju...',
     },
     # Cingalais
     "si": {
@@ -803,10 +756,9 @@ traductions = {
             "මෙම භාෂාවේ අක්ෂර වින්‍යාස මාදිලිය තවම ක්‍රියාත්මක කර නැත",
         "Mode epeler emoji":
             "⚠ MAEL ඉමෝජි සකසයන්නේ නැත",
-        "Mode mp3 telechargement ":
-            "🡇 ශ්‍රව්‍ය බාගත වෙමින්...",
-        "Mode mp3 erreur ":
-            "⚠ බාගැනීමේ දෝෂය...",
+        "Mode Drive": '♫ ශ්\u200dරව්\u200dයයට සවන් දෙන්න',
+        "Mode mp3 telechargement ": '🡇 ශ්\u200dරව්\u200dය බාගත වෙමින්...',
+        "Mode mp3 erreur ": '⚠ බාගැනීමේ දෝෂය...',
     },
     # Slovaque
     "sk": {
@@ -817,10 +769,9 @@ traductions = {
             "Režim hláskovania zatiaľ nie je v tomto jazyku implementovaný",
         "Mode epeler emoji":
             "⚠ MAEL nespracúva emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Sťahovanie zvuku...",
-        "Mode mp3 erreur ":
-            "⚠ Chyba sťahovania...",
+        "Mode Drive": '♫ Vypočuj si zvuk',
+        "Mode mp3 telechargement ": '🡇 Sťahovanie zvuku...',
+        "Mode mp3 erreur ": '⚠ Chyba sťahovania...',
     },
     # Espagnol
     "es": {
@@ -831,10 +782,9 @@ traductions = {
             "Modo deletrear aún no implementado en este idioma",
         "Mode epeler emoji":
             "⚠ MAEL no procesa los emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Descargando audio...",
-        "Mode mp3 erreur ":
-            "⚠ Error de descarga...",
+        "Mode Drive": '♫ Escucha el audio',
+        "Mode mp3 telechargement ": '🡇 Descargando audio...',
+        "Mode mp3 erreur ": '⚠ Error de descarga...',
     },
     # Soundanais
     "su": {
@@ -845,10 +795,9 @@ traductions = {
             "Mode éjahan can digunakeun dina ieu basa",
         "Mode epeler emoji":
             "⚠ MAEL henteu ngolah emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Ngundeur audio...",
-        "Mode mp3 erreur ":
-            "⚠ Kasalahan undeuran...",
+        "Mode Drive": '♫ Dangukeun audiona',
+        "Mode mp3 telechargement ": '🡇 Ngundeur audio...',
+        "Mode mp3 erreur ": '⚠ Kasalahan undeuran...',
     },
     # Suédois
     "sv": {
@@ -859,10 +808,9 @@ traductions = {
             "Stavningsläget är ännu inte implementerat på detta språk",
         "Mode epeler emoji":
             "⚠ MAEL bearbetar inte emojier",
-        "Mode mp3 telechargement ":
-            "🡇 Laddar ner ljud...",
-        "Mode mp3 erreur ":
-            "⚠ Nedladdningsfel...",
+        "Mode Drive": '♫ Lyssna på ljudet',
+        "Mode mp3 telechargement ": '🡇 Laddar ner ljud...',
+        "Mode mp3 erreur ": '⚠ Nedladdningsfel...',
     },
     # Swahili
     "sw": {
@@ -873,10 +821,9 @@ traductions = {
             "Hali ya tahajia bado haijatekelezwa katika lugha hii",
         "Mode epeler emoji":
             "⚠ MAEL haichakati emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Inapakua sauti...",
-        "Mode mp3 erreur ":
-            "⚠ Hitilafu ya upakuaji...",
+        "Mode Drive": '♫ Sikiliza sauti',
+        "Mode mp3 telechargement ": '🡇 Inapakua sauti...',
+        "Mode mp3 erreur ": '⚠ Hitilafu ya upakuaji...',
     },
     # Tamoul
     "ta": {
@@ -887,10 +834,9 @@ traductions = {
             "இந்த மொழியில் எழுத்துப்பிழை பயன்முறை இன்னும் செயல்படுத்தப்படவில்லை",
         "Mode epeler emoji":
             "⚠ MAEL வரைபடக்குறியீடுகளை செயலாக்குவதில்லை",
-        "Mode mp3 telechargement ":
-            "🡇 ஒலி பதிவிறக்கப்படுகிறது...",
-        "Mode mp3 erreur ":
-            "⚠ பதிவிறக்கப் பிழை...",
+        "Mode Drive": '♫ ஒலியைக் கேளுங்கள்',
+        "Mode mp3 telechargement ": '🡇 ஒலி பதிவிறக்கப்படுகிறது...',
+        "Mode mp3 erreur ": '⚠ பதிவிறக்கப் பிழை...',
     },
     # Télougou
     "te": {
@@ -901,10 +847,9 @@ traductions = {
             "ఈ భాషలో స్పెల్లింగ్ మోడ్ ఇంకా అమలు చేయబడలేదు",
         "Mode epeler emoji":
             "⚠ MAEL ఎమోజీలను ప్రాసెస్ చేయదు",
-        "Mode mp3 telechargement ":
-            "🡇 ఆడియో డౌన్‌లోడ్ అవుతోంది...",
-        "Mode mp3 erreur ":
-            "⚠ డౌన్‌లోడ్ లోపం...",
+        "Mode Drive": '♫ ఆడియో వినండి',
+        "Mode mp3 telechargement ": '🡇 ఆడియో డౌన్\u200cలోడ్ అవుతోంది...',
+        "Mode mp3 erreur ": '⚠ డౌన్\u200cలోడ్ లోపం...',
     },
     # Thaï
     "th": {
@@ -915,10 +860,9 @@ traductions = {
             "โหมดการสะกดยังไม่ได้ใช้งานในภาษานี้",
         "Mode epeler emoji":
             "⚠ MAEL ไม่ประมวลผลอีโมจิ",
-        "Mode mp3 telechargement ":
-            "🡇 กำลังดาวน์โหลดเสียง...",
-        "Mode mp3 erreur ":
-            "⚠ ข้อผิดพลาดในการดาวน์โหลด...",
+        "Mode Drive": '♫ ฟังเสียง',
+        "Mode mp3 telechargement ": '🡇 กำลังดาวน์โหลดเสียง...',
+        "Mode mp3 erreur ": '⚠ ข้อผิดพลาดในการดาวน์โหลด...',
     },
     # Turc
     "tr": {
@@ -929,10 +873,9 @@ traductions = {
             "Heceleme modu bu dilde henüz uygulanmadı",
         "Mode epeler emoji":
             "⚠ MAEL emojileri işlemez",
-        "Mode mp3 telechargement ":
-            "🡇 Ses indiriliyor...",
-        "Mode mp3 erreur ":
-            "⚠ İndirme hatası...",
+        "Mode Drive": '♫ Sesi dinle',
+        "Mode mp3 telechargement ": '🡇 Ses indiriliyor...',
+        "Mode mp3 erreur ": '⚠ İndirme hatası...',
     },
     # Ukrainien
     "uk": {
@@ -943,10 +886,9 @@ traductions = {
             "Режим промовляння по літерах ще не реалізовано в цій мові",
         "Mode epeler emoji":
             "⚠ MAEL не обробляє емодзі",
-        "Mode mp3 telechargement ":
-            "🡇 Завантаження аудіо...",
-        "Mode mp3 erreur ":
-            "⚠ Помилка завантаження...",
+        "Mode Drive": '♫ Послухай аудіо',
+        "Mode mp3 telechargement ": '🡇 Завантаження аудіо...',
+        "Mode mp3 erreur ": '⚠ Помилка завантаження...',
     },
     # Ourdou
     "ur": {
@@ -957,10 +899,9 @@ traductions = {
             "اس زبان میں ہجے کا موڈ ابھی نافذ نہیں کیا گیا",
         "Mode epeler emoji":
             "⚠ MAEL ایموجی پر کارروائی نہیں کرتا",
-        "Mode mp3 telechargement ":
-            "🡇 آڈیو ڈاؤن لوڈ ہو رہی ہے...",
-        "Mode mp3 erreur ":
-            "⚠ ڈاؤن لوڈ کی خرابی...",
+        "Mode Drive": '♫ آڈیو سنیں',
+        "Mode mp3 telechargement ": '🡇 آڈیو ڈاؤن لوڈ ہو رہی ہے...',
+        "Mode mp3 erreur ": '⚠ ڈاؤن لوڈ کی خرابی...',
     },
     # Vietnamien
     "vi": {
@@ -971,10 +912,9 @@ traductions = {
             "Chế độ đánh vần chưa được triển khai trong ngôn ngữ này",
         "Mode epeler emoji":
             "⚠ MAEL không xử lý emoji",
-        "Mode mp3 telechargement ":
-            "🡇 Đang tải âm thanh...",
-        "Mode mp3 erreur ":
-            "⚠ Lỗi tải xuống...",
+        "Mode Drive": '♫ Nghe âm thanh',
+        "Mode mp3 telechargement ": '🡇 Đang tải âm thanh...',
+        "Mode mp3 erreur ": '⚠ Lỗi tải xuống...',
     },
     # Gallois
     "cy": {
@@ -985,10 +925,9 @@ traductions = {
             "Nid yw'r modd sillafu wedi'i weithredu yn yr iaith hon eto",
         "Mode epeler emoji":
             "⚠ Nid yw MAEL yn prosesu emojis",
-        "Mode mp3 telechargement ":
-            "🡇 Yn llwytho sain i lawr...",
-        "Mode mp3 erreur ":
-            "⚠ Gwall llwytho i lawr...",
+        "Mode Drive": '♫ Gwrando ar y sain',
+        "Mode mp3 telechargement ": '🡇 Yn llwytho sain i lawr...',
+        "Mode mp3 erreur ": '⚠ Gwall llwytho i lawr...',
     },
 }
 

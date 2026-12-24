@@ -38,6 +38,7 @@ class MaelScan:
         self.on_audio_status = on_audio_status
         self.tts_setup_builder = TtsSetupBuilder()
         self.last_tts_item: TtsItem | None = None
+        self.last_scan_lang = "fr"
         self.last_tts_setup: TtsSetup | None = None
         if reader is None:
             from mael_scan.mp3_read import create_mp3_reader
@@ -80,6 +81,7 @@ class MaelScan:
         raws = self.scanner.scan(source)
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
         items = parse_all(raws)
+        self.last_tts_item = None
         # Un nouveau QR Drive marque le remplacement du temporaire retenu.
         # Les scans sans QR Drive ne touchent pas au fichier, afin que Repeat
         # reste possible après un autre type de scan.
@@ -89,6 +91,7 @@ class MaelScan:
         for item in items:
             if isinstance(item, TtsItem):
                 self.last_tts_item = item
+                self.last_scan_lang = item.lang or "fr"
                 setup = self.tts_setup_builder.build(item)
                 self.last_tts_setup = setup
                 actions.append(("tts", setup))
@@ -158,16 +161,21 @@ class MaelScan:
     def _play_cloud(self, item: CloudItem, generation: int, event: threading.Event,
                     reuse_retained: bool = False) -> None:
         """Lit le MP3 cloud retenu ou, si nécessaire, le télécharge."""
+        lang = self.last_scan_lang or "fr"
+        base_setup = self.tts_setup_builder.build(TtsItem(
+            raw=item.raw, original=item.text, text=item.text, lang=lang, mode="lire"
+        ))
         if reuse_retained:
             with self._cloud_lock:
                 retained_item, retained_path = self._last_cloud_item, self._last_cloud_path
             if retained_item == item and retained_path and os.path.isfile(retained_path):
                 if self._current(generation, event) and self._play_if_current(retained_path, generation, event):
-                    self._wait_reader(generation, event)
+                    self._publish_cloud_playing(base_setup, generation, event, True)
+                    try:
+                        self._wait_reader(generation, event)
+                    finally:
+                        self._publish_cloud_playing(base_setup, generation, event, False)
                 return
-        base_setup = self.tts_setup_builder.build(TtsItem(
-            raw=item.raw, original=item.text, text=item.text, lang="fr", mode="lire"
-        ))
         def download_start() -> None:
             if self.on_audio_status and self._current(generation, event):
                 self.on_audio_status(replace(
@@ -220,7 +228,19 @@ class MaelScan:
             except OSError:
                 pass
             return
-        self._wait_reader(generation, event)
+        self._publish_cloud_playing(base_setup, generation, event, True)
+        try:
+            self._wait_reader(generation, event)
+        finally:
+            self._publish_cloud_playing(base_setup, generation, event, False)
+
+    def _publish_cloud_playing(self, setup: TtsSetup, generation: int,
+                               event: threading.Event, playing: bool) -> None:
+        """Affiche le libellé Drive localisé pendant la lecture du MP3."""
+        if self.on_audio_status and self._current(generation, event):
+            message = (get_mode_message(MsgKey.MODE_DRIVE, setup.item.lang)
+                       if playing else "")
+            self.on_audio_status(replace(setup, to_pronounce=(), to_show=message))
 
     def _play_setup(self, setup: TtsSetup, slow: bool, generation: int,
                     event: threading.Event) -> None:

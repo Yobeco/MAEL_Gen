@@ -79,6 +79,7 @@ MODES_CLOUD = (MODE_GD, MODE_NC, MODE_LS)
 
 # Préfixe Google Drive
 GD_PREFIX = "/gd/"
+# VÉRIFIER L'UTILITÉ !!! REDONDANT AVEC "mode_msg.py" !!!
 CLOUD_PREFIXES = {
     "gd": (MODE_GD, "♫ Écoute l'audio"),
     "nc": (MODE_NC, "♫ Écoute l'audio"),
