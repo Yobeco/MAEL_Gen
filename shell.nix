@@ -21,6 +21,9 @@ let
     # --- Génération de QR codes (MAEL_V6.0) ----------------------------
     qrcode         # Fournit le module 'qrcode'
 
+    # --- Téléchargement Google Drive ---------------------------------
+    gdown          # Téléchargement Google Drive, fourni par nixpkgs
+
     # --- Détection et annotation PDF (MAEL_Verif_PDF) ------------------
     zxing-cpp      # Fournit le module 'zxingcpp' (lecture des QR codes)
     opencv4        # Fournit 'cv2' (remplace 'opencv-python' de pip)
@@ -79,7 +82,7 @@ pkgs.mkShell {
     echo "🚀 Environnement NixOS pour MAEL activé."
     echo "🐍 Version Python : $(python --version)"
     echo "📦 Modules Python : tkinter, ttkbootstrap, qrcode, pillow, cv2,"
-    echo "                    numpy, zxingcpp, fpdf, pypdf, pypdfium2, pyperclip, gtts, miniaudio"
+    echo "                    numpy, zxingcpp, fpdf, pypdf, pypdfium2, pyperclip, gtts, miniaudio, gdown"
     echo "🖥️  Presse-papier  : xclip, xsel, wl-clipboard"
     echo "🧰 Dev tools      : ipython, pytest, black, ruff, git"
     echo "🔊 Audio          : alsa-lib, libpulseaudio, pipewire"
