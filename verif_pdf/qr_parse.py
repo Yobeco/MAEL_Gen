@@ -52,6 +52,7 @@ from .qr_dto import (
 )
 
 from mael_obfus import Obfus
+from drive_urls import CLOUD_MODES, CLOUD_LABEL, INTERNAL_PREFIXES
 
 
 # Modes du domaine — définis ici pour que qr_dto reste limité aux DTO.
@@ -59,15 +60,13 @@ MODE_LIRE = "lire"
 MODE_DICTER = "dicter"
 MODE_EPELER = "epeler"
 MODE_CACHER = "cacher"
-MODE_GD = "gd"
-MODE_NC = "nc"
-MODE_LS = "ls"
+MODE_GD, MODE_NC, MODE_LS = CLOUD_MODES
 MODE_WIFI = "wifi"
 # Langue par defaut utilisee quand aucun prefixe <xxXXX> n'est detecte.
 # On utilise le code court "fr" (cle racine du dictionnaire lang_tts)
 # pour rester aligne avec la resolution de langue de TtsSetupBuilder.
 LANG_DEFAULT = "fr"
-MODES_CLOUD = (MODE_GD, MODE_NC, MODE_LS)
+MODES_CLOUD = tuple(CLOUD_MODES)
 
 
 # ======================================================================
@@ -78,13 +77,8 @@ MODES_CLOUD = (MODE_GD, MODE_NC, MODE_LS)
 # qui définissent les valeurs légitimes du champ `mode` de TtsItem).
 
 # Préfixe Google Drive
-GD_PREFIX = "/gd/"
-# VÉRIFIER L'UTILITÉ !!! REDONDANT AVEC "mode_msg.py" !!!
-CLOUD_PREFIXES = {
-    "gd": (MODE_GD, "♫ Écoute l'audio"),
-    "nc": (MODE_NC, "♫ Écoute l'audio"),
-    "ls": (MODE_LS, "♫ Écoute l'audio"),
-}
+GD_PREFIX = INTERNAL_PREFIXES[MODE_GD]
+CLOUD_PREFIXES = {mode: (mode, CLOUD_LABEL) for mode in CLOUD_MODES}
 
 # Suffixes de mode
 SUFFIX_DICTER = "#d"
@@ -221,13 +215,10 @@ def _parse_wifi(decrypted: str, raw: RawQr) -> WifiItem | None:
 
 def _parse_cloud(decrypted: str, raw: RawQr) -> CloudItem | None:
     """Analyse un identifiant opaque de service cloud."""
-    if not decrypted.startswith("/"):
-        return None
-    parts = decrypted.split("/", 2)
-    if len(parts) != 3 or parts[1] not in CLOUD_PREFIXES or not parts[2]:
-        return None
-    mode, label = CLOUD_PREFIXES[parts[1]]
-    return CloudItem(raw, mode, parts[2], label)
+    for mode, prefix in INTERNAL_PREFIXES.items():
+        if decrypted.startswith(prefix) and decrypted[len(prefix):]:
+            return CloudItem(raw, mode, decrypted[len(prefix):], CLOUD_LABEL)
+    return None
 
 
 # ======================================================================

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.request import Request, urlopen
 
-from . import dico_url
+from . import build_url
 from verif_pdf.qr_dto import CloudItem
 
 logger = logging.getLogger(__name__)
@@ -77,7 +77,7 @@ class Mp3Fetch:
         """Télécharge, vérifie le MP3 puis renvoie le chemin temporaire."""
         if not isinstance(cloud_item, CloudItem):
             raise TypeError("fetch attend un CloudItem.")
-        url = dico_url.build_url(cloud_item)
+        url = build_url.build_url(cloud_item)
         temporary: str | None = None
         started = False
         try:

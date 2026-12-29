@@ -113,6 +113,7 @@ import platform  # Pour détecter l'OS et choisir le module correspondant
 
 # Import de la classe d'obfuscation depuis le fichier externe mael_obfus.py
 from mael_obfus import Obfus
+from drive_urls import has_source_url, normalize_source_urls
 
 # Import conditionnel du traitement PDF (peut échouer si les dépendances ne sont pas installées).
 # Un flag et un message d'erreur permettent de dégrader proprement l'application au lieu de planter au démarrage.
@@ -603,11 +604,6 @@ def application(disp):
         # Liste des exceptions : balises longues non réductibles = alternatives aux pays par défaut pour MIT app inventor
         except_list = ["<enAUS>", "<enIND>", "<enUSA>", "<esESP>", "<frCAN>", "<nlBEL>", "<ptPRT>"]
 
-        # Liste des URL à adapter
-            # Cas 0 -->        Google Drive
-        url_list = ["https://drive.google.com/file/d/"]
-        conv_list = ["/gd/"]          # Balise qui sera remplacée dans MAEl Scan par : https://drive.google.com/uc?id=
-
         # Création des balises longues
         balise_longue = "<" + langue.get() + pays.get() + ">"
 
@@ -625,12 +621,8 @@ def application(disp):
         # Fonction qui modifie les URL pour les rendre compatibles avec MAEL
         def adapt_url():
             nonlocal text_colle
-            # ==> Cas Google Drive :
-            if url_list[0] in text_colle:
-                text_colle = text_colle.replace(url_list[0], conv_list[0])
-                indice = text_colle.rfind("/view")
-                if indice != -1:
-                    text_colle = text_colle[:indice]
+            # Normalize recognized cloud source links using shared URL rules.
+            text_colle = normalize_source_urls(text_colle)
 
          # Création d'une fonction pour créer la balise courte à partir de la balise longue.
         def compres_balise(bl):
@@ -638,7 +630,7 @@ def application(disp):
 
             if global_type == 0:
                 if bl in except_list:
-                    if url_list[0] in text_colle:
+                    if has_source_url(text_colle):
                         balise = ""
                     else:
                         balise = balise_longue
@@ -647,25 +639,25 @@ def application(disp):
                         balise = "<fr>"
                     else:
                         balise = ""
-                elif url_list[0] in text_colle:
+                elif has_source_url(text_colle):
                     balise = ""
                 else:
                     balise = "<" + langue.get() + ">"
 
             if global_type == 1:
-                if url_list[0] in text_colle:
+                if has_source_url(text_colle):
                     balise = ""
                 else:
                     balise = "-bm-"
 
             if global_type == 2:
-                if url_list[0] in text_colle:
+                if has_source_url(text_colle):
                     balise = ""
                 else:
                     balise = "*fr*"
 
             if global_type == 3:
-                if url_list[0] in text_colle:
+                if has_source_url(text_colle):
                     balise = ""
                 else:
                     balise = "*es*"
