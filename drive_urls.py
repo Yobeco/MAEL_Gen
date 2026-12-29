@@ -34,14 +34,16 @@ SOURCE_URL_RULES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
             re.IGNORECASE,
         ),
     ),
-    # La Suite accepts only a complete HTTPS item URL. Anchoring both ends
-    # rejects a trailing slash, query/fragment, or any additional path.
+    # La Suite item URLs may include a path after the UUID. Capture only the
+    # UUID: any slash suffix is provider navigation data, not part of the ID.
+    # Anchoring both ends still requires the exact HTTPS host and item prefix,
+    # and disallows query/fragment additions and surrounding unrelated text.
     (
         "ls",
         re.compile(
             r"\Ahttps://fichiers\.numerique\.gouv\.fr/explorer/items/files/"
             r"([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-"
-            r"[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})\Z"
+            r"[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})(?:/[^?#\s]*)?\Z"
         ),
     ),
 )
