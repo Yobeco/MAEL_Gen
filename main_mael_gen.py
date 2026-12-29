@@ -670,14 +670,14 @@ def application(disp):
         # --------   Création du texte qui sera mis dans le code QR   --------#
 
         adapt_url()
-        # A canonical Drive payload is the normalized bare provider ID; URLs
-        # embedded in other text retain the ordinary mode-suffix behavior.
-        is_drive_payload = text_colle.startswith("/gd/")
+        # Canonical cloud payloads (Drive or La Suite) must remain bare IDs;
+        # URLs embedded in other text retain the ordinary mode-suffix behavior.
+        is_cloud_payload = text_colle.startswith(("/gd/", "/ls/"))
 
         text = balise_courte + text_colle
 
         # Ajouter la balise de fin pour le mode "Dictée" ou "Èpeler"
-        if not is_drive_payload:
+        if not is_cloud_payload:
             if global_mode == "dicter":
                 text = text + "#d"
             if global_mode == "epeler":

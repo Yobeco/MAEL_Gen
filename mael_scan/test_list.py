@@ -19,7 +19,9 @@ strings_to_obfus : tuple[str, ...]
 
 strings_to_obfus = (
     # "/gd/1IHf9ayDGjCthJhKmzstr0ZUUvZVcJH8P",
-    "/gd/1Qobv778M2ioidA_2Cnjv2lD8BbE2ovtB",
+    # "/gd/1Qobv778M2ioidA_2Cnjv2lD8BbE2ovtB",
+    # "/ls/71980881-cb1a-4790-aa7b-a3c68e5bf3fe",
+    "/ls/d5b5989b-291f-4a52-a2c8-044d701ab7bd",
     # "WIFI:T:WPA;S:CLARO1_F53E79;P:c024ZwRKpG;H:;;",
     # "C'est ce que l'on dit…#d",
     # "C'est ce que l'on dit...#d",
@@ -34,7 +36,7 @@ strings_to_obfus = (
     # "<frBE>Est-ce que le caractère ~ est accepté ?#e",
     # "<frCA>El niño est fort ! À Managua.",
     # "Du maïs à Noël !",
-    "<es>« Qué lindo »",
+    # "<es>« Qué lindo »",
     # "« C'est génial ! »",
     # "« C'est génial ! »#e",
     # "« C'est génial ! »#d",

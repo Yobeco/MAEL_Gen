@@ -23,6 +23,30 @@ INTERNAL_PREFIXES: Final[dict[str, str]] = {
 }
 CLOUD_LABEL: Final[str] = "♫ Écoute l'audio"    # À modifier !!! Cette donnée devrait venir de "mode_msg.py" !!!!!
 
+# Google Drive's shareable file URL is the supported source-link format.
+# Query/fragment tracking data is intentionally discarded during conversion;
+# the opaque Drive file ID is the only value stored in the QR.
+SOURCE_URL_RULES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
+    (
+        "gd",
+        re.compile(
+            r"https?://drive\.google\.com/file/d/([A-Za-z0-9_-]+)(?:/view)?(?:[?#][^\s]*)?",
+            re.IGNORECASE,
+        ),
+    ),
+    # La Suite accepts only a complete HTTPS item URL. Anchoring both ends
+    # rejects a trailing slash, query/fragment, or any additional path.
+    (
+        "ls",
+        re.compile(
+            r"\Ahttps://fichiers\.numerique\.gouv\.fr/explorer/items/files/"
+            r"([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-"
+            r"[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})\Z"
+        ),
+    ),
+)
+
+
 # URL templates used to reconstruct download links from opaque IDs.
 # ``None`` means the provider has no generic download URL configured.
 DOWNLOAD_URL_TEMPLATES: Final[dict[str, str | None]] = {
@@ -31,20 +55,12 @@ DOWNLOAD_URL_TEMPLATES: Final[dict[str, str | None]] = {
     "ls": "https://fichiers.numerique.gouv.fr/api/v1.0/items/{id}/download/",
 }
 
-# Google Drive's shareable file URL is the supported source-link format.
-# Query/fragment tracking data is intentionally discarded during conversion;
-# the opaque Drive file ID is the only value stored in the QR.
-SOURCE_URL_RULES: Final[tuple[re.Pattern[str], ...]] = (
-    re.compile(
-        r"https?://drive\.google\.com/file/d/([A-Za-z0-9_-]+)(?:/view)?(?:[?#][^\s]*)?",
-        re.IGNORECASE,
-    ),
-)
+
 
 
 def find_source_url(text: str) -> re.Match[str] | None:
     """Find a supported provider source URL within text, if one is present."""
-    for rule in SOURCE_URL_RULES:
+    for _mode, rule in SOURCE_URL_RULES:
         match = rule.search(text)
         if match:
             return match
@@ -58,8 +74,8 @@ def has_source_url(text: str) -> bool:
 
 def normalize_source_urls(text: str) -> str:
     """Replace supported source URLs with MAEL's internal cloud prefix/ID."""
-    for rule in SOURCE_URL_RULES:
-        text = rule.sub(lambda match: INTERNAL_PREFIXES["gd"] + match.group(1), text)
+    for mode, rule in SOURCE_URL_RULES:
+        text = rule.sub(lambda match: INTERNAL_PREFIXES[mode] + match.group(1), text)
     return text
 
 
