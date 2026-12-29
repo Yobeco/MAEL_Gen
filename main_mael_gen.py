@@ -670,14 +670,18 @@ def application(disp):
         # --------   Création du texte qui sera mis dans le code QR   --------#
 
         adapt_url()
+        # A canonical Drive payload is the normalized bare provider ID; URLs
+        # embedded in other text retain the ordinary mode-suffix behavior.
+        is_drive_payload = text_colle.startswith("/gd/")
 
         text = balise_courte + text_colle
 
         # Ajouter la balise de fin pour le mode "Dictée" ou "Èpeler"
-        if global_mode == "dicter":
-            text = text + "#d"
-        if global_mode == "epeler":
-            text = text + "#e"
+        if not is_drive_payload:
+            if global_mode == "dicter":
+                text = text + "#d"
+            if global_mode == "epeler":
+                text = text + "#e"
 
         # Obfusquer le texte à mettre dans le code QR (remplace l'ancienne fonction encrypt())
         text = obfusor.enobfus(text)

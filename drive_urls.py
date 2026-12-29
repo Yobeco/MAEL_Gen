@@ -21,7 +21,7 @@ CLOUD_MODES: Final[dict[str, str]] = {
 INTERNAL_PREFIXES: Final[dict[str, str]] = {
     mode: f"/{mode}/" for mode in CLOUD_MODES
 }
-CLOUD_LABEL: Final[str] = "♫ Écoute l'audio"
+CLOUD_LABEL: Final[str] = "♫ Écoute l'audio"    # À modifier !!! Cette donnée devrait venir de "mode_msg.py" !!!!!
 
 # URL templates used to reconstruct download links from opaque IDs.
 # ``None`` means the provider has no generic download URL configured.

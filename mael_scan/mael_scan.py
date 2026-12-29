@@ -81,6 +81,13 @@ class MaelScan:
         raws = self.scanner.scan(source)
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
         items = parse_all(raws)
+        # Drive mode markers are metadata, not part of a Google Drive file ID.
+        for index, item in enumerate(items):
+            if isinstance(item, CloudItem) and item.mode == "gd":
+                for suffix in ("#d", "#e", "#c"):
+                    if item.id.endswith(suffix):
+                        items[index] = replace(item, id=item.id[:-len(suffix)])
+                        break
         self.last_tts_item = None
         # Le temporaire cloud reste utilisable pendant une nouvelle tentative.
         # Il n’est remplacé et supprimé qu’après le succès du téléchargement.
