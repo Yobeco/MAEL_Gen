@@ -6,7 +6,7 @@ from urllib.parse import quote, urlencode
 
 # Les fournisseurs non implémentés sont documentés en section B-2 du projet.
 # La Suite Fichiers expose ici un endpoint public de téléchargement direct.
-# --> Construire l’URL de téléchargement d’un fichier audio à partir d’un "CloudItem" (IDopaque)
+# --> Reconstruire l’URL de téléchargement d’un fichier audio à partir d’un "CloudItem" (IDopaque)
 FOURNISSEURS: dict[str, dict[str, str] | None] = {
     # Syntaxe lien vers fichier partagé > https://drive.google.com/file/d/1Qobv778M2ioidA_2Cnjv2lD8BbE2ovtB/view?usp=drive_link
     "gd": {"nom": "Google Drive", "url": "https://drive.google.com/uc?export=download&id={id}"},
