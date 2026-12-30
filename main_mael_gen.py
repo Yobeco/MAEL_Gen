@@ -152,7 +152,7 @@ qrgen_version = f"- V6.1 pour {_qrgen_os_label}"
 #   - la couleur de la bordure du cadre QR (frame_qr)
 #   - la couleur des styles personnalisés des boutons (voir plus bas)
 coul_interface = "#FFFFFF"
-color_mode = {"dicter": "#FF4040", "epeler": "#009900", "lire": "#0066CC"}
+color_mode = {"dicter": "#FF4040", "epeler": "#009900", "lire": "#0066CC", "cacher": "#9933FF"}
 
 # Couleurs de texte pour chaque bouton de mode (fg) et couleur de survol (bg léger)
 color_hover = {
@@ -682,6 +682,8 @@ def application(disp):
                 text = text + "#d"
             if global_mode == "epeler":
                 text = text + "#e"
+            if global_mode == "cacher":
+                text = text + "#c"
 
         # Obfusquer le texte à mettre dans le code QR (remplace l'ancienne fonction encrypt())
         text = obfusor.enobfus(text)
@@ -1530,6 +1532,8 @@ def application(disp):
         label_mode.config(text="Dict", foreground=color_mode["dicter"])
     if global_mode == "epeler":
         label_mode.config(text="Épel", foreground=color_mode["epeler"])
+    if global_mode == "cacher":
+        label_mode.config(text="Cach", foreground=color_mode["cacher"])
 
     # ---------   Bouton pour copier le code QR    ---------#
 
@@ -1656,6 +1660,12 @@ def application(disp):
         label_mode.config(text="Dict", foreground=color_mode["dicter"])
         qr_actu(None, global_errCorr, 1)
 
+    def mode_cacher():
+        global global_mode
+        global_mode = "cacher"
+        label_mode.config(text="Cach", foreground=color_mode["cacher"])
+        qr_actu(None, global_errCorr, 1)
+
     btn_common = {
         "width": 2,
         "padding": (1, 0),
@@ -1680,7 +1690,7 @@ def application(disp):
     button_C = ttkb.Button(
         frame_mode, text="C",
         style="Reserve.TButton",
-        state="disabled",
+        command=mode_cacher,
         **btn_common,
     )
     button_C.grid(row=1, column=2, padx=1)
