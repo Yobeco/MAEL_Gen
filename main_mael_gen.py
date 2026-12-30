@@ -1491,6 +1491,30 @@ def application(disp):
         toplevel = ttkb.Toplevel(root)
         toplevel.title("MAEL Scan")
         toplevel.resizable(width=False, height=False)
+        toplevel.transient(root)
+
+        # Garder ce petit panneau au-dessus des autres fenêtres et le faire
+        # apparaître devant au moment de sa création. Le focus est forcé une
+        # seule fois (après le mapping) : aucun rappel périodique ne le reprend.
+        toplevel.attributes("-topmost", True)
+
+        def raise_mael_scan_once():
+            if toplevel.winfo_exists():
+                toplevel.deiconify()
+                toplevel.attributes("-topmost", True)
+                toplevel.lift()
+                toplevel.focus_force()
+
+        toplevel.after_idle(raise_mael_scan_once)
+
+        # Style dédié : léger relief au repos, enfoncement pendant l'état
+        # ttk "pressed" (retour automatique au relâchement du clic).
+        scan_button_style = "MaelScan.TButton"
+        root.style.configure(scan_button_style, relief="raised", borderwidth=2)
+        root.style.map(
+            scan_button_style,
+            relief=[("pressed", "sunken"), ("!pressed", "raised")],
+        )
 
         image_path = resourcePath("mael_scan_assets/MAEL_SCAN_JS_250px.png")
         try:
@@ -1501,6 +1525,7 @@ def application(disp):
                 toplevel,
                 image=img_scan,
                 padding=0,
+                style=scan_button_style,
                 command=lambda: webbrowser.open("https://yobeco.github.io/MAEL_Scan_JS"),
             )
             # Tk ne conserve pas la référence Python à l'image : garder l'objet vivant.
@@ -1510,6 +1535,7 @@ def application(disp):
             button_scan = ttkb.Button(
                 toplevel,
                 text="Image MAEL Scan indisponible",
+                style=scan_button_style,
                 command=lambda: webbrowser.open("https://yobeco.github.io/MAEL_Scan_JS"),
             )
             button_scan.configure(width=32)
