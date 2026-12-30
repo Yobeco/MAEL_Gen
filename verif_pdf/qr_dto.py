@@ -8,10 +8,13 @@ Ce module est neutre dans le graphe de dépendances :
   - il ne connaît ni le hardware d'acquisition (zxingcpp, OpenCV, caméra…),
     ni l'obfuscation (MAEL_obfus), ni la présentation (couleurs, PDF).
 
-Rôle central : définir les deux objets de transfert échangés entre les modules.
+Rôle central : définir les objets de transfert neutres échangés entre modules,
+notamment le canal ScanStatus utilisé par la GUI MAEL Scan pour tout message
+destiné à son widget texte.
 
     qr_scan  ──produit──►  RawQr  ──consommé par──►  qr_parse
     qr_parse ──produit──►  TtsItem, CloudItem ou WifiItem ──consommés par──►  les UI
+    services/UI ──soumettent──► ScanStatus ──consommé sur le thread UI──► Texte MAEL Scan
 
 Convention de nommage :
   - Les champs sont en anglais (`text`, `format`…) pour rester cohérents avec
@@ -94,6 +97,20 @@ class RawQr:
     def left_x(self) -> float:
         """Abscisse du bord gauche du QR (coin supérieur gauche)."""
         return self.position.top_left.x
+
+
+# ======================================================================
+# DTO ScanStatus — unique message destined for the MAEL Scan text widget
+# ======================================================================
+@dataclass(frozen=True, slots=True)
+class ScanStatus:
+    """A message for the MAEL Scan status text widget.
+
+    An empty ``message`` explicitly clears the widget; consumers must not
+    substitute content from a previous scan or TTS setup.
+    """
+
+    message: str
 
 
 # ======================================================================

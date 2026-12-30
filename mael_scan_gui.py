@@ -7,6 +7,8 @@ import threading
 from pathlib import Path
 from typing import Any
 
+from verif_pdf.qr_dto import ScanStatus
+
 
 class MaelController:
     """Logique indépendante de la vue; `scan_service` suit l'API MaelScan."""
@@ -23,13 +25,14 @@ class MaelController:
             return callable(getattr(self.scan_service, "repeat_cloud", None))
         return self.last_action == "tts" and self.last_setup is not None
 
-    def on_scan(self) -> str:
+    def on_scan(self) -> ScanStatus:
         # Invalider l'action précédente avant une nouvelle tentative de scan, pour
         # qu'une erreur ou un scan sans action ne laisse pas un Repeat obsolète.
         self.last_action = None
         self.last_cloud_item = None
         items = self.scan_service.scan()
-        self.last_setup = getattr(self.scan_service, "last_tts_setup", None)
+        self.last_setup = (getattr(self.scan_service, "last_tts_setup", None)
+                           if items else None)
         try:
             from verif_pdf.qr_dto import CloudItem, TtsItem, WifiItem
             for item in items or ():
@@ -44,8 +47,8 @@ class MaelController:
             # the package is present and these exact DTO types drive dispatch.
             pass
         if self.last_setup is None:
-            return "Aucun texte à lire pour ce scan."
-        return self.last_setup.to_show
+            return ScanStatus("")
+        return ScanStatus(self.last_setup.to_show)
 
     def on_repeat(self, slow: bool = False) -> None:
         # Snapshot the dispatch target before invoking the asynchronous service API.
@@ -96,6 +99,7 @@ class MaelGui:
         self.controller = controller
         if hasattr(self.controller.scan_service, "on_audio_status"):
             self.controller.scan_service.on_audio_status = self._queue_audio_status
+        self._status_events: queue.Queue[ScanStatus] = queue.Queue()
         self._events: queue.Queue[tuple[str, Any]] = queue.Queue()
         self._busy = False
         self._images: dict[str, Any] = {}
@@ -256,12 +260,21 @@ class MaelGui:
         tk.Label(centered, text="Auteur : Yonnel Bécognée - Licence GNU GPL V3",
                  bg="white", fg="black", font=("Arial", 8), bd=0).pack(side="left")
 
-    def _show_text(self, message: str) -> None:
+    def _consume_scan_status(self, status: ScanStatus) -> None:
+        """Apply a queued status on tkinter's main thread (the sole text writer)."""
+        if not isinstance(status, ScanStatus):
+            raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
-        self.text.insert("1.0", message)
+        self.text.insert("1.0", status.message)
         self.text.configure(state="disabled")
         self._resize_text_to_content()
+
+    def _submit_scan_status(self, status: ScanStatus) -> None:
+        """Submit every message for the scan text widget through one DTO channel."""
+        if not isinstance(status, ScanStatus):
+            raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
+        self._status_events.put(status)
 
     def _resize_text_to_content(self) -> None:
         # Tk compte les lignes d'affichage après application du wrap réel du widget.
@@ -288,7 +301,7 @@ class MaelGui:
             return
         self.controller.scan_service.stop()
         self._set_busy(True)
-        self._show_text("Lecture du code QR…")
+        self._submit_scan_status(ScanStatus("Lecture du code QR…"))
         self._run_background("scan", self.controller.on_scan)
 
     def _start_repeat(self, slow: bool) -> None:
@@ -299,8 +312,8 @@ class MaelGui:
         self._run_background("repeat", lambda: self.controller.on_repeat(slow))
 
     def _queue_audio_status(self, setup: Any) -> None:
-        # Le callback peut partir du worker MP3 : la file est lue depuis after().
-        self._events.put(("audio_status", setup.to_show))
+        # Audio remains independent; any text it requests uses the ScanStatus channel.
+        self._submit_scan_status(ScanStatus(setup.to_show))
 
     def _queue_playback_status(self, status: Any) -> None:
         """Marshal reader-thread state changes onto tkinter's event loop."""
@@ -329,20 +342,29 @@ class MaelGui:
     def _run_background(self, kind: str, action: Any) -> None:
         def work() -> None:
             try:
-                self._events.put((kind, action()))
+                result = action()
+                if isinstance(result, ScanStatus):
+                    self._submit_scan_status(result)
             except Exception as exc:
-                self._events.put(("error", f"Erreur : {exc}"))
+                self._submit_scan_status(ScanStatus(f"Erreur : {exc}"))
+            finally:
+                self._events.put(("work_done", None))
         threading.Thread(target=work, name=f"MAEL-{kind}", daemon=True).start()
 
     def _poll_events(self) -> None:
+        # Only this after()-driven consumer runs widget mutations for status text.
+        try:
+            while True:
+                status = self._status_events.get_nowait()
+                self._consume_scan_status(status)
+        except queue.Empty:
+            pass
         try:
             while True:
                 kind, value = self._events.get_nowait()
-                if kind in {"scan", "error", "audio_status"}:
-                    self._show_text(value)
-                elif kind == "mp3_playback":
+                if kind == "mp3_playback":
                     self._set_transport_status(value)
-                if kind not in {"audio_status", "mp3_playback"}:
+                elif kind == "work_done":
                     self._set_busy(False)
         except queue.Empty:
             pass

@@ -89,6 +89,7 @@ class MaelScan:
                         items[index] = replace(item, id=item.id[:-len(suffix)])
                         break
         self.last_tts_item = None
+        self.last_tts_setup = None
         # Le temporaire cloud reste utilisable pendant une nouvelle tentative.
         # Il n’est remplacé et supprimé qu’après le succès du téléchargement.
         actions: list[tuple[str, Any]] = []
