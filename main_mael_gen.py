@@ -103,6 +103,7 @@ import os           # Chemins, dossier temporaire et fichiers (os.path, os.maked
 import subprocess   # Pour appeler "xclip" sans passer par le shell
 import sys          # Pour chemin relatif
 import shutil       # Pour vérifier la présence de "xclip" sous Linux
+import webbrowser   # Pour ouvrir MAEL Scan dans le navigateur
 import tempfile     # Pour écrire les fichiers temporaires hors du dossier des ressources
 import threading    # Pour lancer le traitement PDF dans un thread séparé
 import queue        # Pour la communication thread → UI
@@ -1484,6 +1485,41 @@ def application(disp):
 
     menuOutils.add_command(label="Verif-PDF", command=verif_pdf)
     menuOutils.add_command(label="PDF2App", command=pdf2app)
+
+    def toplevel_mael_scan():
+        """Affiche le bouton image qui ouvre MAEL Scan dans le navigateur."""
+        toplevel = ttkb.Toplevel(root)
+        toplevel.title("MAEL Scan")
+        toplevel.resizable(width=False, height=False)
+
+        image_path = resourcePath("mael_scan_assets/MAEL_SCAN_JS_250px.png")
+        try:
+            img_scan = ImageTk.PhotoImage(
+                Image.open(image_path).convert("RGBA").resize((250, 250))
+            )
+            button_scan = ttkb.Button(
+                toplevel,
+                image=img_scan,
+                padding=0,
+                command=lambda: webbrowser.open("https://yobeco.github.io/MAEL_Scan_JS"),
+            )
+            # Tk ne conserve pas la référence Python à l'image : garder l'objet vivant.
+            button_scan.image = img_scan
+        except (OSError, ValueError) as exc:
+            # Ne pas empêcher l'ouverture du lien si l'asset n'est pas livré.
+            button_scan = ttkb.Button(
+                toplevel,
+                text="Image MAEL Scan indisponible",
+                command=lambda: webbrowser.open("https://yobeco.github.io/MAEL_Scan_JS"),
+            )
+            button_scan.configure(width=32)
+
+        button_scan.pack(padx=8, pady=8, ipadx=0, ipady=0)
+        if not os.path.isfile(image_path):
+            button_scan.configure(text="Image MAEL Scan indisponible")
+            button_scan.image_path = image_path
+
+    menuOutils.add_command(label="MAEL Scan", command=toplevel_mael_scan)
 
     # ---------   Menu "Information"   ---------#
 
