@@ -46,6 +46,9 @@ class MsgKey(StrEnum):
     MODE_MP3_ERREUR = "Mode mp3 erreur "
     LANGUE_INCONNUE = "Langue inconnue"
     MODE_INCONNU = "Mode non géré"
+    SCAN_QR_LECTURE = "Lecture du code QR…"
+    SCAN_QR_WIFI = "Code QR Wifi"
+    SCAN_ERREUR = "Erreur : {exc}"
 
 # ----------------------------------------------------------------------
 # Mapping des noms de langue « humain » -> code court 2 lettres.
@@ -353,6 +356,9 @@ traductions = {
             "⚠ MAEL ne traite pas les émojis",
         "Langue inconnue": "⚠ Langue inconnue",
         "Mode non géré": "⚠ Mode non géré",
+        "Lecture du code QR…": "Lecture du code QR…",
+        "Code QR Wifi": "Code QR Wifi",
+        "Erreur : {exc}": "Erreur : {exc}",
         "Mode Drive": "♫ Écoute l'audio",
         "Mode mp3 telechargement ": "🡇 Téléchargement de l'audio...",
         "Mode mp3 erreur ": '⚠ Erreur de téléchargement...',

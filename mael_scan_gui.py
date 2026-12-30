@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from verif_pdf.qr_dto import ScanStatus
+from mode_msg import MsgKey, get_mode_message
 
 
 class MaelController:
@@ -301,7 +302,8 @@ class MaelGui:
             return
         self.controller.scan_service.stop()
         self._set_busy(True)
-        self._submit_scan_status(ScanStatus("Lecture du code QR…"))
+        scan_message = get_mode_message(MsgKey.SCAN_QR_LECTURE, "fr")
+        self._submit_scan_status(ScanStatus(scan_message))
         self._run_background("scan", self.controller.on_scan)
 
     def _start_repeat(self, slow: bool) -> None:
@@ -346,7 +348,8 @@ class MaelGui:
                 if isinstance(result, ScanStatus):
                     self._submit_scan_status(result)
             except Exception as exc:
-                self._submit_scan_status(ScanStatus(f"Erreur : {exc}"))
+                error_template = get_mode_message(MsgKey.SCAN_ERREUR, "fr")
+                self._submit_scan_status(ScanStatus(error_template.format(exc=exc)))
             finally:
                 self._events.put(("work_done", None))
         threading.Thread(target=work, name=f"MAEL-{kind}", daemon=True).start()
