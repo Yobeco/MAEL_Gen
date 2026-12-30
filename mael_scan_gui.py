@@ -47,9 +47,12 @@ class MaelController:
             # Keep the GUI importable without the QR DTO package; in the real app
             # the package is present and these exact DTO types drive dispatch.
             pass
-        if self.last_setup is None:
-            return ScanStatus("")
-        return ScanStatus(self.last_setup.to_show)
+        # TtsSetup.to_show belongs only to TTS QR handling; Cloud status is
+        # published independently by MaelScan through ScanStatus.
+        message = (self.last_setup.to_show
+                   if self.last_action == "tts" and self.last_setup is not None else "")
+        generation = getattr(self.scan_service, "current_generation", None)
+        return ScanStatus(message, generation)
 
     def on_repeat(self, slow: bool = False) -> None:
         # Snapshot the dispatch target before invoking the asynchronous service API.
@@ -98,9 +101,10 @@ class MaelGui:
         self.tk = tk
         self.root = root or tk.Tk()
         self.controller = controller
-        if hasattr(self.controller.scan_service, "on_audio_status"):
-            self.controller.scan_service.on_audio_status = self._queue_audio_status
-        self._status_events: queue.Queue[ScanStatus] = queue.Queue()
+        if hasattr(self.controller.scan_service, "on_scan_status"):
+            self.controller.scan_service.on_scan_status = self._queue_audio_status
+        self._status_events: queue.Queue[tuple[int, ScanStatus]] = queue.Queue()
+        self._status_epoch = 0
         self._events: queue.Queue[tuple[str, Any]] = queue.Queue()
         self._busy = False
         self._images: dict[str, Any] = {}
@@ -261,21 +265,26 @@ class MaelGui:
         tk.Label(centered, text="Auteur : Yonnel Bécognée - Licence GNU GPL V3",
                  bg="white", fg="black", font=("Arial", 8), bd=0).pack(side="left")
 
-    def _consume_scan_status(self, status: ScanStatus) -> None:
-        """Apply a queued status on tkinter's main thread (the sole text writer)."""
+    def _consume_scan_status(self, status: ScanStatus, epoch: int) -> None:
+        """Apply only current-owner statuses on tkinter's main thread."""
         if not isinstance(status, ScanStatus):
             raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
+        if epoch != self._status_epoch:
+            return
+        current = getattr(self.controller.scan_service, "current_generation", None)
+        if status.generation is not None and current is not None and status.generation != current:
+            return
         self.text.configure(state="normal")
         self.text.delete("1.0", "end")
         self.text.insert("1.0", status.message)
         self.text.configure(state="disabled")
         self._resize_text_to_content()
 
-    def _submit_scan_status(self, status: ScanStatus) -> None:
-        """Submit every message for the scan text widget through one DTO channel."""
+    def _submit_scan_status(self, status: ScanStatus, epoch: int | None = None) -> None:
+        """Submit a typed status with its UI-operation owner token."""
         if not isinstance(status, ScanStatus):
             raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
-        self._status_events.put(status)
+        self._status_events.put((self._status_epoch if epoch is None else epoch, status))
 
     def _resize_text_to_content(self) -> None:
         # Tk compte les lignes d'affichage après application du wrap réel du widget.
@@ -301,6 +310,7 @@ class MaelGui:
         if self._busy:
             return
         self.controller.scan_service.stop()
+        self._status_epoch += 1
         self._set_busy(True)
         scan_message = get_mode_message(MsgKey.SCAN_QR_LECTURE, "fr")
         self._submit_scan_status(ScanStatus(scan_message))
@@ -310,12 +320,13 @@ class MaelGui:
         if self._busy or not self.controller.can_repeat:
             return
         self.controller.scan_service.stop()
+        self._status_epoch += 1
         self._set_busy(True)
         self._run_background("repeat", lambda: self.controller.on_repeat(slow))
 
-    def _queue_audio_status(self, setup: Any) -> None:
-        # Audio remains independent; any text it requests uses the ScanStatus channel.
-        self._submit_scan_status(ScanStatus(setup.to_show))
+    def _queue_audio_status(self, status: ScanStatus) -> None:
+        """Queue service status while preserving its scan-generation owner."""
+        self._submit_scan_status(status)
 
     def _queue_playback_status(self, status: Any) -> None:
         """Marshal reader-thread state changes onto tkinter's event loop."""
@@ -342,14 +353,27 @@ class MaelGui:
                 self._transport_buttons["play"].configure(image="", text="▶")
 
     def _run_background(self, kind: str, action: Any) -> None:
+        epoch = self._status_epoch
+
         def work() -> None:
             try:
                 result = action()
                 if isinstance(result, ScanStatus):
-                    self._submit_scan_status(result)
+                    # Cloud progress/playing messages are published by MaelScan;
+                    # do not let its empty synchronous return erase an already
+                    # queued Cloud status from the same generation.
+                    cloud_status_owned = (
+                        not result.message
+                        and getattr(self.controller, "last_action", None) == "cloud"
+                    )
+                    if not cloud_status_owned:
+                        self._submit_scan_status(result, epoch)
             except Exception as exc:
                 error_template = get_mode_message(MsgKey.SCAN_ERREUR, "fr")
-                self._submit_scan_status(ScanStatus(error_template.format(exc=exc)))
+                generation = getattr(self.controller.scan_service, "current_generation", None)
+                self._submit_scan_status(
+                    ScanStatus(error_template.format(exc=exc), generation), epoch
+                )
             finally:
                 self._events.put(("work_done", None))
         threading.Thread(target=work, name=f"MAEL-{kind}", daemon=True).start()
@@ -358,8 +382,8 @@ class MaelGui:
         # Only this after()-driven consumer runs widget mutations for status text.
         try:
             while True:
-                status = self._status_events.get_nowait()
-                self._consume_scan_status(status)
+                epoch, status = self._status_events.get_nowait()
+                self._consume_scan_status(status, epoch)
         except queue.Empty:
             pass
         try:

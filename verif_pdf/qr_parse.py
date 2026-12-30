@@ -52,7 +52,7 @@ from .qr_dto import (
 )
 
 from mael_obfus import Obfus
-from drive_urls import CLOUD_MODES, CLOUD_LABEL, INTERNAL_PREFIXES
+from drive_urls import CLOUD_MODES, INTERNAL_PREFIXES
 
 
 # Modes du domaine — définis ici pour que qr_dto reste limité aux DTO.
@@ -78,7 +78,6 @@ MODES_CLOUD = tuple(CLOUD_MODES)
 
 # Préfixe Google Drive
 GD_PREFIX = INTERNAL_PREFIXES[MODE_GD]
-CLOUD_PREFIXES = {mode: (mode, CLOUD_LABEL) for mode in CLOUD_MODES}
 
 # Suffixes de mode
 SUFFIX_DICTER = "#d"
@@ -217,7 +216,7 @@ def _parse_cloud(decrypted: str, raw: RawQr) -> CloudItem | None:
     """Analyse un identifiant opaque de service cloud."""
     for mode, prefix in INTERNAL_PREFIXES.items():
         if decrypted.startswith(prefix) and decrypted[len(prefix):]:
-            return CloudItem(raw, mode, decrypted[len(prefix):], CLOUD_LABEL)
+            return CloudItem(raw, mode, decrypted[len(prefix):])
     return None
 
 
@@ -382,9 +381,15 @@ if __name__ == "__main__":
     print(f"{len(items)} élément(s) produit(s) après analyse.\n")
 
     for i, item in enumerate(items, 1):
-        print(f"  [{i:02d}] mode={item.mode!r}  lang={item.lang!r}")
-        print(f"       original = {item.original!r}")
-        print(f"       text     = {item.text!r}")
+        if isinstance(item, CloudItem):
+            print(f"  [{i:02d}] mode={item.mode!r}")
+            print(f"       id       = {item.id!r}")
+        elif isinstance(item, WifiItem):
+            print(f"  [{i:02d}] mode={item.mode!r}  ssid={item.ssid!r}")
+        else:
+            print(f"  [{i:02d}] mode={item.mode!r}  lang={item.lang!r}")
+            print(f"       original = {item.original!r}")
+            print(f"       text     = {item.text!r}")
         print(f"       position = center_y={item.raw.center_y:.1f}  "
               f"left_x={item.raw.left_x:.1f}")
         print()

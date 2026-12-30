@@ -111,6 +111,7 @@ class ScanStatus:
     """
 
     message: str
+    generation: int | None = None
 
 
 # ======================================================================
@@ -144,7 +145,6 @@ class CloudItem:
     raw: RawQr
     mode: str
     id: str
-    text: str
 
 
 # ======================================================================

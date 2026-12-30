@@ -7,7 +7,7 @@ import threading
 from dataclasses import replace
 from typing import Any
 
-from verif_pdf.qr_dto import CloudItem, TtsItem, TtsSetup, WifiItem
+from verif_pdf.qr_dto import CloudItem, ScanStatus, TtsItem, TtsSetup, WifiItem
 from mael_scan.wifi_setup import WifiSetup
 from tts_setup import TtsSetupBuilder
 from mode_msg import MsgKey, get_mode_message
@@ -30,12 +30,12 @@ class MaelScan:
 
     def __init__(self, tts_player: Any, wifi_setup: WifiSetup | None = None,
                  scanner: Any | None = None, mp3_fetch: Any | None = None,
-                 on_audio_status: Any | None = None, reader: Any | None = None) -> None:
+                 on_scan_status: Any | None = None, reader: Any | None = None) -> None:
         self.tts_player = tts_player
         self.wifi_setup = wifi_setup or WifiSetup()
         self.scanner = scanner
         self.mp3_fetch = mp3_fetch
-        self.on_audio_status = on_audio_status
+        self.on_scan_status = on_scan_status
         self.tts_setup_builder = TtsSetupBuilder()
         self.last_tts_item: TtsItem | None = None
         self.last_scan_lang = "fr"
@@ -58,6 +58,23 @@ class MaelScan:
             self.reader.stop()
             self._generation += 1
             self._cancel.set()
+
+    @property
+    def current_generation(self) -> int:
+        """Current scan/audio request token used to reject stale UI status."""
+        with self._generation_lock:
+            return self._generation
+
+    def _publish_scan_status(self, message: str, generation: int,
+                             event: threading.Event) -> None:
+        """Publish only while the request still owns the scan status channel."""
+        callback = self.on_scan_status
+        if callback is None:
+            return
+        with self._generation_lock:
+            if generation != self._generation or event.is_set():
+                return
+            callback(ScanStatus(message, generation))
 
     def _new_request(self) -> tuple[int, threading.Event]:
         """Interrompt l'audio précédent et réserve un jeton de requête neuf."""
@@ -101,14 +118,15 @@ class MaelScan:
                 self.last_tts_setup = setup
                 actions.append(("tts", setup))
             elif isinstance(item, WifiItem):
+                wifi_label = get_mode_message(MsgKey.SCAN_QR_WIFI, "fr")
                 wifi_tts_item = TtsItem(
-                    raw=item.raw, original=item.raw.text, text="Code QR Wifi",
+                    raw=item.raw, original=item.raw.text, text=wifi_label,
                     lang="fr", mode=MODE_LIRE,
                 )
                 setup = replace(
                     self.tts_setup_builder.build(wifi_tts_item),
-                    mode=MODE_LIRE, lang="fr", list_gds=("Code QR Wifi",),
-                    to_pronounce=("Code QR Wifi",), to_show="Code QR Wifi",
+                    mode=MODE_LIRE, lang="fr", list_gds=(wifi_label,),
+                    to_pronounce=(wifi_label,), to_show=wifi_label,
                 )
                 self.last_tts_setup = setup
                 self.wifi_setup.apply(item)
@@ -154,31 +172,25 @@ class MaelScan:
                     reuse_retained: bool = False) -> None:
         """Lit le MP3 cloud retenu ou, si nécessaire, le télécharge."""
         lang = self.last_scan_lang or "fr"
-        base_setup = self.tts_setup_builder.build(TtsItem(
-            raw=item.raw, original=item.text, text=item.text, lang=lang, mode="lire"
-        ))
         if reuse_retained:
             with self._cloud_lock:
                 retained_item, retained_path = self._last_cloud_item, self._last_cloud_path
             if retained_item == item and retained_path and os.path.isfile(retained_path):
                 if self._current(generation, event) and self._play_if_current(retained_path, generation, event):
-                    self._publish_cloud_playing(base_setup, generation, event, True)
+                    self._publish_cloud_playing(lang, generation, event, True)
                     try:
                         self._wait_reader(generation, event)
                     finally:
-                        self._publish_cloud_playing(base_setup, generation, event, False)
+                        self._publish_cloud_playing(lang, generation, event, False)
                 return
         def download_start() -> None:
-            if self.on_audio_status and self._current(generation, event):
-                self.on_audio_status(replace(
-                    base_setup,
-                    to_pronounce=(),
-                    to_show=get_mode_message(MsgKey.MODE_MP3_TELECHARGEMENT, base_setup.lang)
-                ))
+            self._publish_scan_status(
+                get_mode_message(MsgKey.MODE_MP3_TELECHARGEMENT, lang),
+                generation, event,
+            )
 
         def download_end() -> None:
-            if self.on_audio_status and self._current(generation, event):
-                self.on_audio_status(replace(base_setup, to_pronounce=(), to_show=""))
+            self._publish_scan_status("", generation, event)
 
         if self.mp3_fetch is None:
             from mael_scan.mp3_fetch import Mp3Fetch
@@ -194,12 +206,10 @@ class MaelScan:
         try:
             path = self.mp3_fetch.fetch(item)
         except Exception:
-            if self.on_audio_status and self._current(generation, event):
-                self.on_audio_status(replace(
-                    base_setup,
-                    to_pronounce=(),
-                    to_show=get_mode_message(MsgKey.MODE_MP3_ERREUR, base_setup.lang),
-                ))
+            self._publish_scan_status(
+                get_mode_message(MsgKey.MODE_MP3_ERREUR, lang),
+                generation, event,
+            )
             raise
 
         if not self._current(generation, event):
@@ -238,19 +248,17 @@ class MaelScan:
                 pass
             except OSError:
                 logger.warning("Impossible de supprimer l’ancien MP3 temporaire %s", previous_path)
-        self._publish_cloud_playing(base_setup, generation, event, True)
+        self._publish_cloud_playing(lang, generation, event, True)
         try:
             self._wait_reader(generation, event)
         finally:
-            self._publish_cloud_playing(base_setup, generation, event, False)
+            self._publish_cloud_playing(lang, generation, event, False)
 
-    def _publish_cloud_playing(self, setup: TtsSetup, generation: int,
+    def _publish_cloud_playing(self, lang: str | None, generation: int,
                                event: threading.Event, playing: bool) -> None:
         """Affiche le libellé cloud localisé pendant la lecture du MP3."""
-        if self.on_audio_status and self._current(generation, event):
-            message = (get_mode_message(MsgKey.MODE_DRIVE, setup.item.lang)
-                       if playing else "")
-            self.on_audio_status(replace(setup, to_pronounce=(), to_show=message))
+        message = get_mode_message(MsgKey.MODE_DRIVE, lang) if playing else ""
+        self._publish_scan_status(message, generation, event)
 
     def _play_setup(self, setup: TtsSetup, slow: bool, generation: int,
                     event: threading.Event) -> None:

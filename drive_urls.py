@@ -21,7 +21,6 @@ CLOUD_MODES: Final[dict[str, str]] = {
 INTERNAL_PREFIXES: Final[dict[str, str]] = {
     mode: f"/{mode}/" for mode in CLOUD_MODES
 }
-CLOUD_LABEL: Final[str] = "♫ Écoute l'audio"    # À modifier !!! Cette donnée devrait venir de "mode_msg.py" !!!!!
 
 # Google Drive's shareable file URL is the supported source-link format.
 # Query/fragment tracking data is intentionally discarded during conversion;
