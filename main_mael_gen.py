@@ -1824,6 +1824,41 @@ def application(disp):
         label_mem.image = icon_mem_png
 
     def scan_clipboard():
+        # Sous Wayland, la sélection Tk peut ne plus être accessible lorsque
+        # MAEL n'a pas le focus. wl-paste interroge le presse-papier du
+        # compositeur et fournit les types proposés sans dépendre du focus.
+        # Cette voie est volontairement limitée à Linux/Wayland ; les autres
+        # plateformes conservent exactement leur détection Tk habituelle.
+        if platform.system() == "Linux" and _session_clip == "wayland":
+            try:
+                resultat_types = subprocess.run(
+                    ["wl-paste", "--list-types"],
+                    capture_output=True, check=True, timeout=1,
+                )
+                types = resultat_types.stdout.decode("utf-8", errors="replace").lower().splitlines()
+                if any(type_clip.strip() == "image/png" for type_clip in types):
+                    actu_icon_mem("png")
+                else:
+                    type_texte = next(
+                        (type_clip.strip() for type_clip in types
+                         if type_clip.strip().startswith("text/")
+                         or type_clip.strip() in ("utf8_string", "string", "text")),
+                        None,
+                    )
+                    if type_texte is None:
+                        actu_icon_mem("vid")
+                    else:
+                        resultat_contenu = subprocess.run(
+                            ["wl-paste", "--no-newline", "--type", type_texte],
+                            capture_output=True, check=True, timeout=1,
+                        )
+                        contenu = resultat_contenu.stdout.decode("utf-8", errors="replace")
+                        actu_icon_mem("png" if "0x89 0x50" in contenu else "str")
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired,
+                    FileNotFoundError, OSError):
+                actu_icon_mem("vid")
+            return
+
         try:
             contenu = root.clipboard_get()
 

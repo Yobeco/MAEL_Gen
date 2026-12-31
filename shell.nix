@@ -5,9 +5,11 @@ let
   python = pkgs.python313;
 
   # Environnement Python sur-mesure contenant l'union des dépendances
-  # des deux applications :
-  #   - MAEL_V6.0.py       (générateur de QR codes)
-  #   - MAEL_Verif_PDF.py  (annotation PDF de QR codes)
+  # des 4 applications :
+  #   - main_mael_gen.py      (Générateur de QR codes)
+  #   - mael_verif_pdf.py     (Dévoilement des QR codes dans un PDF)
+  #   - mael_scan_gui.py      (Version Python du Scanneur de code QR)
+  #   - mael_pdf2app.py       (Conversion d'un PDF vers un html_base64)
   #
   # Toutes les dépendances Python sont fournies par Nix (équivalents
   # des paquets pip listés dans requirements.txt). Aucun `pip install`
@@ -83,20 +85,20 @@ pkgs.mkShell {
     echo "🐍 Version Python : $(python --version)"
     echo "📦 Modules Python : tkinter, ttkbootstrap, qrcode, pillow, cv2,"
     echo "                    numpy, zxingcpp, fpdf, pypdf, pypdfium2, pyperclip, gtts, miniaudio, gdown"
-    echo "🖥️  Presse-papier  : xclip, xsel, wl-clipboard"
+    echo "🖥️ Presse-papier  : xclip, xsel, wl-clipboard"
     echo "🧰 Dev tools      : ipython, pytest, black, ruff, git"
     echo "🔊 Audio          : alsa-lib, libpulseaudio, pipewire"
     echo ""
     echo "Pour lancer les applications :"
-    echo "  python main_MAEL_Gen.py"
-    echo "  python MAEL_Verif_PDF.py <fichier.pdf>"
-    echo "  python MAEL_pdf2app.py <fichier.pdf>"
-    echo "  python MAEL_pdf2app.py <fichier.pdf> --display-dpi=170 --quality=30"
+    echo "  python main_mael_gen.py"
+    echo "  python mael_verif_pdf.py <fichier.pdf>"
+    echo "  python mael_pdf2app.py <fichier.pdf>"
+    echo "  python mael_pdf2app.py <fichier.pdf> --display-dpi=170 --quality=30"
     echo ""
 
     # Rendre les modules du dossier courant importables
-    # (utile pour 'from MAEL_obfus import Obfus' et
-    #  'from MAEL_Verif_PDF import QrPdfProcessor')
+    # (utile pour 'from mael_obfus import Obfus' et
+    #  'from mael_verif_pdf import QrPdfProcessor')
     export PYTHONPATH="$PWD:$PYTHONPATH"
 
     export PS1="[MAEL] \w $ "
