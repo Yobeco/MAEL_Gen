@@ -6,6 +6,7 @@ from PIL import Image
 class AvifEncoder:
     """Encode des pages AVIF et expose les dimensions finales."""
     def __init__(self, quality: int = 30, speed: int = 6, max_width: int | None = None) -> None:
+        'Configure la qualité, la vitesse et la largeur maximale.'
         self.quality, self.speed, self.max_width = quality, speed, max_width
 
     def encode(self, path: str, dpi: int) -> tuple[bytes, int, int]:

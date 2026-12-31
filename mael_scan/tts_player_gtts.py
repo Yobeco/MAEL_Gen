@@ -15,6 +15,7 @@ class GttsPlayer(TtsPlayer):
     """Synthèse gTTS avec cache persistant sur disque."""
 
     def __init__(self, cache_dir: str | os.PathLike[str] | None = None) -> None:
+        'Prépare le cache local des fichiers gTTS.'
         self.cache_dir = Path(cache_dir or (Path(tempfile.gettempdir()) / "mael_gtts_cache"))
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self._cache: dict[tuple[str, str, bool], str] = {}

@@ -122,12 +122,14 @@ class Obfus:
 
     # Ancien dictionnaire d'exceptions, gardé vide pour ne rien casser
     # si un autre bout de code y fait encore référence.
+    'Obfusque et désobfusque les chaînes destinées aux QR.'
     enobfus_excl_dict = {}
 
     # Constructeur de la classe.
     # Aucun attribut à créer : on n'a pas besoin de garder de données
     # quand on fabrique un objet Obfus().
     def __init__(self):
+        'Initialise l’obfuscateur sans état.'
         pass
 
     # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +177,7 @@ class Obfus:
 
     def shuffler(self, mot_a_enobfus):
         # On va ranger les lettres mélangées dans cette liste.
+        'Mélange les caractères en alternant les positions puis en inversant.'
         local_mixed_word = []
 
         # On prend d'abord une lettre sur deux (positions impaires).
@@ -207,6 +210,7 @@ class Obfus:
 
     def unshuffler(self, mot_a_deobfus):
         # On va ranger les lettres remises dans l'ordre dans cette liste.
+        'Rétablit l’ordre initial des caractères mélangés.'
         unmixed_word_list = []
 
         # Moitié de la longueur (division entière) : utile pour retrouver
@@ -264,6 +268,7 @@ class Obfus:
 
     # Cacher une chaîne de caractères.
     def enobfus(self, word):
+        'Valide, décale et mélange le texte pour son encodage QR.'
         self._check_input(word)
         shifted_word = self.codepoint_shifter(word, 1)
         enobfused_word = self.shuffler(shifted_word)
@@ -271,6 +276,7 @@ class Obfus:
 
     # Retrouver la chaîne de caractères d'origine.
     def deobfus(self, word):
+        'Valide le texte QR, puis rétablit le texte initial.'
         self._check_input(word)
         unshifted_word = self.codepoint_shifter(word, -1)
         deobfused_word = self.unshuffler(unshifted_word)

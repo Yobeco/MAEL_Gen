@@ -142,9 +142,9 @@ epel_tts_fr = {
     # Les trois formes partagent la valeur "apostrophe" (même prononciation).
     # ==================================================================
     "\u0027": "apostrophe",                      # ['] apostrophe droite (touche 4)
-    "\u2019": "apostrophe",                      # [’] typographique — comment. : même valeur
-    "\u02bc": "apostrophe",                      # [ʼ] apostrophe lettre — comment. : même valeur
-    "\u0060": "apostrophe",                      # [`] accent grave détourné — comment. : même valeur
+    "\u2019": "apostrophe",                      # [’] typographique — commentaire : même valeur
+    "\u02bc": "apostrophe",                      # [ʼ] apostrophe lettre — commentaire : même valeur
+    "\u0060": "apostrophe",                      # [`] accent grave détourné — commentaire : même valeur
 
     # ==================================================================
     # 7. GUILLEMETS (distinction ouvrant / fermant)
@@ -156,7 +156,7 @@ epel_tts_fr = {
     "\u201d": "fermez les guillemets",               # [”] double virgule haute
     "\u201e": "ouvrez les guillemets",               # [„] double virgule basse
     "\u201f": "ouvrez les guillemets",               # [‟] double virgule haute renversée (rare)
-    "\u0022": "guillemets",                          # ["] droit — comment. : ouvrant/fermant selon contexte
+    "\u0022": "guillemets",                          # ["] droit — commentaire : ouvrant/fermant selon contexte
     "\u2018": "ouvrez les guillemets",               # [‘] simple virgule haute
     "\u201b": "ouvrez les guillemets",               # [‛] simple virgule haute renversée (rare)
     "\u201a": "virgule",                             # [‚] simple virgule basse
@@ -168,18 +168,18 @@ epel_tts_fr = {
     # Hyphen-minus est polyvalent : valeur "trait d'union" (usage dominant).
     # Demi-cadratin, cadratin et puces partagent la valeur "tiret".
     # ==================================================================
-    "\u002d": "trait d'union",                   # [-] hyphen-minus (touche 6) — comment. : usage dominant
-    "\u2010": "trait d'union",                   # [‐] — comment. : même valeur que la touche 6
-    "\u2011": "trait d'union",                   # [‑] insécable — comment. : même valeur
-    "\ufe63": "trait d'union",                   # [﹣] petite variante — comment. : même valeur
-    "\uff0d": "trait d'union",                   # [－] pleine chasse — comment. : même valeur
+    "\u002d": "trait d'union",                   # [-] hyphen-minus (touche 6) — commentaire : usage dominant
+    "\u2010": "trait d'union",                   # [‐] — commentaire : même valeur que la touche 6
+    "\u2011": "trait d'union",                   # [‑] insécable — commentaire : même valeur
+    "\ufe63": "trait d'union",                   # [﹣] petite variante — commentaire : même valeur
+    "\uff0d": "trait d'union",                   # [－] pleine chasse — commentaire : même valeur
     "\u2012": "tiret",                           # [‒] tiret chiffres
     "\u2013": "tiret",                           # [–] demi-cadratin
     "\u2014": "tiret",                           # [—] cadratin
     "\u2015": "tiret",                           # [―] barre horizontale
     "\u2212": "moins",                           # [−] signe moins mathématique
-    "\u2022": "tiret",                           # [•] puce — comment. : lu comme un tiret de liste
-    "\u2023": "tiret",                           # [‣] puce triangulaire — comment. : idem
+    "\u2022": "tiret",                           # [•] puce — commentaire : lu comme un tiret de liste
+    "\u2023": "tiret",                           # [‣] puce triangulaire — commentaire : idem
     "\u002f": "barre oblique",                   # [/]
     "\u005c": "barre oblique inversée",          # [\]
     "\u007c": "barre verticale",                 # [|]
@@ -205,12 +205,12 @@ epel_tts_fr = {
     "\u007e": "tilde",                           # [~]
     "\u00b0": "degré",                          # [°]
     "\u00a7": "paragraphe",                      # [§]
-    "\u00b6": "paragraphe",                      # [¶] pied de mouche — comment. : même valeur que §
+    "\u00b6": "paragraphe",                      # [¶] pied de mouche — commentaire : même valeur que §
     "\u2020": "obèle",                           # [†]
     "\u2021": "double obèle",                    # [‡]
     "\u00a9": "copyright",                       # [©]
     "\u00ae": "marque déposée",                   # [®]
-    "\u2122": "marque déposée",                  # [™] — comment. : même valeur que ®
+    "\u2122": "marque déposée",                  # [™] — commentaire : même valeur que ®
     "\u00d7": "multiplié par",                   # [×]
     "\u00f7": "divisé par",                      # [÷]
     "\u2260": "différent de",                    # [≠]
@@ -222,74 +222,74 @@ epel_tts_fr = {
     # Toutes les largeurs partagent la valeur "espace" (même prononciation).
     # ==================================================================
     "\u0020": "espace",                          # [ ] espace ordinaire
-    "\u00a0": "espace",                          # [ ] insécable — comment. : même valeur
-    "\u202f": "espace",                          # [ ] fine insécable — comment. : même valeur
-    "\u2009": "espace",                          # [ ] fine — comment. : même valeur
-    "\u2007": "espace",                          # [ ] insécable chiffres — comment. : même valeur
-    "\u2008": "espace",                          # [ ] de ponctuation — comment. : même valeur
-    "\u200a": "espace",                          # [ ] ultrafine — comment. : même valeur
+    "\u00a0": "espace",                          # [ ] insécable — commentaire : même valeur
+    "\u202f": "espace",                          # [ ] fine insécable — commentaire : même valeur
+    "\u2009": "espace",                          # [ ] fine — commentaire : même valeur
+    "\u2007": "espace",                          # [ ] insécable chiffres — commentaire : même valeur
+    "\u2008": "espace",                          # [ ] de ponctuation — commentaire : même valeur
+    "\u200a": "espace",                          # [ ] ultrafine — commentaire : même valeur
 
     # ==================================================================
     # 11. SPÉCIAL : catégories Zp, Zl et C (contrôle et format)
     # --> Pour tests : Incompatibles avec les codes QR
-    # Zp = Paragraph Separator, Zl = Line Separator,
-    # C  = Control (Cc), Format (Cf), Private Use (Co), Unassigned (Cn).
+    # Zp : séparateur de paragraphe ; Zl : séparateur de ligne.
+    # C : contrôle, format, usage privé ou caractère non attribué.
     # Ces caractères sont invisibles ou structurels : ils sont soit rendus
     # comme un espace/saut, soit ignorés (valeur vide).
     # ==================================================================
     # --- Zp et Zl (séparateurs de zone) ---
-    "\u2029": "espace",                          # [ ] séparateur de paragraphe — comment. : rendu comme un espace
-    "\u2028": "espace",                          # [ ] séparateur de ligne — comment. : rendu comme un espace
+    "\u2029": "espace",                          # [ ] séparateur de paragraphe — commentaire : rendu comme un espace
+    "\u2028": "espace",                          # [ ] séparateur de ligne — commentaire : rendu comme un espace
 
     # --- Cc : caractères de contrôle (ponctuels) ---
-    "\u0009": "espace",                          # [ ] tabulation horizontale — comment. : rendu comme un espace
-    "\u000a": "espace",                          # [ ] saut de ligne (LF) — comment. : rendu comme un espace
-    "\u000b": "espace",                          # [ ] tabulation verticale — comment. : idem
-    "\u000c": "espace",                          # [ ] saut de page (FF) — comment. : idem
-    "\u000d": "espace",                          # [ ] retour chariot (CR) — comment. : idem
-    "\u0000": "",                                # [ ] NUL — comment. : ignoré
-    "\u0001": "",                                # [ ] SOH — comment. : ignoré
-    "\u0002": "",                                # [ ] STX — comment. : ignoré
-    "\u0003": "",                                # [ ] ETX — comment. : ignoré
-    "\u0004": "",                                # [ ] EOT — comment. : ignoré
-    "\u0005": "",                                # [ ] ENQ — comment. : ignoré
-    "\u0006": "",                                # [ ] ACK — comment. : ignoré
-    "\u0007": "",                                # [ ] BEL — comment. : ignoré
-    "\u0008": "",                                # [ ] retour arrière (BS) — comment. : ignoré
-    "\u000e": "",                                # [ ] Shift In — comment. : ignoré
-    "\u000f": "",                                # [ ] Shift Out — comment. : ignoré
-    "\u0010": "",                                # [ ] Data Link Escape — comment. : ignoré
-    "\u0011": "",                                # [ ] Device Control 1 — comment. : ignoré
-    "\u0012": "",                                # [ ] Device Control 2 — comment. : ignoré
-    "\u0013": "",                                # [ ] Device Control 3 — comment. : ignoré
-    "\u0014": "",                                # [ ] Device Control 4 — comment. : ignoré
-    "\u0015": "",                                # [ ] Negative Ack — comment. : ignoré
-    "\u0016": "",                                # [ ] Synchronous Idle — comment. : ignoré
-    "\u0017": "",                                # [ ] End of Trans. Block — comment. : ignoré
-    "\u0018": "",                                # [ ] Cancel — comment. : ignoré
-    "\u0019": "",                                # [ ] End of Medium — comment. : ignoré
-    "\u001a": "",                                # [ ] Substitute — comment. : ignoré
-    "\u001b": "",                                # [ ] Escape — comment. : ignoré
-    "\u001c": "",                                # [ ] File Separator — comment. : ignoré
-    "\u001d": "",                                # [ ] Group Separator — comment. : ignoré
-    "\u001e": "",                                # [ ] Record Separator — comment. : ignoré
-    "\u001f": "",                                # [ ] Unit Separator — comment. : ignoré
-    "\u007f": "",                                # [ ] DEL — comment. : ignoré
+    "\u0009": "espace",                          # [ ] tabulation horizontale — commentaire : rendu comme un espace
+    "\u000a": "espace",                          # [ ] saut de ligne (LF) — commentaire : rendu comme un espace
+    "\u000b": "espace",                          # [ ] tabulation verticale — commentaire : idem
+    "\u000c": "espace",                          # [ ] saut de page (FF) — commentaire : idem
+    "\u000d": "espace",                          # [ ] retour chariot (CR) — commentaire : idem
+    "\u0000": "",                                # [ ] NUL — commentaire : ignoré
+    "\u0001": "",                                # [ ] SOH — commentaire : ignoré
+    "\u0002": "",                                # [ ] STX — commentaire : ignoré
+    "\u0003": "",                                # [ ] ETX — commentaire : ignoré
+    "\u0004": "",                                # [ ] EOT — commentaire : ignoré
+    "\u0005": "",                                # [ ] ENQ — commentaire : ignoré
+    "\u0006": "",                                # [ ] ACK — commentaire : ignoré
+    "\u0007": "",                                # [ ] BEL — commentaire : ignoré
+    "\u0008": "",                                # [ ] retour arrière (BS) — commentaire : ignoré
+    "\u000e": "",                                # [ ] Shift In — commentaire : ignoré
+    "\u000f": "",                                # [ ] Shift Out — commentaire : ignoré
+    "\u0010": "",                                # [ ] Data Link Escape — commentaire : ignoré
+    "\u0011": "",                                # [ ] Device Control 1 — commentaire : ignoré
+    "\u0012": "",                                # [ ] Device Control 2 — commentaire : ignoré
+    "\u0013": "",                                # [ ] Device Control 3 — commentaire : ignoré
+    "\u0014": "",                                # [ ] Device Control 4 — commentaire : ignoré
+    "\u0015": "",                                # [ ] Negative Ack — commentaire : ignoré
+    "\u0016": "",                                # [ ] Synchronous Idle — commentaire : ignoré
+    "\u0017": "",                                # [ ] End of Trans. Block — commentaire : ignoré
+    "\u0018": "",                                # [ ] Cancel — commentaire : ignoré
+    "\u0019": "",                                # [ ] End of Medium — commentaire : ignoré
+    "\u001a": "",                                # [ ] Substitute — commentaire : ignoré
+    "\u001b": "",                                # [ ] Escape — commentaire : ignoré
+    "\u001c": "",                                # [ ] File Separator — commentaire : ignoré
+    "\u001d": "",                                # [ ] Group Separator — commentaire : ignoré
+    "\u001e": "",                                # [ ] Record Separator — commentaire : ignoré
+    "\u001f": "",                                # [ ] Unit Separator — commentaire : ignoré
+    "\u007f": "",                                # [ ] DEL — commentaire : ignoré
 
     # --- Cf : caractères de format (invisibles) ---
-    "\u00ad": "",                                # [­] trait d'union conditionnel (SOFT HYPHEN) — comment. : ignoré (invisible hors césure)
-    "\u200b": "",                                # [​] espace zéro largeur — comment. : ignoré
-    "\u200c": "",                                # [‌] anti-liant (ZWNJ) — comment. : ignoré
-    "\u200d": "",                                # [‍] liant (ZWJ) — comment. : ignoré
-    "\u200e": "",                                # [‎] marque gauche-droite (LRM) — comment. : ignoré
-    "\u200f": "",                                # [‏] marque droite-gauche (RLM) — comment. : ignoré
-    "\u202a": "",                                # [‎] début LRE — comment. : ignoré
-    "\u202b": "",                                # [‏] début RLE — comment. : ignoré
-    "\u202c": "",                                # [‬] fin de directionnalité (PDF) — comment. : ignoré
-    "\u202d": "",                                # [‎] début LRO — comment. : ignoré
-    "\u202e": "",                                # [‏] début RLO — comment. : ignoré
-    "\u2060": "",                                # [⁠] liant sans largeur (WJ) — comment. : ignoré
-    "\ufeff": "",                                # [﻿] BOM / espace zéro insécable — comment. : ignoré
+    "\u00ad": "",                                # [­] trait d'union conditionnel (SOFT HYPHEN) — commentaire : ignoré (invisible hors césure)
+    "\u200b": "",                                # [​] espace zéro largeur — commentaire : ignoré
+    "\u200c": "",                                # [‌] anti-liant (ZWNJ) — commentaire : ignoré
+    "\u200d": "",                                # [‍] liant (ZWJ) — commentaire : ignoré
+    "\u200e": "",                                # [‎] marque gauche-droite (LRM) — commentaire : ignoré
+    "\u200f": "",                                # [‏] marque droite-gauche (RLM) — commentaire : ignoré
+    "\u202a": "",                                # [‎] début LRE — commentaire : ignoré
+    "\u202b": "",                                # [‏] début RLE — commentaire : ignoré
+    "\u202c": "",                                # [‬] fin de directionnalité (PDF) — commentaire : ignoré
+    "\u202d": "",                                # [‎] début LRO — commentaire : ignoré
+    "\u202e": "",                                # [‏] début RLO — commentaire : ignoré
+    "\u2060": "",                                # [⁠] liant sans largeur (WJ) — commentaire : ignoré
+    "\ufeff": "",                                # [﻿] BOM / espace zéro insécable — commentaire : ignoré
 
     # --- Co et Cn : usage privé et non assigné ---
     # Les plages Co (U+E000–U+F8FF) et Cn (non assignés) n'ont pas de
@@ -360,7 +360,7 @@ epel_tts_es = {
     "\u0054": "t mayúscula",                     # [T]
     "\u0055": "u mayúscula",                     # [U]
     "\u0056": "v mayúscula",                     # [V]
-    "\u0057": "uve doble mayúscula",             # [W] — comment. : "uve doble" o "doble ve" según región
+    "\u0057": "uve doble mayúscula",             # [W] — commentaire : "uve doble" o "doble ve" según región
     "\u0058": "x mayúscula",                     # [X]
     "\u0059": "i griega mayúscula",              # [Y]
     "\u005a": "z mayúscula",                     # [Z]
@@ -406,8 +406,8 @@ epel_tts_es = {
     "\u002e": "punto",                           # [.]
     "\u003b": "punto y coma",                    # [;]
     "\u003a": "dos puntos",                      # [:]
-    "\u003f": "signo de cierre de interrogación",    # [?] — comment. : "cierra" la apertura ¿
-    "\u0021": "signo de cierre de exclamación",      # [!] — comment. : "cierra" la apertura ¡
+    "\u003f": "signo de cierre de interrogación",    # [?] — commentaire : "cierra" la apertura ¿
+    "\u0021": "signo de cierre de exclamación",      # [!] — commentaire : "cierra" la apertura ¡
     "\u2026": "puntos suspensivos",              # […]
     "\u0028": "paréntesis de apertura",          # [(]
     "\u0029": "paréntesis de cierre",            # [)]
@@ -425,9 +425,9 @@ epel_tts_es = {
     # en extranjerismos y textos importados.
     # ==================================================================
     "\u0027": "apóstrofo",                       # ['] recto
-    "\u2019": "apóstrofo",                       # [’] tipográfico — comment. : mismo valor
-    "\u02bc": "apóstrofo",                       # [ʼ] apóstrofo letra — comment. : mismo valor
-    "\u0060": "apóstrofo",                       # [`] acento grave — comment. : mismo valor
+    "\u2019": "apóstrofo",                       # [’] tipográfico — commentaire : mismo valor
+    "\u02bc": "apóstrofo",                       # [ʼ] apóstrofo letra — commentaire : mismo valor
+    "\u0060": "apóstrofo",                       # [`] acento grave — commentaire : mismo valor
 
     # ==================================================================
     # 7. COMILLAS (distinción apertura / cierre)
@@ -438,32 +438,32 @@ epel_tts_es = {
     "\u00bb": "comillas de cierre",              # [»]
     "\u201c": "comillas de apertura",           # [“] comillas inglesas
     "\u201d": "comillas de cierre",             # [”]
-    "\u201e": "comillas de apertura",           # [„] comillas alemanas — comment. : raro en español
-    "\u201f": "comillas de apertura",           # [‟] — comment. : raro
-    "\u0022": "comillas de apertura",           # ["] rectas — comment. : apertura o cierre según contexto
+    "\u201e": "comillas de apertura",           # [„] comillas alemanas — commentaire : raro en español
+    "\u201f": "comillas de apertura",           # [‟] — commentaire : raro
+    "\u0022": "comillas de apertura",           # ["] rectas — commentaire : apertura o cierre según contexto
     "\u2018": "comillas de apertura",          # [‘] comillas simples
-    "\u201b": "comillas de apertura",           # [‛] — comment. : raro
+    "\u201b": "comillas de apertura",           # [‛] — commentaire : raro
     "\u201a": "comillas de apertura",           # [‚]
     "\u2039": "comillas de apertura",           # [‹] comillas angulares simples
     "\u203a": "comillas de cierre",             # [›]
 
     # ==================================================================
     # 8. GUIONES Y BARRAS
-    # El guion (hyphen-minus) es polivalente : valor "guion" (uso dominante).
+    # Le trait du clavier vaut « trait d’union » (usage dominant).
     # Rayas (—) y viñetas comparten el valor "raya".
     # ==================================================================
-    "\u002d": "guion",                          # [-] guion-menos (teclado) — comment. : uso dominante
-    "\u2010": "guion",                          # [‐] — comment. : mismo valor
-    "\u2011": "guion",                          # [‑] guion de no separación — comment. : mismo valor
-    "\ufe63": "guion",                          # [﹣] — comment. : mismo valor
-    "\uff0d": "guion",                          # [－] ancho completo — comment. : mismo valor
+    "\u002d": "guion",                          # [-] guion-menos (teclado) — commentaire : uso dominante
+    "\u2010": "guion",                          # [‐] — commentaire : mismo valor
+    "\u2011": "guion",                          # [‑] guion de no separación — commentaire : mismo valor
+    "\ufe63": "guion",                          # [﹣] — commentaire : mismo valor
+    "\uff0d": "guion",                          # [－] ancho completo — commentaire : mismo valor
     "\u2012": "raya",                           # [‒] guion de cifras
-    "\u2013": "raya",                           # [–] raja o semirraya — comment. : "raya menor"
+    "\u2013": "raya",                           # [–] raja o semirraya — commentaire : "raya menor"
     "\u2014": "raya",                            # [—] raya
     "\u2015": "raya",                           # [―] barra horizontal
     "\u2212": "menos",                          # [−] signo menos matemático
-    "\u2022": "raya",                           # [•] viñeta — comment. : leída como viñeta de lista
-    "\u2023": "raya",                           # [‣] viñeta triangular — comment. : ídem
+    "\u2022": "raya",                           # [•] viñeta — commentaire : leída como viñeta de lista
+    "\u2023": "raya",                           # [‣] viñeta triangular — commentaire : ídem
     "\u002f": "barra",                          # [/] barra oblicua
     "\u005c": "barra invertida",                # [\]
     "\u007c": "barra vertical",                 # [|]
@@ -476,25 +476,25 @@ epel_tts_es = {
     "\u0024": "dólar",                          # [$]
     "\u00a3": "libra",                          # [£]
     "\u00a2": "centavo",                        # [¢]
-    "\u0023": "almuadilla",                     # [#] — comment. : "almuadilla" (RAE) o "numeral"
+    "\u0023": "almuadilla",                     # [#] — commentaire : "almuadilla" (RAE) o "numeral"
     "\u002a": "asterisco",                      # [*]
     "\u0040": "arroba",                         # [@]
-    "\u0026": "et",                             # [&] — comment. : "et" o "ampersand"
+    "\u0026": "et",                             # [&] — commentaire : "et" o "ampersand"
     "\u0025": "por ciento",                     # [%]
     "\u002b": "más",                            # [+]
     "\u003d": "igual",                          # [=]
     "\u003c": "menor que",                      # [<]
     "\u003e": "mayor que",                      # [>]
     "\u005e": "circunflejo",                    # [^]
-    "\u007e": "virgulilla",                     # [~] — comment. : también "tilde de la ñ" en español
+    "\u007e": "virgulilla",                     # [~] — commentaire : también "tilde de la ñ" en español
     "\u00b0": "grado",                          # [°]
     "\u00a7": "párrafo",                        # [§]
-    "\u00b6": "párrafo",                        # [¶] calderón — comment. : mismo valor que §
+    "\u00b6": "párrafo",                        # [¶] calderón — commentaire : mismo valor que §
     "\u2020": "obelisco",                       # [†]
     "\u2021": "doble obelisco",                 # [‡]
     "\u00a9": "copyright",                      # [©]
     "\u00ae": "marca registrada",               # [®]
-    "\u2122": "marca registrada",               # [™] — comment. : mismo valor que ®
+    "\u2122": "marca registrada",               # [™] — commentaire : mismo valor que ®
     "\u00d7": "multiplicado por",               # [×]
     "\u00f7": "dividido por",                   # [÷]
     "\u2260": "distinto de",                    # [≠]
@@ -506,73 +506,73 @@ epel_tts_es = {
     # Todas las anchuras comparten el valor "espacio".
     # ==================================================================
     "\u0020": "espacio",                        # [ ] espacio normal
-    "\u00a0": "espacio",                        # [ ] de no separación — comment. : mismo valor
-    "\u202f": "espacio",                        # [ ] estrecho de no separación — comment. : mismo valor
-    "\u2009": "espacio",                        # [ ] fino — comment. : mismo valor
-    "\u2007": "espacio",                        # [ ] de no separación de cifras — comment. : mismo valor
-    "\u2008": "espacio",                        # [ ] de puntuación — comment. : mismo valor
-    "\u200a": "espacio",                        # [ ] extrafino — comment. : mismo valor
+    "\u00a0": "espacio",                        # [ ] de no separación — commentaire : mismo valor
+    "\u202f": "espacio",                        # [ ] estrecho de no separación — commentaire : mismo valor
+    "\u2009": "espacio",                        # [ ] fino — commentaire : mismo valor
+    "\u2007": "espacio",                        # [ ] de no separación de cifras — commentaire : mismo valor
+    "\u2008": "espacio",                        # [ ] de puntuación — commentaire : mismo valor
+    "\u200a": "espacio",                        # [ ] extrafino — commentaire : mismo valor
 
     # ==================================================================
-    # 11. ESPECIAL : categorías Zp, Zl y C (control y formato)
+    # 11. SPÉCIAL : catégories Zp, Zl et C (contrôle et format)
     # Zp = separador de párrafo, Zl = separador de línea,
-    # C  = control (Cc), formato (Cf), uso privado (Co), sin asignar (Cn).
+    # C : contrôle, format, usage privé ou caractère non attribué.
     # ==================================================================
     # --- Zp y Zl ---
-    "\u2029": "espacio",                        # [ ] separador de párrafo — comment. : leído como espacio
-    "\u2028": "espacio",                        # [ ] separador de línea — comment. : leído como espacio
+    "\u2029": "espacio",                        # [ ] separador de párrafo — commentaire : leído como espacio
+    "\u2028": "espacio",                        # [ ] separador de línea — commentaire : leído como espacio
 
     # --- Cc : caracteres de control ---
-    "\u0009": "espacio",                        # [ ] tabulación — comment. : leído como espacio
-    "\u000a": "espacio",                        # [ ] salto de línea (LF) — comment. : leído como espacio
-    "\u000b": "espacio",                        # [ ] tabulación vertical — comment. : ídem
-    "\u000c": "espacio",                        # [ ] salto de página (FF) — comment. : ídem
-    "\u000d": "espacio",                        # [ ] retorno de carro (CR) — comment. : ídem
-    "\u0000": "",                              # [ ] NUL — comment. : ignorado
-    "\u0001": "",                              # [ ] SOH — comment. : ignorado
-    "\u0002": "",                              # [ ] STX — comment. : ignorado
-    "\u0003": "",                              # [ ] ETX — comment. : ignorado
-    "\u0004": "",                              # [ ] EOT — comment. : ignorado
-    "\u0005": "",                              # [ ] ENQ — comment. : ignorado
-    "\u0006": "",                              # [ ] ACK — comment. : ignorado
-    "\u0007": "",                              # [ ] BEL — comment. : ignorado
-    "\u0008": "",                              # [ ] retroceso (BS) — comment. : ignorado
-    "\u000e": "",                              # [ ] Shift In — comment. : ignorado
-    "\u000f": "",                              # [ ] Shift Out — comment. : ignorado
-    "\u0010": "",                              # [ ] DLE — comment. : ignorado
-    "\u0011": "",                              # [ ] DC1 — comment. : ignorado
-    "\u0012": "",                              # [ ] DC2 — comment. : ignorado
-    "\u0013": "",                              # [ ] DC3 — comment. : ignorado
-    "\u0014": "",                              # [ ] DC4 — comment. : ignorado
-    "\u0015": "",                              # [ ] NAK — comment. : ignorado
-    "\u0016": "",                              # [ ] SYN — comment. : ignorado
-    "\u0017": "",                              # [ ] ETB — comment. : ignorado
-    "\u0018": "",                              # [ ] CAN — comment. : ignorado
-    "\u0019": "",                              # [ ] EM — comment. : ignorado
-    "\u001a": "",                              # [ ] SUB — comment. : ignorado
-    "\u001b": "",                              # [ ] Escape — comment. : ignorado
-    "\u001c": "",                              # [ ] separador de archivo — comment. : ignorado
-    "\u001d": "",                              # [ ] separador de grupo — comment. : ignorado
-    "\u001e": "",                              # [ ] separador de registro — comment. : ignorado
-    "\u001f": "",                              # [ ] separador de unidad — comment. : ignorado
-    "\u007f": "",                              # [ ] DEL — comment. : ignorado
+    "\u0009": "espacio",                        # [ ] tabulación — commentaire : leído como espacio
+    "\u000a": "espacio",                        # [ ] salto de línea (LF) — commentaire : leído como espacio
+    "\u000b": "espacio",                        # [ ] tabulación vertical — commentaire : ídem
+    "\u000c": "espacio",                        # [ ] salto de página (FF) — commentaire : ídem
+    "\u000d": "espacio",                        # [ ] retorno de carro (CR) — commentaire : ídem
+    "\u0000": "",                              # [ ] NUL — commentaire : ignoré
+    "\u0001": "",                              # [ ] SOH — commentaire : ignoré
+    "\u0002": "",                              # [ ] STX — commentaire : ignoré
+    "\u0003": "",                              # [ ] ETX — commentaire : ignoré
+    "\u0004": "",                              # [ ] EOT — commentaire : ignoré
+    "\u0005": "",                              # [ ] ENQ — commentaire : ignoré
+    "\u0006": "",                              # [ ] ACK — commentaire : ignoré
+    "\u0007": "",                              # [ ] BEL — commentaire : ignoré
+    "\u0008": "",                              # [ ] retroceso (BS) — commentaire : ignoré
+    "\u000e": "",                              # [ ] Shift In — commentaire : ignoré
+    "\u000f": "",                              # [ ] Shift Out — commentaire : ignoré
+    "\u0010": "",                              # [ ] DLE — commentaire : ignoré
+    "\u0011": "",                              # [ ] DC1 — commentaire : ignoré
+    "\u0012": "",                              # [ ] DC2 — commentaire : ignoré
+    "\u0013": "",                              # [ ] DC3 — commentaire : ignoré
+    "\u0014": "",                              # [ ] DC4 — commentaire : ignoré
+    "\u0015": "",                              # [ ] NAK — commentaire : ignoré
+    "\u0016": "",                              # [ ] SYN — commentaire : ignoré
+    "\u0017": "",                              # [ ] ETB — commentaire : ignoré
+    "\u0018": "",                              # [ ] CAN — commentaire : ignoré
+    "\u0019": "",                              # [ ] EM — commentaire : ignoré
+    "\u001a": "",                              # [ ] SUB — commentaire : ignoré
+    "\u001b": "",                              # [ ] Escape — commentaire : ignoré
+    "\u001c": "",                              # [ ] separador de archivo — commentaire : ignoré
+    "\u001d": "",                              # [ ] separador de grupo — commentaire : ignoré
+    "\u001e": "",                              # [ ] separador de registro — commentaire : ignoré
+    "\u001f": "",                              # [ ] separador de unidad — commentaire : ignoré
+    "\u007f": "",                              # [ ] DEL — commentaire : ignoré
 
     # --- Cf : caracteres de formato (invisibles) ---
-    "\u00ad": "",                              # [­] guion suave (SOFT HYPHEN) — comment. : ignorado
-    "\u200b": "",                              # [​] espacio de anchura cero — comment. : ignorado
-    "\u200c": "",                              # [‌] ZWNJ — comment. : ignorado
-    "\u200d": "",                              # [‍] ZWJ — comment. : ignorado
-    "\u200e": "",                              # [‎] marca izquierda-derecha (LRM) — comment. : ignorado
-    "\u200f": "",                              # [‏] marca derecha-izquierda (RLM) — comment. : ignorado
-    "\u202a": "",                              # [‎] inicio LRE — comment. : ignorado
-    "\u202b": "",                              # [‏] inicio RLE — comment. : ignorado
-    "\u202c": "",                              # [‬] fin direccional (PDF) — comment. : ignorado
-    "\u202d": "",                              # [‎] inicio LRO — comment. : ignorado
-    "\u202e": "",                              # [‏] inicio RLO — comment. : ignorado
-    "\u2060": "",                              # [⁠] ligadura de anchura cero (WJ) — comment. : ignorado
-    "\ufeff": "",                              # [﻿] BOM — comment. : ignorado
+    "\u00ad": "",                              # [­] guion suave (SOFT HYPHEN) — commentaire : ignoré
+    "\u200b": "",                              # [​] espacio de anchura cero — commentaire : ignoré
+    "\u200c": "",                              # [‌] ZWNJ — commentaire : ignoré
+    "\u200d": "",                              # [‍] ZWJ — commentaire : ignoré
+    "\u200e": "",                              # [‎] marca izquierda-derecha (LRM) — commentaire : ignoré
+    "\u200f": "",                              # [‏] marca derecha-izquierda (RLM) — commentaire : ignoré
+    "\u202a": "",                              # [‎] inicio LRE — commentaire : ignoré
+    "\u202b": "",                              # [‏] inicio RLE — commentaire : ignoré
+    "\u202c": "",                              # [‬] fin direccional (PDF) — commentaire : ignoré
+    "\u202d": "",                              # [‎] inicio LRO — commentaire : ignoré
+    "\u202e": "",                              # [‏] inicio RLO — commentaire : ignoré
+    "\u2060": "",                              # [⁠] ligadura de anchura cero (WJ) — commentaire : ignoré
+    "\ufeff": "",                              # [﻿] BOM — commentaire : ignoré
 
-    # --- Co y Cn : no enumerables, tratar con fallback
+    # --- Co et Cn : non énumérables, utiliser la valeur de repli
 }
 
 r"""
@@ -588,24 +588,24 @@ r"""
 
 epel_tts_en = {
     # ==================================================================
-    # 1. ACCENTED LETTERS
-    # English orthography uses no accented letters. This section is
-    # intentionally empty: keep the structure, add nothing.
+    # L’anglais n’utilise pas de lettres accentuées ; section laissée vide.
+    # L’anglais n’utilise pas de lettres accentuées ; section laissée vide.
+    
     # ==================================================================
 
     # ==================================================================
     # 2. SPECIAL LETTERS
-    # English has no ñ, no ligatures in native spelling. Rare names
-    # keep æ/œ (encyclopædia, cœur borrowed); included for coverage.
+    # L’anglais courant n’emploie ni ñ ni ligatures ; æ et œ couvrent les emprunts rares.
+    # æ et œ couvrent les emprunts rares.
     # ==================================================================
-    "\u00e6": "ash",                             # [æ] — comment. : ligature, foreign/legacy words only
-    "\u00c6": "capital ash",                     # [Æ] — comment. : same coverage
-    "\u0153": "ethel",                           # [œ] — comment. : foreign words only
-    "\u0152": "capital ethel",                   # [Œ] — comment. : same coverage
+    "\u00e6": "ash",                             # [æ] — ligature, mots étrangers ou anciens
+    "\u00c6": "capital ash",                     # [Æ] — même cas
+    "\u0153": "ethel",                           # [œ] — mots étrangers
+    "\u0152": "capital ethel",                   # [Œ] — même cas
 
     # ==================================================================
     # 3. CAPITAL LETTERS
-    # Spoken spelling: "capital A", "capital B", etc.
+    # À l’oral, les majuscules sont précédées de « majuscule ».
     # ==================================================================
     "\u0041": "capital a",                       # [A]
     "\u0042": "capital b",                       # [B]
@@ -630,13 +630,13 @@ epel_tts_en = {
     "\u0054": "capital t",                       # [T]
     "\u0055": "capital u",                       # [U]
     "\u0056": "capital v",                       # [V]
-    "\u0057": "capital double u",                # [W] — comment. : on épelle "capital double-u"
+    "\u0057": "capital double u",                # [W] — épeler « majuscule double u »
     "\u0059": "capital y",                       # [Y]
-    "\u005a": "capital z",                       # [Z] — comment. : "zed" (UK) / "zee" (US)
+    "\u005a": "capital z",                       # [Z] — « zed » (R.-U.) / « zee » (É.-U.)
 
     # ==================================================================
     # 4. LOWERCASE LETTERS
-    # Spoken spelling: just the letter name, no "lowercase" prefix.
+    # À l’oral, les minuscules sont épelées par leur seul nom.
     # ==================================================================
     "\u0061": "a",                               # [a]
     "\u0062": "b",                               # [b]
@@ -663,11 +663,11 @@ epel_tts_en = {
     "\u0077": "double u",                        # [w]
     "\u0078": "x",                               # [x]
     "\u0079": "y",                               # [y]
-    "\u007a": "z",                               # [z] — comment. : "zed" (UK) / "zee" (US)
+    "\u007a": "z",                               # [z] — « zed » (R.-U.) / « zee » (É.-U.)
 
     # ==================================================================
     # 5. PUNCTUATION
-    # English uses no inverted opening signs: ? and ! open directly.
+    # L’anglais n’utilise pas de ponctuation ouvrante inversée.
     # ==================================================================
     "\u002c": "comma",                            # [,]
     "\u002e": "full stop",                        # [.]
@@ -688,62 +688,62 @@ epel_tts_en = {
 
     # ==================================================================
     # 6. APOSTROPHES
-    # The apostrophe is essential in English (contractions, possessives).
-    # All three forms share the value "apostrophe".
+    # L’apostrophe est fréquente en anglais (contractions et possessifs).
+    # Ses trois formes partagent la valeur « apostrophe ».
     # ==================================================================
-    "\u0027": "apostrophe",                       # ['] straight (keyboard)
-    "\u2019": "apostrophe",                       # [’] typographic — comment. : same value
-    "\u02bc": "apostrophe",                       # [ʼ] letter apostrophe — comment. : same value
-    "\u0060": "apostrophe",                       # [`] backtick misused — comment. : same value
+    "\u0027": "apostrophe",                       # ['] droit (clavier)
+    "\u2019": "apostrophe",                       # [’] typographique — même valeur
+    "\u02bc": "apostrophe",                       # [ʼ] apostrophe lettre — même valeur
+    "\u0060": "apostrophe",                       # [`] accent grave détourné — même valeur
 
     # ==================================================================
-    # 7. QUOTATION MARKS (opening / closing distinction)
-    # “ ” are the standard English pair; « » appear in UK typography.
+    # 7. GUILLEMETS (ouverture et fermeture)
+    # “ ” sont courants en anglais ; « » se rencontre aussi au Royaume-Uni.
     # ==================================================================
-    "\u201c": "open quotation mark",              # [“] double, opening
-    "\u201d": "close quotation mark",             # [”] double, closing
-    "\u2018": "open quotation mark",              # [‘] single, opening
-    # "\u2019": "close quotation mark",             # [’] — comment. : same codepoint as the apostrophe; also closes single quotes
-    "\u0022": "open quotation mark",              # ["] straight — comment. : opening or closing depending on context
-    "\u00ab": "open quotation mark",              # [«] guillemets — comment. : used in some UK styles, same value
-    "\u00bb": "close quotation mark",             # [»] — comment. : same value
-    "\u201e": "open quotation mark",              # [„] — comment. : rare, imported
-    "\u201f": "open quotation mark",              # [‟] — comment. : rare
-    "\u201b": "open quotation mark",              # [‛] — comment. : rare
-    "\u201a": "open quotation mark",              # [‚] — comment. : rare
-    "\u2039": "open quotation mark",              # [‹] single guillemet — comment. : rare
-    "\u203a": "close quotation mark",             # [›] single guillemet — comment. : same value
+    "\u201c": "open quotation mark",              # [“] double ouvrant
+    "\u201d": "close quotation mark",             # [”] double fermant
+    "\u2018": "open quotation mark",              # [‘] simple ouvrant
+    # "\u2019": "close quotation mark",             # [’] — même caractère que l’apostrophe ; ferme aussi les guillemets simples
+    "\u0022": "open quotation mark",              # ["] droit — ouvrant ou fermant selon le contexte
+    "\u00ab": "open quotation mark",              # [«] guillemets — employés dans certaines typographies britanniques ; même valeur
+    "\u00bb": "close quotation mark",             # [»] — même valeur
+    "\u201e": "open quotation mark",              # [„] — rare ou importé
+    "\u201f": "open quotation mark",              # [‟] — rare
+    "\u201b": "open quotation mark",              # [‛] — rare
+    "\u201a": "open quotation mark",              # [‚] — rare
+    "\u2039": "open quotation mark",              # [‹] guillemet simple — rare
+    "\u203a": "close quotation mark",             # [›] guillemet simple — même valeur
 
     # ==================================================================
-    # 8. DASHES AND BARS
-    # The keyboard hyphen-minus is polyvalent: value "hyphen" (dominant use).
-    # En dash, em dash and bullets share the value "dash".
+    # 8. TIRETS ET BARRES
+    # Le trait du clavier vaut « trait d’union » (usage dominant).
+    # Les tirets et puces partagent la valeur « tiret ».
     # ==================================================================
-    "\u002d": "hyphen",                           # [-] hyphen-minus (keyboard) — comment. : dominant use
-    "\u2010": "hyphen",                          # [‐] true hyphen — comment. : same value
-    "\u2011": "hyphen",                          # [‑] non-breaking hyphen — comment. : same value
-    "\ufe63": "hyphen",                          # [﹣] small variant — comment. : same value
-    "\uff0d": "hyphen",                          # [－] fullwidth — comment. : same value
-    "\u2012": "dash",                            # [‒] figure dash
-    "\u2013": "dash",                            # [–] en dash
-    "\u2014": "dash",                            # [—] em dash
-    "\u2015": "dash",                            # [―] horizontal bar
-    "\u2212": "minus",                           # [−] mathematical minus sign
-    "\u2022": "dash",                            # [•] bullet — comment. : read as a list dash
-    "\u2023": "dash",                            # [‣] triangular bullet — comment. : same value
-    "\u002f": "slash",                           # [/] — comment. : "slash" (UK: "oblique", "stroke")
+    "\u002d": "hyphen",                           # [-] trait d’union (clavier) — dominant use
+    "\u2010": "hyphen",                          # [‐] véritable trait d’union — même valeur
+    "\u2011": "hyphen",                          # [‑] trait d’union insécable — même valeur
+    "\ufe63": "hyphen",                          # [﹣] petite variante — même valeur
+    "\uff0d": "hyphen",                          # [－] pleine chasse — même valeur
+    "\u2012": "dash",                            # [‒] tiret de chiffre
+    "\u2013": "dash",                            # [–] demi-cadratin
+    "\u2014": "dash",                            # [—] cadratin
+    "\u2015": "dash",                            # [―] barre horizontale
+    "\u2212": "minus",                           # [−] signe moins mathématique
+    "\u2022": "dash",                            # [•] bullet — lu comme un tiret de liste
+    "\u2023": "dash",                            # [‣] puce triangulaire — même valeur
+    "\u002f": "slash",                           # [/] — "slash" (UK: "oblique", "stroke")
     "\u005c": "backslash",                       # [\]
-    "\u007c": "vertical bar",                    # [|] — comment. : also "pipe"
+    "\u007c": "vertical bar",                    # [|] — aussi appelée « pipe »
     "\u005f": "underscore",                      # [_]
 
     # ==================================================================
-    # 9. SYMBOLS AND SIGNS
+    # 9. SYMBOLES ET SIGNES
     # ==================================================================
     "\u0024": "dollar sign",                      # [$]
     "\u00a3": "pound sign",                      # [£]
     "\u20ac": "euro sign",                       # [€]
     "\u00a2": "cent sign",                        # [¢]
-    "\u0023": "hash sign",                       # [#] — comment. : "hash" (UK) / "pound" / "number sign" (US)
+    "\u0023": "hash sign",                       # [#] — "hash" (UK) / "pound" / "number sign" (US)
     "\u002a": "asterisk",                         # [*]
     "\u0040": "at sign",                          # [@]
     "\u0026": "ampersand",                       # [&]
@@ -756,12 +756,12 @@ epel_tts_en = {
     "\u007e": "tilde",                           # [~]
     "\u00b0": "degree sign",                     # [°]
     "\u00a7": "section sign",                    # [§]
-    "\u00b6": "pilcrow",                         # [¶] — comment. : same function as §, distinct name in English
+    "\u00b6": "pilcrow",                         # [¶] — même fonction que §, nom anglais distinct
     "\u2020": "dagger",                          # [†]
     "\u2021": "double dagger",                   # [‡]
     "\u00a9": "copyright sign",                  # [©]
     "\u00ae": "registered sign",                 # [®]
-    "\u2122": "trademark sign",                  # [™] — comment. : same function as ®
+    "\u2122": "trademark sign",                  # [™] — même fonction que ®
     "\u00d7": "multiplication sign",             # [×]
     "\u00f7": "division sign",                   # [÷]
     "\u2260": "not equal to",                     # [≠]
@@ -769,77 +769,77 @@ epel_tts_en = {
     "\u2265": "greater than or equal to",         # [≥]
 
     # ==================================================================
-    # 10. SPACES (Zs category only)
-    # All widths share the value "space".
+    # 10. ESPACES (catégorie Zs uniquement)
+    # Toutes les largeurs sont lues comme une espace.
     # ==================================================================
-    "\u0020": "space",                            # [ ] ordinary space
-    "\u00a0": "space",                            # [ ] no-break space — comment. : same value
-    "\u202f": "space",                            # [ ] narrow no-break space — comment. : same value
-    "\u2009": "space",                            # [ ] thin space — comment. : same value
-    "\u2007": "space",                            # [ ] figure space — comment. : same value
-    "\u2008": "space",                            # [ ] punctuation space — comment. : same value
-    "\u200a": "space",                            # [ ] hair space — comment. : same value
+    "\u0020": "space",                            # [ ] espace ordinaire
+    "\u00a0": "space",                            # [ ] espace insécable — même valeur
+    "\u202f": "space",                            # [ ] espace fine insécable — même valeur
+    "\u2009": "space",                            # [ ] espace fine — même valeur
+    "\u2007": "space",                            # [ ] espace de chiffre — même valeur
+    "\u2008": "space",                            # [ ] espace de ponctuation — même valeur
+    "\u200a": "space",                            # [ ] espace ultrafine — même valeur
 
     # ==================================================================
-    # 11. SPECIAL: Zp, Zl and C categories (control and format)
-    # Zp = paragraph separator, Zl = line separator,
-    # C  = control (Cc), format (Cf), private use (Co), unassigned (Cn).
+    # 11. SPÉCIAL : catégories Zp, Zl et C (contrôle et format)
+    # Zp : séparateur de paragraphe ; Zl : séparateur de ligne.
+    # C : contrôle, format, usage privé ou caractère non attribué.
     # ==================================================================
-    # --- Zp and Zl ---
-    "\u2029": "space",                            # [ ] paragraph separator — comment. : read as a space
-    "\u2028": "space",                            # [ ] line separator — comment. : read as a space
+    # --- Zp et Zl ---
+    "\u2029": "space",                            # [ ] séparateur de paragraphe — lu comme une espace
+    "\u2028": "space",                            # [ ] séparateur de ligne — lu comme une espace
 
-    # --- Cc: control characters ---
-    "\u0009": "space",                            # [ ] tab — comment. : read as a space
-    "\u000a": "space",                            # [ ] line feed (LF) — comment. : read as a space
-    "\u000b": "space",                            # [ ] vertical tab — comment. : same value
-    "\u000c": "space",                            # [ ] form feed (FF) — comment. : same value
-    "\u000d": "space",                            # [ ] carriage return (CR) — comment. : same value
-    "\u0000": "",                                 # [ ] NUL — comment. : ignored
-    "\u0001": "",                                 # [ ] SOH — comment. : ignored
-    "\u0002": "",                                 # [ ] STX — comment. : ignored
-    "\u0003": "",                                 # [ ] ETX — comment. : ignored
-    "\u0004": "",                                 # [ ] EOT — comment. : ignored
-    "\u0005": "",                                 # [ ] ENQ — comment. : ignored
-    "\u0006": "",                                 # [ ] ACK — comment. : ignored
-    "\u0007": "",                                 # [ ] BEL — comment. : ignored
-    "\u0008": "",                                 # [ ] backspace (BS) — comment. : ignored
-    "\u000e": "",                                 # [ ] Shift In — comment. : ignored
-    "\u000f": "",                                 # [ ] Shift Out — comment. : ignored
-    "\u0010": "",                                 # [ ] DLE — comment. : ignored
-    "\u0011": "",                                 # [ ] DC1 — comment. : ignored
-    "\u0012": "",                                 # [ ] DC2 — comment. : ignored
-    "\u0013": "",                                 # [ ] DC3 — comment. : ignored
-    "\u0014": "",                                 # [ ] DC4 — comment. : ignored
-    "\u0015": "",                                 # [ ] NAK — comment. : ignored
-    "\u0016": "",                                 # [ ] SYN — comment. : ignored
-    "\u0017": "",                                 # [ ] ETB — comment. : ignored
-    "\u0018": "",                                 # [ ] CAN — comment. : ignored
-    "\u0019": "",                                 # [ ] EM — comment. : ignored
-    "\u001a": "",                                 # [ ] SUB — comment. : ignored
-    "\u001b": "",                                 # [ ] Escape — comment. : ignored
-    "\u001c": "",                                 # [ ] file separator — comment. : ignored
-    "\u001d": "",                                 # [ ] group separator — comment. : ignored
-    "\u001e": "",                                 # [ ] record separator — comment. : ignored
-    "\u001f": "",                                 # [ ] unit separator — comment. : ignored
-    "\u007f": "",                                 # [ ] DEL — comment. : ignored
+    # --- Cc : caractères de contrôle ---
+    "\u0009": "space",                            # [ ] tabulation — lu comme une espace
+    "\u000a": "space",                            # [ ] saut de ligne (LF) — lu comme une espace
+    "\u000b": "space",                            # [ ] tabulation verticale — même valeur
+    "\u000c": "space",                            # [ ] saut de page (FF) — même valeur
+    "\u000d": "space",                            # [ ] retour chariot (CR) — même valeur
+    "\u0000": "",                                 # [ ] NUL — ignoré
+    "\u0001": "",                                 # [ ] SOH — ignoré
+    "\u0002": "",                                 # [ ] STX — ignoré
+    "\u0003": "",                                 # [ ] ETX — ignoré
+    "\u0004": "",                                 # [ ] EOT — ignoré
+    "\u0005": "",                                 # [ ] ENQ — ignoré
+    "\u0006": "",                                 # [ ] ACK — ignoré
+    "\u0007": "",                                 # [ ] BEL — ignoré
+    "\u0008": "",                                 # [ ] retour arrière (BS) — ignoré
+    "\u000e": "",                                 # [ ] Shift In — ignoré
+    "\u000f": "",                                 # [ ] Shift Out — ignoré
+    "\u0010": "",                                 # [ ] DLE — ignoré
+    "\u0011": "",                                 # [ ] DC1 — ignoré
+    "\u0012": "",                                 # [ ] DC2 — ignoré
+    "\u0013": "",                                 # [ ] DC3 — ignoré
+    "\u0014": "",                                 # [ ] DC4 — ignoré
+    "\u0015": "",                                 # [ ] NAK — ignoré
+    "\u0016": "",                                 # [ ] SYN — ignoré
+    "\u0017": "",                                 # [ ] ETB — ignoré
+    "\u0018": "",                                 # [ ] CAN — ignoré
+    "\u0019": "",                                 # [ ] EM — ignoré
+    "\u001a": "",                                 # [ ] SUB — ignoré
+    "\u001b": "",                                 # [ ] Escape — ignoré
+    "\u001c": "",                                 # [ ] séparateur de fichier — ignoré
+    "\u001d": "",                                 # [ ] séparateur de groupe — ignoré
+    "\u001e": "",                                 # [ ] séparateur d’enregistrement — ignoré
+    "\u001f": "",                                 # [ ] séparateur d’unité — ignoré
+    "\u007f": "",                                 # [ ] DEL — ignoré
 
-    # --- Cf: format characters (invisible) ---
-    "\u00ad": "",                                 # [­] soft hyphen — comment. : ignored
-    "\u200b": "",                                 # [​] zero-width space — comment. : ignored
-    "\u200c": "",                                 # [‌] ZWNJ — comment. : ignored
-    "\u200d": "",                                 # [‍] ZWJ — comment. : ignored
-    "\u200e": "",                                 # [‎] LRM — comment. : ignored
-    "\u200f": "",                                 # [‏] RLM — comment. : ignored
-    "\u202a": "",                                 # [‎] LRE — comment. : ignored
-    "\u202b": "",                                 # [‏] RLE — comment. : ignored
-    "\u202c": "",                                 # [‬] PDF — comment. : ignored
-    "\u202d": "",                                 # [‎] LRO — comment. : ignored
-    "\u202e": "",                                 # [‏] RLO — comment. : ignored
-    "\u2060": "",                                 # [⁠] word joiner — comment. : ignored
-    "\ufeff": "",                                 # [﻿] BOM — comment. : ignored
+    # --- Cf : caractères de format invisibles ---
+    "\u00ad": "",                                 # [­] trait d’union conditionnel — ignoré
+    "\u200b": "",                                 # [​] espace sans chasse — ignoré
+    "\u200c": "",                                 # [‌] ZWNJ — ignoré
+    "\u200d": "",                                 # [‍] ZWJ — ignoré
+    "\u200e": "",                                 # [‎] LRM — ignoré
+    "\u200f": "",                                 # [‏] RLM — ignoré
+    "\u202a": "",                                 # [‎] LRE — ignoré
+    "\u202b": "",                                 # [‏] RLE — ignoré
+    "\u202c": "",                                 # [‬] PDF — ignoré
+    "\u202d": "",                                 # [‎] LRO — ignoré
+    "\u202e": "",                                 # [‏] RLO — ignoré
+    "\u2060": "",                                 # [⁠] liant sans chasse — ignoré
+    "\ufeff": "",                                 # [﻿] BOM — ignoré
 
-    # --- Co and Cn: not enumerable, handle with fallback
+    # --- Co et Cn : non énumérables, utiliser la valeur de repli ---
 }
 
 
@@ -1062,10 +1062,10 @@ epel_tts_pt = {
     # ==================================================================
     # 10. ESPECIAL: categorias Zp, Zl e C (controlo e formato)
     # --> Para testes: Incompatíveis com códigos QR
-    # Zp = Paragraph Separator, Zl = Line Separator,
-    # C  = Control (Cc), Format (Cf), Private Use (Co), Unassigned (Cn).
+    # Zp : séparateur de paragraphe ; Zl : séparateur de ligne.
+    # C : contrôle, format, usage privé ou caractère non attribué.
     # Estes caracteres são invisíveis ou estruturais: ou são
-    # renderizados como um espaço/salto, ou ignorados (valor vazio).
+    # renderizados como um espaço/salto, ou ignorés (valor vazio).
     # ==================================================================
     # --- Zp e Zl (separadores de zona) ---
     "\u2029": "espaço",                                # [ ] separador de parágrafo — renderizado como espaço
@@ -1077,49 +1077,49 @@ epel_tts_pt = {
     "\u000b": "espaço",                                # [ ] tabulação vertical — idem
     "\u000c": "espaço",                                # [ ] mudança de página (FF) — idem
     "\u000d": "espaço",                                # [ ] retorno de carro (CR) — idem
-    "\u0000": "",                                      # [ ] NUL — ignorado
-    "\u0001": "",                                      # [ ] SOH — ignorado
-    "\u0002": "",                                      # [ ] STX — ignorado
-    "\u0003": "",                                      # [ ] ETX — ignorado
-    "\u0004": "",                                      # [ ] EOT — ignorado
-    "\u0005": "",                                      # [ ] ENQ — ignorado
-    "\u0006": "",                                      # [ ] ACK — ignorado
-    "\u0007": "",                                      # [ ] BEL — ignorado
-    "\u0008": "",                                      # [ ] backspace (BS) — ignorado
-    "\u000e": "",                                      # [ ] Shift In — ignorado
-    "\u000f": "",                                      # [ ] Shift Out — ignorado
-    "\u0010": "",                                      # [ ] Data Link Escape — ignorado
-    "\u0011": "",                                      # [ ] Device Control 1 — ignorado
-    "\u0012": "",                                      # [ ] Device Control 2 — ignorado
-    "\u0013": "",                                      # [ ] Device Control 3 — ignorado
-    "\u0014": "",                                      # [ ] Device Control 4 — ignorado
-    "\u0015": "",                                      # [ ] Negative Ack — ignorado
-    "\u0016": "",                                      # [ ] Synchronous Idle — ignorado
-    "\u0017": "",                                      # [ ] End of Trans. Block — ignorado
-    "\u0018": "",                                      # [ ] Cancel — ignorado
-    "\u0019": "",                                      # [ ] End of Medium — ignorado
-    "\u001a": "",                                      # [ ] Substitute — ignorado
-    "\u001b": "",                                      # [ ] Escape — ignorado
-    "\u001c": "",                                      # [ ] File Separator — ignorado
-    "\u001d": "",                                      # [ ] Group Separator — ignorado
-    "\u001e": "",                                      # [ ] Record Separator — ignorado
-    "\u001f": "",                                      # [ ] Unit Separator — ignorado
-    "\u007f": "",                                      # [ ] DEL — ignorado
+    "\u0000": "",                                      # [ ] NUL — ignoré
+    "\u0001": "",                                      # [ ] SOH — ignoré
+    "\u0002": "",                                      # [ ] STX — ignoré
+    "\u0003": "",                                      # [ ] ETX — ignoré
+    "\u0004": "",                                      # [ ] EOT — ignoré
+    "\u0005": "",                                      # [ ] ENQ — ignoré
+    "\u0006": "",                                      # [ ] ACK — ignoré
+    "\u0007": "",                                      # [ ] BEL — ignoré
+    "\u0008": "",                                      # [ ] retour arrière (BS) — ignoré
+    "\u000e": "",                                      # [ ] Shift In — ignoré
+    "\u000f": "",                                      # [ ] Shift Out — ignoré
+    "\u0010": "",                                      # [ ] Data Link Escape — ignoré
+    "\u0011": "",                                      # [ ] Device Control 1 — ignoré
+    "\u0012": "",                                      # [ ] Device Control 2 — ignoré
+    "\u0013": "",                                      # [ ] Device Control 3 — ignoré
+    "\u0014": "",                                      # [ ] Device Control 4 — ignoré
+    "\u0015": "",                                      # [ ] Negative Ack — ignoré
+    "\u0016": "",                                      # [ ] Synchronous Idle — ignoré
+    "\u0017": "",                                      # [ ] End of Trans. Block — ignoré
+    "\u0018": "",                                      # [ ] Cancel — ignoré
+    "\u0019": "",                                      # [ ] End of Medium — ignoré
+    "\u001a": "",                                      # [ ] Substitute — ignoré
+    "\u001b": "",                                      # [ ] Escape — ignoré
+    "\u001c": "",                                      # [ ] File Separator — ignoré
+    "\u001d": "",                                      # [ ] Group Separator — ignoré
+    "\u001e": "",                                      # [ ] Record Separator — ignoré
+    "\u001f": "",                                      # [ ] Unit Separator — ignoré
+    "\u007f": "",                                      # [ ] DEL — ignoré
 
     # --- Cf : caracteres de formato (invisíveis) ---
-    "\u00ad": "",                                      # [­] hífen condicional (SOFT HYPHEN) — ignorado (invisível fora de corte)
-    "\u200b": "",                                      # [​] espaço de largura zero — ignorado
-    "\u200c": "",                                      # [‌] não-ligador (ZWNJ) — ignorado
-    "\u200d": "",                                      # [‍] ligador (ZWJ) — ignorado
-    "\u200e": "",                                      # [‎] marca esquerda-direita (LRM) — ignorado
-    "\u200f": "",                                      # [‏] marca direita-esquerda (RLM) — ignorado
-    "\u202a": "",                                      # [‎] início LRE — ignorado
-    "\u202b": "",                                      # [‏] início RLE — ignorado
-    "\u202c": "",                                      # [‬] fim de direccionalidade (PDF) — ignorado
-    "\u202d": "",                                      # [‎] início LRO — ignorado
-    "\u202e": "",                                      # [‏] início RLO — ignorado
-    "\u2060": "",                                      # [⁠] ligador sem largura (WJ) — ignorado
-    "\ufeff": "",                                      # [﻿] BOM / espaço não quebrável de largura zero — ignorado
+    "\u00ad": "",                                      # [­] hífen condicional (SOFT HYPHEN) — ignoré (invisível fora de corte)
+    "\u200b": "",                                      # [​] espaço de largura zero — ignoré
+    "\u200c": "",                                      # [‌] não-ligador (ZWNJ) — ignoré
+    "\u200d": "",                                      # [‍] ligador (ZWJ) — ignoré
+    "\u200e": "",                                      # [‎] marca esquerda-direita (LRM) — ignoré
+    "\u200f": "",                                      # [‏] marca direita-esquerda (RLM) — ignoré
+    "\u202a": "",                                      # [‎] início LRE — ignoré
+    "\u202b": "",                                      # [‏] início RLE — ignoré
+    "\u202c": "",                                      # [‬] fim de direccionalidade (PDF) — ignoré
+    "\u202d": "",                                      # [‎] início LRO — ignoré
+    "\u202e": "",                                      # [‏] início RLO — ignoré
+    "\u2060": "",                                      # [⁠] ligador sem largura (WJ) — ignoré
+    "\ufeff": "",                                      # [﻿] BOM / espaço não quebrável de largura zero — ignoré
 
     # --- Co e Cn : uso privado e não atribuído ---
     # As gamas Co (U+E000–U+F8FF) e Cn (não atribuídos) não têm
@@ -1149,15 +1149,15 @@ epel_tts_de = {
     "\u00f6": "o mit umlaut",                    # [ö]
     "\u00dc": "u mit umlaut gross",              # [Ü]
     "\u00fc": "u mit umlaut",                    # [ü]
-    "\u00df": "eszett",                          # [ß] — comment. : "scharfes s", keine Grossbuchstabe (bis 2017: ẞ als Ausnahme)
+    "\u00df": "eszett",                          # [ß] — commentaire : "scharfes s", keine Grossbuchstabe (bis 2017: ẞ als Ausnahme)
 
     # ==================================================================
     # 2. BESONDERE BUCHSTABEN UND LIGATUREN
     # Ä, ö, ü sind bereits in Sektion 1. Hier: seltene Zeichen.
     # ==================================================================
-    "\u00e6": "ae ligatur",                      # [æ] — comment. : Fremdwort (z. B. Enzyklopädie alt)
+    "\u00e6": "ae ligatur",                      # [æ] — commentaire : Fremdwort (z. B. Enzyklopädie alt)
     "\u00c6": "ae ligatur gross",                # [Æ]
-    "\u0153": "oe ligatur",                      # [œ] — comment. : Fremdwort
+    "\u0153": "oe ligatur",                      # [œ] — commentaire : Fremdwort
     "\u0152": "oe ligatur gross",                # [Œ]
 
     # ==================================================================
@@ -1232,7 +1232,7 @@ epel_tts_de = {
     "\u003a": "doppelpunkt",                      # [:]
     "\u003f": "fragezeichen",                     # [?]
     "\u0021": "ausrufezeichen",                  # [!]
-    "\u2026": "auslassungspunkte",                # […] — comment. : auch "ellipsis" oder "punkte"
+    "\u2026": "auslassungspunkte",                # […] — commentaire : auch "ellipsis" oder "punkte"
     "\u0028": "klammer auf",                     # [(]
     "\u0029": "klammer zu",                      # [)]
     "\u005b": "eckige klammer auf",              # [[]
@@ -1247,53 +1247,53 @@ epel_tts_de = {
     # 6. APOSTROphe UND ANFÜHRUNGSZEICHEN
     # Das Apostroph ist im Deutschen selten (Fremdwörter, Auslassungen).
     # ==================================================================
-    "\u0027": "apostroph",                       # ['] — comment. : auch "auslassungszeichen"
-    "\u2019": "apostroph",                       # [’] — comment. : typografisch, gleicher wert
-    "\u02bc": "apostroph",                       # [ʼ] — comment. : buchstaben-apostroph
-    "\u0060": "apostroph",                       # [`] — comment. : akzentzeichen, gleicher wert
+    "\u0027": "apostroph",                       # ['] — commentaire : auch "auslassungszeichen"
+    "\u2019": "apostroph",                       # [’] — commentaire : typografisch, gleicher wert
+    "\u02bc": "apostroph",                       # [ʼ] — commentaire : buchstaben-apostroph
+    "\u0060": "apostroph",                       # [`] — commentaire : akzentzeichen, gleicher wert
 
     # ==================================================================
     # 7. ANFÜHRUNGSZEICHEN (unterscheidung auf/zu)
     # Deutsche Anführungszeichen: „…" (unten-oben) oder »…« (innen-außen).
     # Englische "…" werden zunehmend verwendet.
     # ==================================================================
-    "\u201e": "anführungszeichen auf",           # [„] — comment. : deutsches öffnen, unten
-    "\u201c": "anführungszeichen zu",           # [“] — comment. : englisches öffnen, oben
-    # "\u201c": "anführungszeichen auf",           # [“] — comment. : gleiches zeichen, siehe oben
-    "\u201d": "anführungszeichen zu",            # [”] — comment. : englisches schliessen, oben
-    # "\u201e": "anführungszeichen auf",           # [„] — comment. : deutsches öffnen
-    "\u201f": "anführungszeichen zu",            # [‟] — comment. : selten
-    "\u00bb": "anführungszeichen auf",           # [»] — comment. : französisches/deutsches innen-öffnen
-    "\u00ab": "anführungszeichen zu",            # [«] — comment. : französisches/deutsches innen-schliessen
-    "\u0022": "anführungszeichen",               # ["] — comment. : gerade, kontextabhängig auf/zu
-    "\u2018": "anführungszeichen zu",           # [‘] — comment. : einfaches öffnen
-    # "\u2019": "anführungszeichen zu",            # [’] — comment. : einfaches schliessen, gleiches zeichen wie apostroph
-    "\u201a": "anführungszeichen auf",           # [‚] — comment. : einfach, unten
-    "\u201b": "anführungszeichen zu",            # [‛] — comment. : selten
-    "\u2039": "anführungszeichen auf",           # [‹] — comment. : einfach, innen-öffnen
-    "\u203a": "anführungszeichen zu",            # [›] — comment. : einfach, innen-schliessen
+    "\u201e": "anführungszeichen auf",           # [„] — commentaire : deutsches öffnen, unten
+    "\u201c": "anführungszeichen zu",           # [“] — commentaire : englisches öffnen, oben
+    # "\u201c": "anführungszeichen auf",           # [“] — précision : gleiches zeichen, siehe oben
+    "\u201d": "anführungszeichen zu",            # [”] — commentaire : englisches schliessen, oben
+    # "\u201e": "anführungszeichen auf",           # [„] — précision : deutsches öffnen
+    "\u201f": "anführungszeichen zu",            # [‟] — commentaire : selten
+    "\u00bb": "anführungszeichen auf",           # [»] — commentaire : französisches/deutsches innen-öffnen
+    "\u00ab": "anführungszeichen zu",            # [«] — commentaire : französisches/deutsches innen-schliessen
+    "\u0022": "anführungszeichen",               # ["] — commentaire : gerade, kontextabhängig auf/zu
+    "\u2018": "anführungszeichen zu",           # [‘] — commentaire : einfaches öffnen
+    # "\u2019": "anführungszeichen zu",            # [’] — précision : einfaches schliessen, gleiches zeichen wie apostroph
+    "\u201a": "anführungszeichen auf",           # [‚] — commentaire : einfach, unten
+    "\u201b": "anführungszeichen zu",            # [‛] — commentaire : selten
+    "\u2039": "anführungszeichen auf",           # [‹] — commentaire : einfach, innen-öffnen
+    "\u203a": "anführungszeichen zu",            # [›] — commentaire : einfach, innen-schliessen
 
     # ==================================================================
     # 8. STRICHE UND LINIEN
     # Der Bindestrich (hyphen-minus) ist vielseitig: wert "bindestrich".
     # Gedankenstrich, Halbgeviertstrich und Aufzählungszeichen: "gedankenstrich".
     # ==================================================================
-    "\u002d": "bindestrich",                     # [-] — comment. : hyphen-minus, hauptverwendung
-    "\u2010": "bindestrich",                     # [‐] — comment. : echter bindestrich
-    "\u2011": "bindestrich",                     # [‑] — comment. : geschützter bindestrich
-    "\ufe63": "bindestrich",                     # [﹣] — comment. : kleine variante
-    "\uff0d": "bindestrich",                     # [－] — comment. : vollbreite
-    "\u2012": "gedankenstrich",                  # [‒] — comment. : zahlenstrich
-    "\u2013": "gedankenstrich",                  # [–] — comment. : halbgeviertstrich (en dash)
-    "\u2014": "gedankenstrich",                  # [—] — comment. : geviertstrich (em dash)
-    "\u2015": "gedankenstrich",                  # [―] — comment. : horizontale linie
-    "\u2212": "minuszeichen",                    # [−] — comment. : mathematisches minus
-    "\u2022": "gedankenstrich",                  # [•] — comment. : aufzählungszeichen, als strich gelesen
-    "\u2023": "gedankenstrich",                  # [‣] — comment. : dreieckiges aufzählungszeichen
-    "\u002f": "schrägstrich",                    # [/] — comment. : "slash"
-    "\u005c": "umgekehrter schrägstrich",         # [\] — comment. : "backslash"
-    "\u007c": "senkrechter strich",              # [|] — comment. : auch "pipe"
-    "\u005f": "unterstrich",                     # [_] — comment. : "underscore"
+    "\u002d": "bindestrich",                     # [-] — commentaire : hyphen-minus, hauptverwendung
+    "\u2010": "bindestrich",                     # [‐] — commentaire : echter bindestrich
+    "\u2011": "bindestrich",                     # [‑] — commentaire : geschützter bindestrich
+    "\ufe63": "bindestrich",                     # [﹣] — commentaire : kleine variante
+    "\uff0d": "bindestrich",                     # [－] — commentaire : vollbreite
+    "\u2012": "gedankenstrich",                  # [‒] — commentaire : zahlenstrich
+    "\u2013": "gedankenstrich",                  # [–] — commentaire : halbgeviertstrich (en dash)
+    "\u2014": "gedankenstrich",                  # [—] — commentaire : geviertstrich (em dash)
+    "\u2015": "gedankenstrich",                  # [―] — commentaire : horizontale linie
+    "\u2212": "minuszeichen",                    # [−] — commentaire : mathematisches minus
+    "\u2022": "gedankenstrich",                  # [•] — commentaire : aufzählungszeichen, als strich gelesen
+    "\u2023": "gedankenstrich",                  # [‣] — commentaire : dreieckiges aufzählungszeichen
+    "\u002f": "schrägstrich",                    # [/] — commentaire : "slash"
+    "\u005c": "umgekehrter schrägstrich",         # [\] — commentaire : "backslash"
+    "\u007c": "senkrechter strich",              # [|] — commentaire : auch "pipe"
+    "\u005f": "unterstrich",                     # [_] — commentaire : "underscore"
 
     # ==================================================================
     # 9. SYMBOLE UND ZEICHEN
@@ -1302,25 +1302,25 @@ epel_tts_de = {
     "\u0024": "dollarzeichen",                   # [$]
     "\u00a3": "pfundzeichen",                    # [£]
     "\u00a2": "centzeichen",                     # [¢]
-    "\u0023": "raute",                           # [#] — comment. : "raute", "kreuz", "nummernzeichen"
-    "\u002a": "sternchen",                       # [*] — comment. : auch "asterisk"
-    "\u0040": "at-zeichen",                      # [@] — comment. : "klammeraffe", "at"
-    "\u0026": "kaufmanns-und",                   # [&] — comment. : "et", "ampersand", "und-zeichen"
+    "\u0023": "raute",                           # [#] — commentaire : "raute", "kreuz", "nummernzeichen"
+    "\u002a": "sternchen",                       # [*] — commentaire : auch "asterisk"
+    "\u0040": "at-zeichen",                      # [@] — commentaire : "klammeraffe", "at"
+    "\u0026": "kaufmanns-und",                   # [&] — commentaire : "et", "ampersand", "und-zeichen"
     "\u0025": "prozentzeichen",                  # [%]
     "\u002b": "pluszeichen",                    # [+]
     "\u003d": "gleichheitszeichen",               # [=]
     "\u003c": "kleiner-als",                      # [<]
     "\u003e": "grösser-als",                      # [>]
-    "\u005e": "dachzeichen",                     # [^] — comment. : "zirkumflex", "dach"
-    "\u007e": "tilde",                           # [~] — comment. : "schlange", "wellenlinie"
+    "\u005e": "dachzeichen",                     # [^] — commentaire : "zirkumflex", "dach"
+    "\u007e": "tilde",                           # [~] — commentaire : "schlange", "wellenlinie"
     "\u00b0": "gradzeichen",                     # [°]
-    "\u00a7": "paragraphzeichen",                # [§] — comment. : "paragraf"
-    "\u00b6": "absatzzeichen",                   # [¶] — comment. : "pilcrow", gleiche funktion wie §
-    "\u2020": "kreuz",                           # [†] — comment. : "dagger", "obelisk"
-    "\u2021": "doppelkreuz",                     # [‡] — comment. : "double dagger"
+    "\u00a7": "paragraphzeichen",                # [§] — commentaire : "paragraf"
+    "\u00b6": "absatzzeichen",                   # [¶] — commentaire : "pilcrow", gleiche funktion wie §
+    "\u2020": "kreuz",                           # [†] — commentaire : "dagger", "obelisk"
+    "\u2021": "doppelkreuz",                     # [‡] — commentaire : "double dagger"
     "\u00a9": "copyrightzeichen",                # [©]
-    "\u00ae": "registered-zeichen",              # [®] — comment. : "eingetragenes warenzeichen"
-    "\u2122": "trademark-zeichen",               # [™] — comment. : gleiche funktion wie ®
+    "\u00ae": "registered-zeichen",              # [®] — commentaire : "eingetragenes warenzeichen"
+    "\u2122": "trademark-zeichen",               # [™] — commentaire : gleiche funktion wie ®
     "\u00d7": "multiplikationszeichen",          # [×]
     "\u00f7": "divisionszeichen",                # [÷]
     "\u2260": "ungleich",                        # [≠]
@@ -1331,13 +1331,13 @@ epel_tts_de = {
     # 10. LEERZEICHEN (nur kategorie Zs)
     # Alle breiten teilen den wert "leerzeichen" oder "zwischenraum".
     # ==================================================================
-    "\u0020": "Leerzeichen",                     # [ ] — comment. : normales Leerzeichen
-    "\u00a0": "leerzeichen",                     # [ ] — comment. : geschütztes leerzeichen
-    "\u202f": "leerzeichen",                     # [ ] — comment. : schmales geschütztes leerzeichen
-    "\u2009": "leerzeichen",                     # [ ] — comment. : dünnes leerzeichen
-    "\u2007": "leerzeichen",                     # [ ] — comment. : zahlenleerzeichen
-    "\u2008": "leerzeichen",                     # [ ] — comment. : punktierungsleerzeichen
-    "\u200a": "leerzeichen",                     # [ ] — comment. : haarleerzeichen
+    "\u0020": "Leerzeichen",                     # [ ] — commentaire : normales Leerzeichen
+    "\u00a0": "leerzeichen",                     # [ ] — commentaire : geschütztes leerzeichen
+    "\u202f": "leerzeichen",                     # [ ] — commentaire : schmales geschütztes leerzeichen
+    "\u2009": "leerzeichen",                     # [ ] — commentaire : dünnes leerzeichen
+    "\u2007": "leerzeichen",                     # [ ] — commentaire : zahlenleerzeichen
+    "\u2008": "leerzeichen",                     # [ ] — commentaire : punktierungsleerzeichen
+    "\u200a": "leerzeichen",                     # [ ] — commentaire : haarleerzeichen
 
     # ==================================================================
     # 11. SPEZIELL: kategorien Zp, Zl und C (steuerung und format)
@@ -1345,58 +1345,58 @@ epel_tts_de = {
     # C  = steuerung (Cc), format (Cf), privater bereich (Co), nicht zugewiesen (Cn).
     # ==================================================================
     # --- Zp und Zl ---
-    "\u2029": "leerzeichen",                     # [ ] — comment. : absatztrennzeichen, als leerzeichen gelesen
-    "\u2028": "leerzeichen",                     # [ ] — comment. : zeilentrennzeichen, als leerzeichen gelesen
+    "\u2029": "leerzeichen",                     # [ ] — commentaire : absatztrennzeichen, als leerzeichen gelesen
+    "\u2028": "leerzeichen",                     # [ ] — commentaire : zeilentrennzeichen, als leerzeichen gelesen
 
     # --- Cc: steuerzeichen ---
-    "\u0009": "leerzeichen",                     # [ ] — comment. : tabulator, als leerzeichen gelesen
-    "\u000a": "leerzeichen",                     # [ ] — comment. : zeilenvorschub (LF), als leerzeichen gelesen
-    "\u000b": "leerzeichen",                     # [ ] — comment. : vertikaler tabulator
-    "\u000c": "leerzeichen",                     # [ ] — comment. : seitenvorschub (FF)
-    "\u000d": "leerzeichen",                     # [ ] — comment. : wagenrücklauf (CR)
-    "\u0000": "",                                # [ ] — comment. : NUL, ignoriert
-    "\u0001": "",                                # [ ] — comment. : SOH, ignoriert
-    "\u0002": "",                                # [ ] — comment. : STX, ignoriert
-    "\u0003": "",                                # [ ] — comment. : ETX, ignoriert
-    "\u0004": "",                                # [ ] — comment. : EOT, ignoriert
-    "\u0005": "",                                # [ ] — comment. : ENQ, ignoriert
-    "\u0006": "",                                # [ ] — comment. : ACK, ignoriert
-    "\u0007": "",                                # [ ] — comment. : BEL, ignoriert
-    "\u0008": "",                                # [ ] — comment. : rückschritt (BS), ignoriert
-    "\u000e": "",                                # [ ] — comment. : Shift In, ignoriert
-    "\u000f": "",                                # [ ] — comment. : Shift Out, ignoriert
-    "\u0010": "",                                # [ ] — comment. : DLE, ignoriert
-    "\u0011": "",                                # [ ] — comment. : DC1, ignoriert
-    "\u0012": "",                                # [ ] — comment. : DC2, ignoriert
-    "\u0013": "",                                # [ ] — comment. : DC3, ignoriert
-    "\u0014": "",                                # [ ] — comment. : DC4, ignoriert
-    "\u0015": "",                                # [ ] — comment. : NAK, ignoriert
-    "\u0016": "",                                # [ ] — comment. : SYN, ignoriert
-    "\u0017": "",                                # [ ] — comment. : ETB, ignoriert
-    "\u0018": "",                                # [ ] — comment. : CAN, ignoriert
-    "\u0019": "",                                # [ ] — comment. : EM, ignoriert
-    "\u001a": "",                                # [ ] — comment. : SUB, ignoriert
-    "\u001b": "",                                # [ ] — comment. : Escape, ignoriert
-    "\u001c": "",                                # [ ] — comment. : dateitrennzeichen, ignoriert
-    "\u001d": "",                                # [ ] — comment. : gruppentrennzeichen, ignoriert
-    "\u001e": "",                                # [ ] — comment. : datensatztrennzeichen, ignoriert
-    "\u001f": "",                                # [ ] — comment. : einheitentrennzeichen, ignoriert
-    "\u007f": "",                                # [ ] — comment. : DEL, ignoriert
+    "\u0009": "leerzeichen",                     # [ ] — commentaire : tabulator, als leerzeichen gelesen
+    "\u000a": "leerzeichen",                     # [ ] — commentaire : zeilenvorschub (LF), als leerzeichen gelesen
+    "\u000b": "leerzeichen",                     # [ ] — commentaire : vertikaler tabulator
+    "\u000c": "leerzeichen",                     # [ ] — commentaire : seitenvorschub (FF)
+    "\u000d": "leerzeichen",                     # [ ] — commentaire : wagenrücklauf (CR)
+    "\u0000": "",                                # [ ] — commentaire : NUL, ignoriert
+    "\u0001": "",                                # [ ] — commentaire : SOH, ignoriert
+    "\u0002": "",                                # [ ] — commentaire : STX, ignoriert
+    "\u0003": "",                                # [ ] — commentaire : ETX, ignoriert
+    "\u0004": "",                                # [ ] — commentaire : EOT, ignoriert
+    "\u0005": "",                                # [ ] — commentaire : ENQ, ignoriert
+    "\u0006": "",                                # [ ] — commentaire : ACK, ignoriert
+    "\u0007": "",                                # [ ] — commentaire : BEL, ignoriert
+    "\u0008": "",                                # [ ] — commentaire : rückschritt (BS), ignoriert
+    "\u000e": "",                                # [ ] — commentaire : Shift In, ignoriert
+    "\u000f": "",                                # [ ] — commentaire : Shift Out, ignoriert
+    "\u0010": "",                                # [ ] — commentaire : DLE, ignoriert
+    "\u0011": "",                                # [ ] — commentaire : DC1, ignoriert
+    "\u0012": "",                                # [ ] — commentaire : DC2, ignoriert
+    "\u0013": "",                                # [ ] — commentaire : DC3, ignoriert
+    "\u0014": "",                                # [ ] — commentaire : DC4, ignoriert
+    "\u0015": "",                                # [ ] — commentaire : NAK, ignoriert
+    "\u0016": "",                                # [ ] — commentaire : SYN, ignoriert
+    "\u0017": "",                                # [ ] — commentaire : ETB, ignoriert
+    "\u0018": "",                                # [ ] — commentaire : CAN, ignoriert
+    "\u0019": "",                                # [ ] — commentaire : EM, ignoriert
+    "\u001a": "",                                # [ ] — commentaire : SUB, ignoriert
+    "\u001b": "",                                # [ ] — commentaire : Escape, ignoriert
+    "\u001c": "",                                # [ ] — commentaire : dateitrennzeichen, ignoriert
+    "\u001d": "",                                # [ ] — commentaire : gruppentrennzeichen, ignoriert
+    "\u001e": "",                                # [ ] — commentaire : datensatztrennzeichen, ignoriert
+    "\u001f": "",                                # [ ] — commentaire : einheitentrennzeichen, ignoriert
+    "\u007f": "",                                # [ ] — commentaire : DEL, ignoriert
 
     # --- Cf: formatzeichen (unsichtbar) ---
-    "\u00ad": "",                                # [­] — comment. : bedingter trennstrich (SOFT HYPHEN), ignoriert
-    "\u200b": "",                                # [​] — comment. : nullbreitenleerzeichen, ignoriert
-    "\u200c": "",                                # [‌] — comment. : ZWNJ, ignoriert
-    "\u200d": "",                                # [‍] — comment. : ZWJ, ignoriert
-    "\u200e": "",                                # [‎] — comment. : LRM, ignoriert
-    "\u200f": "",                                # [‏] — comment. : RLM, ignoriert
-    "\u202a": "",                                # [‎] — comment. : LRE, ignoriert
-    "\u202b": "",                                # [‏] — comment. : RLE, ignoriert
-    "\u202c": "",                                # [‬] — comment. : PDF, ignoriert
-    "\u202d": "",                                # [‎] — comment. : LRO, ignoriert
-    "\u202e": "",                                # [‏] — comment. : RLO, ignoriert
-    "\u2060": "",                                # [⁠] — comment. : wortverbinder (WJ), ignoriert
-    "\ufeff": "",                                # [﻿] — comment. : BOM, ignoriert
+    "\u00ad": "",                                # [­] — commentaire : bedingter trennstrich (SOFT HYPHEN), ignoriert
+    "\u200b": "",                                # [​] — commentaire : nullbreitenleerzeichen, ignoriert
+    "\u200c": "",                                # [‌] — commentaire : ZWNJ, ignoriert
+    "\u200d": "",                                # [‍] — commentaire : ZWJ, ignoriert
+    "\u200e": "",                                # [‎] — commentaire : LRM, ignoriert
+    "\u200f": "",                                # [‏] — commentaire : RLM, ignoriert
+    "\u202a": "",                                # [‎] — commentaire : LRE, ignoriert
+    "\u202b": "",                                # [‏] — commentaire : RLE, ignoriert
+    "\u202c": "",                                # [‬] — commentaire : PDF, ignoriert
+    "\u202d": "",                                # [‎] — commentaire : LRO, ignoriert
+    "\u202e": "",                                # [‏] — commentaire : RLO, ignoriert
+    "\u2060": "",                                # [⁠] — commentaire : wortverbinder (WJ), ignoriert
+    "\ufeff": "",                                # [﻿] — commentaire : BOM, ignoriert
 
     # --- Co und Cn: nicht aufzählbar, mit fallback behandeln ---
     # Die bereiche Co (U+E000–U+F8FF) und Cn (nicht zugewiesen) haben keine
@@ -1448,8 +1448,8 @@ epel_tts_it = {
     "\u0047": "g maiuscola",                     # [G]
     "\u0048": "h maiuscola",                     # [H]
     "\u0049": "i maiuscola",                     # [I]
-    "\u004a": "i lunga maiuscola",               # [J] — comment. : in italiano "i lunga"
-    "\u004b": "cappa maiuscola",                 # [K] — comment. : in italiano "cappa"
+    "\u004a": "i lunga maiuscola",               # [J] — commentaire : in italiano "i lunga"
+    "\u004b": "cappa maiuscola",                 # [K] — commentaire : in italiano "cappa"
     "\u004c": "l maiuscola",                     # [L]
     "\u004d": "m maiuscola",                     # [M]
     "\u004e": "n maiuscola",                     # [N]
@@ -1461,10 +1461,10 @@ epel_tts_it = {
     "\u0054": "t maiuscola",                     # [T]
     "\u0055": "u maiuscola",                     # [U]
     "\u0056": "v maiuscola",                     # [V]
-    "\u0057": "doppia v maiuscola",              # [W] — comment. : "doppia vu"
-    "\u0058": "x maiuscola",                     # [X] — comment. : "ics"
-    "\u0059": "ipsilon maiuscola",               # [Y] — comment. : "i greca" o "ipsilon"
-    "\u005a": "z maiuscola",                     # [Z] — comment. : "zeta"
+    "\u0057": "doppia v maiuscola",              # [W] — commentaire : "doppia vu"
+    "\u0058": "x maiuscola",                     # [X] — commentaire : "ics"
+    "\u0059": "ipsilon maiuscola",               # [Y] — commentaire : "i greca" o "ipsilon"
+    "\u005a": "z maiuscola",                     # [Z] — commentaire : "zeta"
 
     # ==================================================================
     # 4. LETTERE MINUSCOLE
@@ -1478,8 +1478,8 @@ epel_tts_it = {
     "\u0067": "g",                               # [g]
     "\u0068": "h",                               # [h]
     "\u0069": "i",                               # [i]
-    "\u006a": "i lunga",                         # [j] — comment. : in italiano "i lunga"
-    "\u006b": "cappa",                           # [k] — comment. : in italiano "cappa"
+    "\u006a": "i lunga",                         # [j] — commentaire : in italiano "i lunga"
+    "\u006b": "cappa",                           # [k] — commentaire : in italiano "cappa"
     "\u006c": "l",                               # [l]
     "\u006d": "m",                               # [m]
     "\u006e": "n",                               # [n]
@@ -1491,10 +1491,10 @@ epel_tts_it = {
     "\u0074": "t",                               # [t]
     "\u0075": "u",                               # [u]
     "\u0076": "v",                               # [v]
-    "\u0077": "doppia v",                        # [w] — comment. : "doppia vu"
-    "\u0078": "x",                               # [x] — comment. : "ics"
-    "\u0079": "ipsilon",                         # [y] — comment. : "i greca" o "ipsilon"
-    "\u007a": "z",                               # [z] — comment. : "zeta"
+    "\u0077": "doppia v",                        # [w] — commentaire : "doppia vu"
+    "\u0078": "x",                               # [x] — commentaire : "ics"
+    "\u0079": "ipsilon",                         # [y] — commentaire : "i greca" o "ipsilon"
+    "\u007a": "z",                               # [z] — commentaire : "zeta"
 
     # ==================================================================
     # 5. PUNTEGGIATURA
@@ -1506,7 +1506,7 @@ epel_tts_it = {
     "\u003a": "due punti",                        # [:]
     "\u003f": "punto interrogativo",              # [?]
     "\u0021": "punto esclamativo",               # [!]
-    "\u2026": "puntini di sospensione",          # […] — comment. : anche "puntini"
+    "\u2026": "puntini di sospensione",          # […] — commentaire : anche "puntini"
     "\u0028": "parentesi aperta",                # [(]
     "\u0029": "parentesi chiusa",                # [)]
     "\u005b": "parentesi quadra aperta",         # [[]
@@ -1523,26 +1523,26 @@ epel_tts_it = {
     # Tutti e tre i tipi condividono il valore "apostrofo".
     # ==================================================================
     "\u0027": "apostrofo",                       # ['] dritto (tastiera)
-    "\u2019": "apostrofo",                       # [’] tipografico — comment. : stesso valore
-    "\u02bc": "apostrofo",                       # [ʼ] apostrofo lettera — comment. : stesso valore
-    "\u0060": "apostrofo",                       # [`] accento grave — comment. : stesso valore
+    "\u2019": "apostrofo",                       # [’] tipografico — commentaire : stesso valore
+    "\u02bc": "apostrofo",                       # [ʼ] apostrofo lettera — commentaire : stesso valore
+    "\u0060": "apostrofo",                       # [`] accento grave — commentaire : stesso valore
 
     # ==================================================================
     # 7. VIRGOLETTE (distinzione apertura / chiusura)
     # Le virgolette basse « » sono lo standard italiano; le alte “ ” sono comuni.
     # ==================================================================
-    "\u00ab": "apri virgolette",                 # [«] virgolette basse — comment. : standard italiano
+    "\u00ab": "apri virgolette",                 # [«] virgolette basse — commentaire : standard italiano
     "\u00bb": "chiudi virgolette",               # [»]
-    "\u201e": "apri virgolette",                 # [„] virgolette tedesche — comment. : usate in italiano, stesso valore
+    "\u201e": "apri virgolette",                 # [„] virgolette tedesche — commentaire : usate in italiano, stesso valore
     "\u201c": "apri virgolette",                 # [“] virgolette alte
     "\u201d": "chiudi virgolette",               # [”]
-    "\u201f": "chiudi virgolette",               # [‟] — comment. : rara
-    "\u0022": "virgolette",                      # ["] dritte — comment. : apertura o chiusura a seconda del contesto
+    "\u201f": "chiudi virgolette",               # [‟] — commentaire : rara
+    "\u0022": "virgolette",                      # ["] dritte — commentaire : apertura o chiusura a seconda del contesto
     "\u2018": "apri virgolette",                 # [‘] virgolette singole basse
-    # "\u2019": "chiudi virgolette",               # [’] — comment. : stesso codice dell'apostrofo; chiude anche le virgolette singole
-    "\u201b": "chiudi virgolette",               # [‛] — comment. : rara
+    # "\u2019": "chiudi virgolette",               # [’] — précision : stesso codice dell'apostrofo; chiude anche le virgolette singole
+    "\u201b": "chiudi virgolette",               # [‛] — commentaire : rara
     "\u201a": "virgola",                         # [‚] virgola singola bassa
-    "\u2039": "apri virgolette",                 # [‹] virgolette singole basse — comment. : rara
+    "\u2039": "apri virgolette",                 # [‹] virgolette singole basse — commentaire : rara
     "\u203a": "chiudi virgolette",               # [›]
 
     # ==================================================================
@@ -1550,22 +1550,22 @@ epel_tts_it = {
     # Il trattino (hyphen-minus) è polivalente: valore "trattino" (uso dominante).
     # Semicomma, virgola e puntini di elenco condividono il valore "trattino lungo".
     # ==================================================================
-    "\u002d": "trattino",                        # [-] trattino (tastiera) — comment. : uso dominante
-    "\u2010": "trattino",                        # [‐] trattino vero — comment. : stesso valore
-    "\u2011": "trattino",                        # [‑] trattino non separabile — comment. : stesso valore
-    "\ufe63": "trattino",                        # [﹣] variante piccola — comment. : stesso valore
-    "\uff0d": "trattino",                        # [－] a larghezza piena — comment. : stesso valore
+    "\u002d": "trattino",                        # [-] trattino (tastiera) — commentaire : uso dominante
+    "\u2010": "trattino",                        # [‐] trattino vero — commentaire : stesso valore
+    "\u2011": "trattino",                        # [‑] trattino non separabile — commentaire : stesso valore
+    "\ufe63": "trattino",                        # [﹣] variante piccola — commentaire : stesso valore
+    "\uff0d": "trattino",                        # [－] a larghezza piena — commentaire : stesso valore
     "\u2012": "trattino lungo",                  # [‒] trattino numerico
     "\u2013": "trattino lungo",                  # [–] semivirgola (en dash)
     "\u2014": "trattino lungo",                  # [—] virgola (em dash)
     "\u2015": "trattino lungo",                  # [―] barra orizzontale
     "\u2212": "meno",                            # [−] segno meno matematico
-    "\u2022": "trattino lungo",                  # [•] puntino elenco — comment. : letto come trattino di elenco
-    "\u2023": "trattino lungo",                  # [‣] puntino triangolare — comment. : idem
-    "\u002f": "barra",                           # [/] — comment. : "barra" o "slash"
+    "\u2022": "trattino lungo",                  # [•] puntino elenco — commentaire : letto come trattino di elenco
+    "\u2023": "trattino lungo",                  # [‣] puntino triangolare — commentaire : idem
+    "\u002f": "barra",                           # [/] — commentaire : "barra" o "slash"
     "\u005c": "barra inversa",                   # [\]
-    "\u007c": "barra verticale",                 # [|] — comment. : anche "pipe"
-    "\u005f": "trattino basso",                  # [_] — comment. : "underscore"
+    "\u007c": "barra verticale",                 # [|] — commentaire : anche "pipe"
+    "\u005f": "trattino basso",                  # [_] — commentaire : "underscore"
 
     # ==================================================================
     # 9. SIMBOLI E SEGNI
@@ -1574,10 +1574,10 @@ epel_tts_it = {
     "\u0024": "dollaro",                         # [$]
     "\u00a3": "sterlina",                        # [£]
     "\u00a2": "cent",                            # [¢]
-    "\u0023": "cancelletto",                     # [#] — comment. : "cancelletto" o "diesis"
+    "\u0023": "cancelletto",                     # [#] — commentaire : "cancelletto" o "diesis"
     "\u002a": "asterisco",                       # [*]
-    "\u0040": "chiocciola",                      # [@] — comment. : "chiocciola"
-    "\u0026": "e commerciale",                   # [&] — comment. : "e commerciale" o "ampersand"
+    "\u0040": "chiocciola",                      # [@] — commentaire : "chiocciola"
+    "\u0026": "e commerciale",                   # [&] — commentaire : "e commerciale" o "ampersand"
     "\u0025": "percento",                        # [%]
     "\u002b": "più",                             # [+]
     "\u003d": "uguale",                           # [=]
@@ -1587,12 +1587,12 @@ epel_tts_it = {
     "\u007e": "tilde",                           # [~]
     "\u00b0": "grado",                           # [°]
     "\u00a7": "paragrafo",                       # [§]
-    "\u00b6": "paragrafo",                       # [¶] — comment. : "pilcrow", stesso valore di §
-    "\u2020": "croce",                           # [†] — comment. : "daga" o "obelisco"
+    "\u00b6": "paragrafo",                       # [¶] — commentaire : "pilcrow", stesso valore di §
+    "\u2020": "croce",                           # [†] — commentaire : "daga" o "obelisco"
     "\u2021": "doppia croce",                    # [‡]
     "\u00a9": "copyright",                       # [©]
     "\u00ae": "marchio registrato",              # [®]
-    "\u2122": "marchio registrato",              # [™] — comment. : stesso valore di ®
+    "\u2122": "marchio registrato",              # [™] — commentaire : stesso valore di ®
     "\u00d7": "moltiplicato per",                # [×]
     "\u00f7": "diviso per",                      # [÷]
     "\u2260": "diverso da",                      # [≠]
@@ -1604,12 +1604,12 @@ epel_tts_it = {
     # Tutte le larghezze condividono il valore "spazio".
     # ==================================================================
     "\u0020": "spazio",                          # [ ] spazio normale
-    "\u00a0": "spazio",                          # [ ] spazio non separabile — comment. : stesso valore
-    "\u202f": "spazio",                          # [ ] spazio stretto non separabile — comment. : stesso valore
-    "\u2009": "spazio",                          # [ ] spazio sottile — comment. : stesso valore
-    "\u2007": "spazio",                          # [ ] spazio numerico — comment. : stesso valore
-    "\u2008": "spazio",                          # [ ] spazio di punteggiatura — comment. : stesso valore
-    "\u200a": "spazio",                          # [ ] spazio sottile — comment. : stesso valore
+    "\u00a0": "spazio",                          # [ ] spazio non separabile — commentaire : stesso valore
+    "\u202f": "spazio",                          # [ ] spazio stretto non separabile — commentaire : stesso valore
+    "\u2009": "spazio",                          # [ ] spazio sottile — commentaire : stesso valore
+    "\u2007": "spazio",                          # [ ] spazio numerico — commentaire : stesso valore
+    "\u2008": "spazio",                          # [ ] spazio di punteggiatura — commentaire : stesso valore
+    "\u200a": "spazio",                          # [ ] spazio sottile — commentaire : stesso valore
 
     # ==================================================================
     # 11. SPECIALE: categorie Zp, Zl e C (controllo e formato)
@@ -1617,58 +1617,58 @@ epel_tts_it = {
     # C  = controllo (Cc), formato (Cf), uso privato (Co), non assegnato (Cn).
     # ==================================================================
     # --- Zp e Zl ---
-    "\u2029": "spazio",                          # [ ] separatore di paragrafo — comment. : letto come spazio
-    "\u2028": "spazio",                          # [ ] separatore di riga — comment. : letto come spazio
+    "\u2029": "spazio",                          # [ ] separatore di paragrafo — commentaire : letto come spazio
+    "\u2028": "spazio",                          # [ ] separatore di riga — commentaire : letto come spazio
 
     # --- Cc: caratteri di controllo ---
-    "\u0009": "spazio",                          # [ ] tabulazione — comment. : letto come spazio
-    "\u000a": "spazio",                          # [ ] avanzamento riga (LF) — comment. : letto come spazio
-    "\u000b": "spazio",                          # [ ] tabulazione verticale — comment. : idem
-    "\u000c": "spazio",                          # [ ] avanzamento pagina (FF) — comment. : idem
-    "\u000d": "spazio",                          # [ ] ritorno a capo (CR) — comment. : idem
-    "\u0000": "",                                # [ ] NUL — comment. : ignorato
-    "\u0001": "",                                # [ ] SOH — comment. : ignorato
-    "\u0002": "",                                # [ ] STX — comment. : ignorato
-    "\u0003": "",                                # [ ] ETX — comment. : ignorato
-    "\u0004": "",                                # [ ] EOT — comment. : ignorato
-    "\u0005": "",                                # [ ] ENQ — comment. : ignorato
-    "\u0006": "",                                # [ ] ACK — comment. : ignorato
-    "\u0007": "",                                # [ ] BEL — comment. : ignorato
-    "\u0008": "",                                # [ ] backspace (BS) — comment. : ignorato
-    "\u000e": "",                                # [ ] Shift In — comment. : ignorato
-    "\u000f": "",                                # [ ] Shift Out — comment. : ignorato
-    "\u0010": "",                                # [ ] DLE — comment. : ignorato
-    "\u0011": "",                                # [ ] DC1 — comment. : ignorato
-    "\u0012": "",                                # [ ] DC2 — comment. : ignorato
-    "\u0013": "",                                # [ ] DC3 — comment. : ignorato
-    "\u0014": "",                                # [ ] DC4 — comment. : ignorato
-    "\u0015": "",                                # [ ] NAK — comment. : ignorato
-    "\u0016": "",                                # [ ] SYN — comment. : ignorato
-    "\u0017": "",                                # [ ] ETB — comment. : ignorato
-    "\u0018": "",                                # [ ] CAN — comment. : ignorato
-    "\u0019": "",                                # [ ] EM — comment. : ignorato
-    "\u001a": "",                                # [ ] SUB — comment. : ignorato
-    "\u001b": "",                                # [ ] Escape — comment. : ignorato
-    "\u001c": "",                                # [ ] separatore di file — comment. : ignorato
-    "\u001d": "",                                # [ ] separatore di gruppo — comment. : ignorato
-    "\u001e": "",                                # [ ] separatore di record — comment. : ignorato
-    "\u001f": "",                                # [ ] separatore di unità — comment. : ignorato
-    "\u007f": "",                                # [ ] DEL — comment. : ignorato
+    "\u0009": "spazio",                          # [ ] tabulazione — commentaire : letto come spazio
+    "\u000a": "spazio",                          # [ ] avanzamento riga (LF) — commentaire : letto come spazio
+    "\u000b": "spazio",                          # [ ] tabulazione verticale — commentaire : idem
+    "\u000c": "spazio",                          # [ ] avanzamento pagina (FF) — commentaire : idem
+    "\u000d": "spazio",                          # [ ] ritorno a capo (CR) — commentaire : idem
+    "\u0000": "",                                # [ ] NUL — commentaire : ignoré
+    "\u0001": "",                                # [ ] SOH — commentaire : ignoré
+    "\u0002": "",                                # [ ] STX — commentaire : ignoré
+    "\u0003": "",                                # [ ] ETX — commentaire : ignoré
+    "\u0004": "",                                # [ ] EOT — commentaire : ignoré
+    "\u0005": "",                                # [ ] ENQ — commentaire : ignoré
+    "\u0006": "",                                # [ ] ACK — commentaire : ignoré
+    "\u0007": "",                                # [ ] BEL — commentaire : ignoré
+    "\u0008": "",                                # [ ] retour arrière (BS) — commentaire : ignoré
+    "\u000e": "",                                # [ ] Shift In — commentaire : ignoré
+    "\u000f": "",                                # [ ] Shift Out — commentaire : ignoré
+    "\u0010": "",                                # [ ] DLE — commentaire : ignoré
+    "\u0011": "",                                # [ ] DC1 — commentaire : ignoré
+    "\u0012": "",                                # [ ] DC2 — commentaire : ignoré
+    "\u0013": "",                                # [ ] DC3 — commentaire : ignoré
+    "\u0014": "",                                # [ ] DC4 — commentaire : ignoré
+    "\u0015": "",                                # [ ] NAK — commentaire : ignoré
+    "\u0016": "",                                # [ ] SYN — commentaire : ignoré
+    "\u0017": "",                                # [ ] ETB — commentaire : ignoré
+    "\u0018": "",                                # [ ] CAN — commentaire : ignoré
+    "\u0019": "",                                # [ ] EM — commentaire : ignoré
+    "\u001a": "",                                # [ ] SUB — commentaire : ignoré
+    "\u001b": "",                                # [ ] Escape — commentaire : ignoré
+    "\u001c": "",                                # [ ] séparateur de fichier — commentaire : ignoré
+    "\u001d": "",                                # [ ] séparateur de groupe — commentaire : ignoré
+    "\u001e": "",                                # [ ] séparateur d’enregistrement — commentaire : ignoré
+    "\u001f": "",                                # [ ] séparateur d’unité — commentaire : ignoré
+    "\u007f": "",                                # [ ] DEL — commentaire : ignoré
 
     # --- Cf: caratteri di formato (invisibili) ---
-    "\u00ad": "",                                # [­] trattino condizionale (SOFT HYPHEN) — comment. : ignorato
-    "\u200b": "",                                # [​] spazio a larghezza zero — comment. : ignorato
-    "\u200c": "",                                # [‌] ZWNJ — comment. : ignorato
-    "\u200d": "",                                # [‍] ZWJ — comment. : ignorato
-    "\u200e": "",                                # [‎] LRM — comment. : ignorato
-    "\u200f": "",                                # [‏] RLM — comment. : ignorato
-    "\u202a": "",                                # [‎] LRE — comment. : ignorato
-    "\u202b": "",                                # [‏] RLE — comment. : ignorato
-    "\u202c": "",                                # [‬] PDF — comment. : ignorato
-    "\u202d": "",                                # [‎] LRO — comment. : ignorato
-    "\u202e": "",                                # [‏] RLO — comment. : ignorato
-    "\u2060": "",                                # [⁠] unione parole (WJ) — comment. : ignorato
-    "\ufeff": "",                                # [﻿] BOM — comment. : ignorato
+    "\u00ad": "",                                # [­] trattino condizionale (SOFT HYPHEN) — commentaire : ignoré
+    "\u200b": "",                                # [​] spazio a larghezza zero — commentaire : ignoré
+    "\u200c": "",                                # [‌] ZWNJ — commentaire : ignoré
+    "\u200d": "",                                # [‍] ZWJ — commentaire : ignoré
+    "\u200e": "",                                # [‎] LRM — commentaire : ignoré
+    "\u200f": "",                                # [‏] RLM — commentaire : ignoré
+    "\u202a": "",                                # [‎] LRE — commentaire : ignoré
+    "\u202b": "",                                # [‏] RLE — commentaire : ignoré
+    "\u202c": "",                                # [‬] PDF — commentaire : ignoré
+    "\u202d": "",                                # [‎] LRO — commentaire : ignoré
+    "\u202e": "",                                # [‏] RLO — commentaire : ignoré
+    "\u2060": "",                                # [⁠] unione parole (WJ) — commentaire : ignoré
+    "\ufeff": "",                                # [﻿] BOM — commentaire : ignoré
 
     # --- Co e Cn: non enumerabili, gestire con fallback ---
     # Gli intervalli Co (U+E000–U+F8FF) e Cn (non assegnati) non hanno

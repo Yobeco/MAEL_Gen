@@ -1,8 +1,8 @@
-"""Single source of truth for MAEL cloud modes and URL conventions.
+"""Référence unique des modes cloud MAEL et de leurs URL.
 
-Internal QR cloud values use ``/<mode>/<opaque-id>``. Source URLs are
-recognized here and normalized to that form by generators. Download URL
-formats are also centralized for consumers that resolve CloudItem objects.
+Les QR internes utilisent ``/<mode>/<identifiant-opaque>``. Les URL source
+y sont reconnues puis normalisées ; les URL de téléchargement y sont aussi
+centralisées pour les objets ``CloudItem``.
 """
 from __future__ import annotations
 
@@ -10,21 +10,21 @@ import re
 from typing import Final
 from urllib.parse import quote, urlencode
 
-# Stable domain mode keys and labels.
+# Clés et libellés stables des modes cloud.
 CLOUD_MODES: Final[dict[str, str]] = {
     "gd": "Google Drive",
     "nc": "NextCloud",
     "ls": "La Suite Fichiers",
 }
 
-# The path prefix embedded in a QR for each cloud mode.
+# Préfixe QR associé à chaque mode cloud.
 INTERNAL_PREFIXES: Final[dict[str, str]] = {
     mode: f"/{mode}/" for mode in CLOUD_MODES
 }
 
-# Google Drive's shareable file URL is the supported source-link format.
-# Query/fragment tracking data is intentionally discarded during conversion;
-# the opaque Drive file ID is the only value stored in the QR.
+# Format de lien source pris en charge pour Google Drive.
+# Les paramètres et fragments sont écartés lors de la conversion ;
+# seul l’identifiant opaque du fichier reste dans le QR.
 SOURCE_URL_RULES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
     (
         "gd",
@@ -33,10 +33,10 @@ SOURCE_URL_RULES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
             re.IGNORECASE,
         ),
     ),
-    # La Suite item URLs may include a path after the UUID. Capture only the
-    # UUID: any slash suffix is provider navigation data, not part of the ID.
-    # Anchoring both ends still requires the exact HTTPS host and item prefix,
-    # and disallows query/fragment additions and surrounding unrelated text.
+    # Une URL La Suite peut suivre l’UUID d’un chemin. Seul l’UUID est gardé :
+    # le suffixe correspond à la navigation, pas à l’identifiant.
+    # Les ancres imposent l’hôte HTTPS et le préfixe exacts ;
+    # elles refusent aussi les paramètres, fragments et textes adjacents.
     (
         "ls",
         re.compile(
@@ -48,11 +48,11 @@ SOURCE_URL_RULES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 
 
-# URL templates used to reconstruct download links from opaque IDs.
-# ``None`` means the provider has no generic download URL configured.
+# Modèles d’URL de téléchargement à partir d’identifiants opaques.
+# ``None`` indique l’absence d’URL de téléchargement générique.
 DOWNLOAD_URL_TEMPLATES: Final[dict[str, str | None]] = {
     "gd": "https://drive.google.com/uc?export=download&id={id}",
-    "nc": None,  # Instance/share-specific URL; no generic endpoint.
+    "nc": None,  # URL propre à l’instance ou au partage ; pas de point d’accès générique.
     "ls": "https://fichiers.numerique.gouv.fr/api/v1.0/items/{id}/download/",
 }
 
@@ -60,7 +60,7 @@ DOWNLOAD_URL_TEMPLATES: Final[dict[str, str | None]] = {
 
 
 def find_source_url(text: str) -> re.Match[str] | None:
-    """Find a supported provider source URL within text, if one is present."""
+    'Repère une URL source prise en charge dans le texte.'
     for _mode, rule in SOURCE_URL_RULES:
         match = rule.search(text)
         if match:
@@ -69,19 +69,19 @@ def find_source_url(text: str) -> re.Match[str] | None:
 
 
 def has_source_url(text: str) -> bool:
-    """Return whether text contains a URL supported by the QR generator."""
+    'Indique si le texte contient une URL prise en charge.'
     return find_source_url(text) is not None
 
 
 def normalize_source_urls(text: str) -> str:
-    """Replace supported source URLs with MAEL's internal cloud prefix/ID."""
+    'Remplace les URL source reconnues par le préfixe cloud MAEL.'
     for mode, rule in SOURCE_URL_RULES:
         text = rule.sub(lambda match: INTERNAL_PREFIXES[mode] + match.group(1), text)
     return text
 
 
 def build_download_url(mode: str, opaque_id: str) -> str:
-    """Reconstruct a provider download URL for a cloud mode and opaque ID."""
+    'Reconstruit l’URL de téléchargement à partir du mode et de l’identifiant cloud.'
     template = DOWNLOAD_URL_TEMPLATES.get(mode)
     if mode not in CLOUD_MODES:
         raise ValueError(f"Fournisseur cloud inconnu : {mode!r}")
@@ -91,7 +91,7 @@ def build_download_url(mode: str, opaque_id: str) -> str:
         raise NotImplementedError(f"Le fournisseur {mode!r} est réservé mais non configuré.")
     if mode == "ls":
         return template.format(id=quote(opaque_id, safe=""))
-    # Query-encode the opaque ID while retaining template parameters.
+    # Encode l’identifiant dans la requête sans perdre ses paramètres.
     base, query = template.split("?", 1)
     values = dict(part.split("=", 1) for part in query.split("&") if "=" in part)
     values["id"] = opaque_id

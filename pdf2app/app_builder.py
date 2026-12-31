@@ -18,7 +18,7 @@ from verif_pdf.qr_detector import QrDetector
 from verif_pdf.two_pass_scanner import TwoPassQrScanner
 
 
-# Modules loaded once, lazily: their package can differ between deployments.
+# Modules chargés une fois à la demande ; le paquet varie selon l’installation.
 _QR_MODULE = None
 _TTS_BUILDER = None
 _QR_IMPORT_ATTEMPTED = False
@@ -26,11 +26,11 @@ _IMPORT_DIAGNOSTIC_EMITTED = False
 
 
 def _module_candidates(filename: str) -> list[Path]:
-    """Find package modules close to pdf2app/ or the caller's working tree."""
+    'Recherche les modules voisins du paquet et du projet appelant.'
     roots: list[Path] = []
     for start in (Path(__file__).resolve().parent, Path.cwd().resolve()):
         current = start
-        # Limit upward traversal; never search the entire filesystem.
+        # Limite la remontée des dossiers ; ne parcourt pas tout le système.
         for _ in range(4):
             if current not in roots:
                 roots.append(current)
@@ -41,7 +41,7 @@ def _module_candidates(filename: str) -> list[Path]:
     found: list[Path] = []
     skipped = {".git", ".venv", "venv", "node_modules", "__pycache__", "site-packages"}
     for root in roots:
-        # Include root and up to three directory levels below it.
+        # Inclut la racine et jusqu’à trois niveaux de sous-dossiers.
         for directory, dirs, files in os.walk(root):
             rel = Path(directory).relative_to(root)
             depth = len(rel.parts)
@@ -56,7 +56,7 @@ def _module_candidates(filename: str) -> list[Path]:
 
 
 def _import_file_as_package(module_file: Path):
-    """Import a relative-importing module by its package-qualified name."""
+    'Importe un module à imports relatifs sous son nom de paquet.'
     package_dir = module_file.parent
     grandparent = str(package_dir.parent.resolve())
     if grandparent not in sys.path:
@@ -65,14 +65,14 @@ def _import_file_as_package(module_file: Path):
 
 
 def _load_qr_dependencies():
-    """Resolve parser/TTS imports once; preserve the historical package imports first."""
+    'Résout une fois les imports du parseur et du TTS.'
     global _QR_MODULE, _TTS_BUILDER, _QR_IMPORT_ATTEMPTED, _IMPORT_DIAGNOSTIC_EMITTED
     if _QR_IMPORT_ATTEMPTED:
         return _QR_MODULE, _TTS_BUILDER
     _QR_IMPORT_ATTEMPTED = True
     searched: list[str] = []
 
-    # The earlier working scanner imported parser objects from verif_pdf.
+    # L’ancien scanner fonctionnel importait les analyseurs de verif_pdf.
     parser_names = ["verif_pdf.qr_parse", "pdf2app.qr_parse", "qr_parse"]
     for name in parser_names:
         searched.append(name)
@@ -91,7 +91,7 @@ def _load_qr_dependencies():
                 logging.getLogger(__name__).debug("Échec import candidat %s: %s", module_file, exc)
                 continue
 
-    # Keep the established top-level tts_setup import first.
+    # Garde en premier l’import historique de tts_setup.
     tts_names = ["tts_setup"]
     if _QR_MODULE is not None:
         package_name = _QR_MODULE.__name__.rsplit(".", 1)[0] if "." in _QR_MODULE.__name__ else None
@@ -124,7 +124,7 @@ def _load_qr_dependencies():
 
 
 def _is_cloud_item(item, cloud_type=None) -> bool:
-    """Recognize cloud results even when their package's class import failed."""
+    """Reconnaît les résultats cloud même si l’import de leur classe a échoué."""
     if cloud_type is not None:
         try:
             if isinstance(item, cloud_type):
@@ -136,10 +136,10 @@ def _is_cloud_item(item, cloud_type=None) -> bool:
 
 
 def _parse_qr_payload(qr):
-    """Return (tts, cloud) while keeping import and class identity failures harmless."""
+    'Renvoie le résultat TTS ou cloud sans propager les erreurs d’import.'
     parser, tts_builder = _load_qr_dependencies()
     if parser is None:
-        # _load_qr_dependencies emitted the single actionable diagnostic.
+        # _load_qr_dependencies a déjà fourni le diagnostic utile.
         return None, None
     parsed = parser.parse_all([qr])
     if len(parsed) != 1:
@@ -150,7 +150,7 @@ def _parse_qr_payload(qr):
                       "mode": getattr(item, "mode", None),
                       "text": getattr(item, "text", None)}
     if tts_builder is None:
-        # The missing TTS import was already reported once; keep scanning.
+        # L’import TTS manquant a déjà été signalé ; poursuivre le scan.
         return None, None
     if hasattr(item, "text") and hasattr(item, "mode"):
         setup = tts_builder().build(item)
@@ -164,12 +164,14 @@ class Pdf2App:
     """Traite chaque page indépendamment et livre un HTML autonome."""
     def __init__(self, config: Pdf2AppConfig | None = None, renderer: PdfRenderer | None = None,
                  detector: QrDetector | None = None, html_builder: HtmlBuilder | None = None) -> None:
+        'Configure le rendu, le scan, l’encodage et le HTML.'
         self.config=config or Pdf2AppConfig(); self.renderer=renderer or PdfRenderer(); self.detector=detector or QrDetector()
         self.scanner=TwoPassQrScanner(self.renderer,self.detector,self.config.dpi,self.config.fallback_dpi)
         self.encoder=AvifEncoder(self.config.avif_quality,self.config.avif_speed,self.config.max_width)
         self.html_builder=html_builder or HtmlBuilder()
 
     def _log(self,message:str)->None:
+        'Affiche un message si le mode détaillé est actif.'
         if self.config.verbose: print(message)
 
     def run(self,input_pdf:str|Path,output_html:str|Path)->Path:
@@ -215,7 +217,7 @@ class Pdf2App:
             except Exception as exc:
                 message=f"{type(exc).__name__}: {exc}"; self._log(f"[error] page {i+1}: encodage AVIF impossible ({message})")
                 if png is None:
-                    # Aucun rendu pour cette page : conserver néanmoins sa place dans le lecteur.
+                    # Sans rendu, la page conserve sa place dans le lecteur.
                     pages.append(PageAsset(i+1,"",0,0,[],page_error or message))
                     continue
                 try:

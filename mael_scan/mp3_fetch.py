@@ -15,14 +15,14 @@ logger = logging.getLogger(__name__)
 
 
 def _valid_mp3(path: str | os.PathLike[str]) -> bool:
-    """Decode the candidate with the same MP3 decoder used by playback."""
+    'Décode le fichier et vérifie qu’il contient des trames MP3.'
     try:
         import miniaudio
         decoded = miniaudio.decode_file(str(path))
         return decoded.num_frames > 0 and decoded.nchannels > 0
     except Exception:
-        # Miniaudio versions report malformed files using varying exceptions.
-        # An unavailable decoder is also a validation failure, never a success.
+        # Selon sa version, miniaudio signale les fichiers mal formés par des exceptions différentes.
+        # Sans décodeur, la validation échoue également.
         return False
 
 
@@ -36,6 +36,7 @@ class Mp3Fetch:
                  opener: Callable[..., Any] | None = None,
                  on_download_start: Callable[[], None] | None = None,
                  on_download_end: Callable[[], None] | None = None) -> None:
+        'Configure les limites et callbacks du téléchargement.'
         self.timeout = timeout
         self.max_download_bytes = max_download_bytes
         self._opener = opener or urlopen
@@ -43,6 +44,7 @@ class Mp3Fetch:
         self.on_download_end = on_download_end
 
     def _download_uc(self, url: str, path: str) -> None:
+        'Télécharge l’URL par blocs, dans la limite autorisée.'
         request = Request(url, headers={"User-Agent": "MAEL-Scan/1.0"})
         size = 0
         with open(path, "wb") as output:
@@ -60,7 +62,8 @@ class Mp3Fetch:
                     output.write(chunk)
 
     def _download_gdown(self, cloud_item: CloudItem, path: str) -> None:
-        # Lazy import keeps non-Drive providers and normal module imports independent.
+        # Import différé pour ne pas dépendre de gdown hors Google Drive.
+        'Télécharge le fichier Drive avec gdown.'
         import gdown
 
         result = gdown.download(
@@ -93,7 +96,7 @@ class Mp3Fetch:
                 if not _valid_mp3(temporary):
                     raise ValueError("La réponse /uc n’est pas un fichier MP3 valide.")
             except Exception as uc_error:
-                # Never leave partial or HTML responses behind before trying fallback.
+                # Supprime les réponses partielles ou HTML avant l’essai de repli.
                 Path(temporary).unlink(missing_ok=True)
                 if cloud_item.mode != "gd":
                     raise

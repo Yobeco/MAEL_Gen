@@ -6,8 +6,10 @@ from typing import Any
 class PdfRenderer:
     """Rend les pages PDF en PNG selon le DPI demandé."""
     def __init__(self, renderer: Any | None = None) -> None:
+        'Initialise le moteur de rendu, au besoin.'
         self._renderer = renderer
     def _pdfium(self) -> Any:
+        'Charge pypdfium2 uniquement à la première utilisation.'
         if self._renderer is None:
             import pypdfium2 as pdfium
             self._renderer = pdfium

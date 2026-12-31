@@ -1,11 +1,11 @@
-"""Reconstruct download URLs for audio files hosted in supported clouds."""
+"""Reconstruit les URL de téléchargement des fichiers audio cloud."""
 from __future__ import annotations
 
 from typing import Any
 
 from drive_urls import CLOUD_MODES, DOWNLOAD_URL_TEMPLATES, build_download_url
 
-# Compatibility view for callers that need provider metadata.
+# Vue de compatibilité pour accéder aux métadonnées du fournisseur.
 FOURNISSEURS: dict[str, dict[str, str] | None] = {
     mode: ({"nom": CLOUD_MODES[mode], "url": DOWNLOAD_URL_TEMPLATES[mode]}
            if DOWNLOAD_URL_TEMPLATES[mode] is not None else None)
@@ -14,7 +14,7 @@ FOURNISSEURS: dict[str, dict[str, str] | None] = {
 
 
 def build_url(cloud_item: Any) -> str:
-    """Build a download URL from an object exposing ``mode`` and ``id``."""
+    'Construit l’URL de téléchargement à partir du mode et de l’identifiant.'
     mode = getattr(cloud_item, "mode", None)
     opaque_id = getattr(cloud_item, "id", None)
     if not isinstance(mode, str) or not isinstance(opaque_id, str) or not opaque_id:

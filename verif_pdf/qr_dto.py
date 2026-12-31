@@ -44,31 +44,7 @@ from typing import Any, Optional
 # ======================================================================
 @dataclass(frozen=True, slots=True)
 class RawQr:
-    """
-    Représente **un code QR tel qu'il a été observé physiquement** dans
-    une image ou un flux, sans aucune interprétation sémantique.
-
-    Le DTO ne sait pas que le texte est obfusqué ; il ne connaît ni la
-    langue, ni le mode. Il porte uniquement ce que le scanner a pu lire
-    et localiser.
-
-    Champs
-    ------
-    text : str
-        Texte brut tel que lu par le scanner (encore obfusqué du point de
-        vue de qr_parse).
-    position : Any
-        Position géométrique du QR dans l'image. La forme attendue est
-        celle de zxingcpp : un objet exposant `top_left`, `top_right`,
-        `bottom_right`, `bottom_left`, chacun avec des attributs `.x`
-        et `.y`. Cette forme est un couplage implicite assumé : toute
-        autre source devra normaliser sa position en amont.
-    format : str
-        Nom du format détecté (ex. "QRCode"). Utile pour les logs.
-    ec_level : Optional[str]
-        Niveau de correction d'erreur du QR, si le scanner le fournit.
-        None sinon.
-    """
+    'Décrit les données QR observées ou préparées pour la synthèse vocale.'
 
     text: str
     position: Any
@@ -100,15 +76,11 @@ class RawQr:
 
 
 # ======================================================================
-# DTO ScanStatus — unique message destined for the MAEL Scan text widget
+# DTO ScanStatus : message unique destiné au texte de MAEL Scan.
 # ======================================================================
 @dataclass(frozen=True, slots=True)
 class ScanStatus:
-    """A message for the MAEL Scan status text widget.
-
-    An empty ``message`` explicitly clears the widget; consumers must not
-    substitute content from a previous scan or TTS setup.
-    """
+    'Message destiné au texte de statut de MAEL Scan.'
 
     message: str
     generation: int | None = None
@@ -136,7 +108,7 @@ class TtsItem:
 
 
 # ======================================================================
-# DTO CloudItem — sortie de qr_parse pour les services cloud
+# DTO CloudItem : résultat de qr_parse pour les services cloud.
 # ======================================================================
 @dataclass(frozen=True, slots=True)
 class CloudItem:
@@ -168,58 +140,7 @@ class WifiItem:
 # ======================================================================
 @dataclass(frozen=True, slots=True)
 class TtsSetup:
-    """
-    Configuration prête à l'emploi pour piloter une synthèse vocale.
-
-    Ce DTO est produit par ``TtsSetupBuilder`` à partir d'un ``TtsItem``
-    déjà analysé. Il consolide la résolution de langue (clé interne →
-    code gTTS, ainsi que la ventilation du texte
-    entre la partie à **prononcer** et la partie à **afficher** à l'écran.
-
-    Champs
-    ------
-    item : TtsItem
-        Item source ayant servi à produire cette configuration. Conservé
-        pour permettre aux couches suivantes de retrouver le contexte
-        (texte brut, mode, langue d'origine, etc.).
-    mode : str
-        Mode d'usage francophone (par ex. ``"lire"``, ``"dicter"``,
-        ``"epeler"``). Recopié tel quel depuis ``TtsItem.mode``.
-    lang : Optional[str]
-        Code de langue **gTTS** retenu à l'issue de la résolution
-        (par ex. ``"fr-CA"``, ``"yue"``, ``"iw"``). Vaut ``None`` si la
-        langue n'a pas pu être résolue ; dans ce cas ``ok`` vaut
-        ``False`` et ``to_pronounce`` est vide.
-    to_pronounce : tuple[str, ...]
-        Segments de texte à restituer oralement, dans l'ordre.
-        Tuple vide si rien ne doit être prononcé (mode non géré ou
-        langue inconnue).
-    to_show : str
-        Texte (ou message court) à afficher à l'écran pendant la
-        lecture. Vaut ``""`` si rien à afficher, ``"Langue inconnue :
-        xx"`` en cas d'échec de résolution, ``"Mode non géré"`` pour un
-        mode non encore implémenté.
-    list_gds : tuple[str, ...]
-        Groupes de souffle avant substitution des signes de ponctuation.
-        Principalement renseigné en mode « dicter » ; tuple vide par défaut
-        pour préserver la compatibilité des autres modes.
-
-    Propriétés
-    ----------
-    ok : bool
-        ``True`` si la langue a été résolue avec succès (``lang`` non
-        ``None``). ``False`` sinon.
-
-    Méthodes
-    --------
-    to_dict()
-        Sérialise la configuration sous la forme attendue par la couche
-        TTS :
-
-        ``{"settings": {"lang": <str|None>},
-           "to_pronounce": [<str>, ...],
-           "to_show": <str>}``
-    """
+    'Décrit les données QR observées ou préparées pour la synthèse vocale.'
 
     item: TtsItem
     mode: str
@@ -230,7 +151,7 @@ class TtsSetup:
 
     @property
     def ok(self) -> bool:
-        """Vaut ``True`` si la langue a été résolue, ``False`` sinon."""
+        'Indique si la langue a été résolue.'
         return self.lang is not None
 
     def to_dict(self) -> dict:

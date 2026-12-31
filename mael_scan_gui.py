@@ -15,6 +15,7 @@ class MaelController:
     """Logique indépendante de la vue; `scan_service` suit l'API MaelScan."""
 
     def __init__(self, scan_service: Any) -> None:
+        'Associe le service de scan et initialise l’action répétable.'
         self.scan_service = scan_service
         self.last_setup = None
         self.last_cloud_item = None
@@ -22,13 +23,15 @@ class MaelController:
 
     @property
     def can_repeat(self) -> bool:
+        'Indique si la dernière action peut être répétée.'
         if self.last_action == "cloud":
             return callable(getattr(self.scan_service, "repeat_cloud", None))
         return self.last_action == "tts" and self.last_setup is not None
 
     def on_scan(self) -> ScanStatus:
         # Invalider l'action précédente avant une nouvelle tentative de scan, pour
-        # qu'une erreur ou un scan sans action ne laisse pas un Repeat obsolète.
+        # ou un résultat vide ne laisse pas une répétition périmée.
+        'Lance un scan et mémorise son action répétable.'
         self.last_action = None
         self.last_cloud_item = None
         items = self.scan_service.scan()
@@ -44,18 +47,19 @@ class MaelController:
                     self.last_action = "tts"
                     self.last_cloud_item = None
         except ImportError:
-            # Keep the GUI importable without the QR DTO package; in the real app
-            # the package is present and these exact DTO types drive dispatch.
+            # Autorise l’import de l’interface sans le paquet DTO QR ; dans l’application,
+            # ce paquet fournit les types DTO utilisés pour le routage.
             pass
-        # TtsSetup.to_show belongs only to TTS QR handling; Cloud status is
-        # published independently by MaelScan through ScanStatus.
+        # TtsSetup.to_show concerne les QR TTS ; le statut cloud
+        # est publié séparément par MaelScan via ScanStatus.
         message = (self.last_setup.to_show
                    if self.last_action == "tts" and self.last_setup is not None else "")
         generation = getattr(self.scan_service, "current_generation", None)
         return ScanStatus(message, generation)
 
     def on_repeat(self, slow: bool = False) -> None:
-        # Snapshot the dispatch target before invoking the asynchronous service API.
+        # Fige la cible avant l’appel asynchrone au service.
+        'Répète la dernière action TTS ou cloud.'
         action, cloud_item, setup = self.last_action, self.last_cloud_item, self.last_setup
         if action == "cloud" and cloud_item is not None:
             repeat_cloud = getattr(self.scan_service, "repeat_cloud", None)
@@ -66,6 +70,7 @@ class MaelController:
             self.scan_service.repeat(slow=slow)
 
     def toggle_play_pause(self) -> None:
+        'Bascule entre pause et reprise de la lecture.'
         reader = getattr(self.scan_service, "reader", None)
         if reader is None:
             return
@@ -75,12 +80,14 @@ class MaelController:
             method()
 
     def seek_backward(self) -> None:
+        'Recule dans la lecture si le lecteur le permet.'
         reader = getattr(self.scan_service, "reader", None)
         method = getattr(reader, "seek_backward", None)
         if callable(method):
             method()
 
     def seek_forward(self) -> None:
+        'Avance dans la lecture si le lecteur le permet.'
         reader = getattr(self.scan_service, "reader", None)
         method = getattr(reader, "seek_forward", None)
         if callable(method):
@@ -96,6 +103,7 @@ class MaelGui:
     ASSETS = Path(__file__).resolve().parent / "mael_scan_assets"
 
     def __init__(self, controller: MaelController, root: Any | None = None) -> None:
+        'Construit la fenêtre et relie les callbacks de statut.'
         import tkinter as tk
 
         self.tk = tk
@@ -136,6 +144,7 @@ class MaelGui:
         self.root.after(80, self._poll_events)
 
     def _load_image(self, filename: str, *, qr_limit: bool = False) -> Any | None:
+        'Charge une image d’interface, si elle existe.'
         path = self.ASSETS / filename
         try:
             image = self.tk.PhotoImage(file=str(path))
@@ -149,11 +158,12 @@ class MaelGui:
             return None
 
     def _build_header(self) -> None:
+        'Construit l’en-tête de la fenêtre.'
         tk = self.tk
         header = tk.Frame(self.root, bg=self.BLUE, height=38, highlightthickness=0)
         header.grid(row=0, column=0, sticky="ew")
         header.grid_propagate(False)
-        # Keep the side controls at their requested widths; let the title take the remaining space.
+        # Garde les commandes latérales à leur largeur ; le titre occupe le reste.
         header.grid_columnconfigure(0, weight=0)
         header.grid_columnconfigure(1, weight=1)
         header.grid_columnconfigure(2, weight=0)
@@ -175,6 +185,7 @@ class MaelGui:
             tk.Label(right, image=qr, bg=self.BLUE, bd=0).pack(side="left")
 
     def _build_body(self) -> None:
+        'Construit la zone centrale et ses commandes.'
         tk = self.tk
         body = tk.Frame(self.root, bg="white", bd=0, highlightthickness=0)
         body.grid(row=1, column=0, sticky="nsew", padx=12, pady=(5, 7))
@@ -203,7 +214,7 @@ class MaelGui:
             state="disabled")
 
     def _build_frame1a(self, parent: Any, row: int) -> None:
-        """Build the Drive-MP3-only transport row, hidden until playback begins."""
+        'Construit les commandes de lecture MP3 cloud, masquées avant lecture.'
         tk = self.tk
         frame1a = tk.Frame(parent, bg="white", bd=0, highlightthickness=0)
         self._transport_frame = frame1a
@@ -221,11 +232,12 @@ class MaelGui:
             "forward": self._make_transport_button(
                 frame1a, "Foward2s.png", "▶▶", 2, self.controller.seek_forward),
         }
-        # Keep the ordinary layout unchanged in every mode other than cloud MP3 playback.
+        # Ne modifie la disposition que pendant la lecture MP3 cloud.
         frame1a.grid_remove()
 
     def _make_transport_button(self, parent: Any, filename: str, fallback: str,
                                column: int, command: Any) -> Any:
+        'Crée un bouton de commande de lecture.'
         image = self._load_image(filename)
         options = dict(command=command, bg="white", activebackground="white",
                        disabledforeground="#999999", relief="flat", borderwidth=0,
@@ -240,6 +252,7 @@ class MaelGui:
 
     def _make_button(self, parent: Any, filename: str, label: str, command: Any,
                      row: int, state: str = "normal") -> Any:
+        'Crée un bouton d’action principal.'
         image = self._load_image(filename)
         options = dict(command=command, state=state, bg="white", activebackground="white",
                        disabledforeground="#999999", relief="flat", borderwidth=0,
@@ -253,6 +266,7 @@ class MaelGui:
         return button
 
     def _build_footer(self) -> None:
+        'Construit le pied de fenêtre et son logo.'
         tk = self.tk
         footer = tk.Frame(self.root, bg="white", height=38, bd=0, highlightthickness=0)
         footer.grid(row=2, column=0, sticky="ew")
@@ -266,7 +280,7 @@ class MaelGui:
                  bg="white", fg="black", font=("Arial", 8), bd=0).pack(side="left")
 
     def _consume_scan_status(self, status: ScanStatus, epoch: int) -> None:
-        """Apply only current-owner statuses on tkinter's main thread."""
+        'Applique sur le fil Tk les statuts de la requête active.'
         if not isinstance(status, ScanStatus):
             raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
         if epoch != self._status_epoch:
@@ -281,13 +295,14 @@ class MaelGui:
         self._resize_text_to_content()
 
     def _submit_scan_status(self, status: ScanStatus, epoch: int | None = None) -> None:
-        """Submit a typed status with its UI-operation owner token."""
+        'Ajoute un statut à la file avec son jeton d’opération.'
         if not isinstance(status, ScanStatus):
             raise TypeError("Le canal ScanStatus n'accepte que des objets ScanStatus.")
         self._status_events.put((self._status_epoch if epoch is None else epoch, status))
 
     def _resize_text_to_content(self) -> None:
         # Tk compte les lignes d'affichage après application du wrap réel du widget.
+        'Ajuste la hauteur du texte à ses lignes affichées.'
         self.text.update_idletasks()
         try:
             counted = self.text.count("1.0", "end-1c", "displaylines")
@@ -298,6 +313,7 @@ class MaelGui:
         self.text.master.update_idletasks()
 
     def _set_busy(self, busy: bool) -> None:
+        'Met à jour les commandes selon l’état de traitement.'
         self._busy = busy
         self.scan_button.configure(state="disabled" if busy else "normal")
         repeat_state = "normal" if self.controller.can_repeat and not busy else "disabled"
@@ -307,6 +323,7 @@ class MaelGui:
         self.slow_button.configure(state="normal" if can_repeat_slow else "disabled")
 
     def _start_scan(self) -> None:
+        'Lance un scan asynchrone si aucun traitement ne tourne.'
         if self._busy:
             return
         self.controller.scan_service.stop()
@@ -317,6 +334,7 @@ class MaelGui:
         self._run_background("scan", self.controller.on_scan)
 
     def _start_repeat(self, slow: bool) -> None:
+        'Lance la répétition asynchrone de la dernière action.'
         if self._busy or not self.controller.can_repeat:
             return
         self.controller.scan_service.stop()
@@ -325,14 +343,15 @@ class MaelGui:
         self._run_background("repeat", lambda: self.controller.on_repeat(slow))
 
     def _queue_audio_status(self, status: ScanStatus) -> None:
-        """Queue service status while preserving its scan-generation owner."""
+        """Met le statut du service en file en conservant son propriétaire de scan."""
         self._submit_scan_status(status)
 
     def _queue_playback_status(self, status: Any) -> None:
-        """Marshal reader-thread state changes onto tkinter's event loop."""
+        """Transmet à la boucle tkinter les changements d’état du thread de lecture."""
         self._events.put(("mp3_playback", dict(status)))
 
     def _set_transport_status(self, status: Any) -> None:
+        'Actualise l’affichage des commandes audio.'
         visible = bool(status.get("visible", False)) if isinstance(status, dict) else False
         playing = bool(status.get("playing", False)) if isinstance(status, dict) else False
         if visible:
@@ -345,7 +364,7 @@ class MaelGui:
                     image="", text="Ⅱ" if playing else "▶")
         else:
             self._transport_frame.grid_remove()
-            # Retain the correct stopped default even while the row is hidden.
+            # Conserve l’état arrêté même lorsque la rangée est masquée.
             image = self._transport_images.get("paused")
             if image is not None:
                 self._transport_buttons["play"].configure(image=image, text="")
@@ -353,15 +372,17 @@ class MaelGui:
                 self._transport_buttons["play"].configure(image="", text="▶")
 
     def _run_background(self, kind: str, action: Any) -> None:
+        'Exécute une action en arrière-plan et transmet son état.'
         epoch = self._status_epoch
 
         def work() -> None:
+            'Exécute l’action puis transmet résultat ou erreur à l’interface.'
             try:
                 result = action()
                 if isinstance(result, ScanStatus):
-                    # Cloud progress/playing messages are published by MaelScan;
-                    # do not let its empty synchronous return erase an already
-                    # queued Cloud status from the same generation.
+                    # MaelScan publie les états de téléchargement et de lecture cloud ;
+                    # son retour synchrone vide ne doit pas effacer un statut cloud
+                    # déjà en file pour la même requête.
                     cloud_status_owned = (
                         not result.message
                         and getattr(self.controller, "last_action", None) == "cloud"
@@ -379,7 +400,8 @@ class MaelGui:
         threading.Thread(target=work, name=f"MAEL-{kind}", daemon=True).start()
 
     def _poll_events(self) -> None:
-        # Only this after()-driven consumer runs widget mutations for status text.
+        # Seul ce rappel after() modifie le texte de statut des widgets.
+        'Traite les statuts en attente sur la boucle Tk.'
         try:
             while True:
                 epoch, status = self._status_events.get_nowait()
@@ -403,10 +425,12 @@ class MaelGui:
         self.root.destroy()
 
     def run(self) -> None:
+        'Lance la boucle principale Tk.'
         self.root.mainloop()
 
 
 def main() -> None:
+    'Construit le service MAEL Scan et ouvre son interface.'
     from mael_scan import MaelScan
     from mael_scan.tts_player_gtts import GttsPlayer
 

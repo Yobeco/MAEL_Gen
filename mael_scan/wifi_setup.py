@@ -12,6 +12,7 @@ class WifiSetup:
     """Reçoit les paramètres Wifi; l'application réseau reste à implémenter."""
 
     def __init__(self) -> None:
+        'Détecte si l’application tourne sur Raspberry Pi.'
         self.is_raspberry_pi = self._detect_raspberry_pi()
 
     @staticmethod
@@ -36,6 +37,7 @@ class WifiSetup:
         # Même si une valeur non-secrète contient par accident le mot de passe,
         # on le masque pour garantir son absence de la sortie console.
         def safe(value: object) -> str:
+            'Masque le mot de passe dans la représentation affichée.'
             rendered = str(value)
             if item.password:
                 rendered = rendered.replace(item.password, "[masqué]")

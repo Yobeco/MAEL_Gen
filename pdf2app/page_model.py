@@ -13,5 +13,6 @@ class PageAsset:
     error: str | None = None
 
     def as_dict(self) -> dict[str, object]:
+        'Sérialise les données de la page pour le lecteur HTML.'
         return {"index": self.index, "image": self.avif_base64, "width": self.width,
                 "height": self.height, "zones": [z.as_dict() for z in self.zones], "error": self.error}

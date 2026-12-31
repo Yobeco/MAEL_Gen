@@ -14,6 +14,7 @@ class QrZone:
     cloud: dict[str, Any] | None = None
 
     def as_dict(self) -> dict[str, Any]:
+        'Sérialise la zone QR pour le lecteur HTML.'
         return {"x": self.x, "y": self.y, "width": self.width, "height": self.height, "tts": self.tts, "cloud": self.cloud}
 
 def quad_to_square(position: Any, page_width: int | float, page_height: int | float) -> QrZone:

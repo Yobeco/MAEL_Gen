@@ -31,6 +31,7 @@ class MaelScan:
     def __init__(self, tts_player: Any, wifi_setup: WifiSetup | None = None,
                  scanner: Any | None = None, mp3_fetch: Any | None = None,
                  on_scan_status: Any | None = None, reader: Any | None = None) -> None:
+        'Configure les composants de scan, de synthèse et de lecture.'
         self.tts_player = tts_player
         self.wifi_setup = wifi_setup or WifiSetup()
         self.scanner = scanner
@@ -61,13 +62,13 @@ class MaelScan:
 
     @property
     def current_generation(self) -> int:
-        """Current scan/audio request token used to reject stale UI status."""
+        'Jeton de requête courant, utilisé pour écarter les statuts périmés.'
         with self._generation_lock:
             return self._generation
 
     def _publish_scan_status(self, message: str, generation: int,
                              event: threading.Event) -> None:
-        """Publish only while the request still owns the scan status channel."""
+        'Publie le statut uniquement si la requête le possède encore.'
         callback = self.on_scan_status
         if callback is None:
             return
@@ -86,6 +87,7 @@ class MaelScan:
             return self._generation, self._cancel
 
     def _current(self, generation: int, event: threading.Event) -> bool:
+        'Indique si cette requête reste active.'
         with self._generation_lock:
             return generation == self._generation and not event.is_set()
 
@@ -98,7 +100,7 @@ class MaelScan:
         raws = self.scanner.scan(source)
         from verif_pdf.qr_parse import MODE_LIRE, parse_all
         items = parse_all(raws)
-        # Drive mode markers are metadata, not part of a Google Drive file ID.
+        # Les suffixes de mode sont des métadonnées, pas l’identifiant Drive.
         for index, item in enumerate(items):
             if isinstance(item, CloudItem) and item.mode == "gd":
                 for suffix in ("#d", "#e", "#c"):
@@ -142,6 +144,7 @@ class MaelScan:
 
     def _run_actions(self, actions: list[tuple[str, Any]], generation: int,
                      event: threading.Event, slow: bool = False) -> None:
+        'Exécute les actions audio dans l’ordre jusqu’à annulation ou erreur.'
         for kind, item in actions:
             if not self._current(generation, event):
                 return
@@ -184,12 +187,14 @@ class MaelScan:
                         self._publish_cloud_playing(lang, generation, event, False)
                 return
         def download_start() -> None:
+            'Publie le début du téléchargement cloud.'
             self._publish_scan_status(
                 get_mode_message(MsgKey.MODE_MP3_TELECHARGEMENT, lang),
                 generation, event,
             )
 
         def download_end() -> None:
+            'Efface le statut de téléchargement cloud.'
             self._publish_scan_status("", generation, event)
 
         if self.mp3_fetch is None:
@@ -262,6 +267,7 @@ class MaelScan:
 
     def _play_setup(self, setup: TtsSetup, slow: bool, generation: int,
                     event: threading.Event) -> None:
+        'Joue le contenu préparé, avec pauses adaptées au mode.'
         if setup.lang is None or not self._current(generation, event):
             return
         if setup.mode == "dicter":

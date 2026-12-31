@@ -55,6 +55,7 @@ def generate_pdf_from_annotated_image(
     from fpdf import FPDF
 
     def log(msg: str) -> None:
+        'Affiche le message lorsque le mode détaillé est actif.'
         if verbose:
             print(f"[PDF] {msg}")
 
@@ -112,6 +113,7 @@ def generate_pdf_from_annotated_image(
                 x + w, y_baseline + LABEL_FONT_SIZE * 0.20)
 
     def _overlaps(b1, b2, margin: float) -> bool:
+        'Indique si deux boîtes se chevauchent selon la marge donnée.'
         x1, y1, x2, y2 = b1
         X1, Y1, X2, Y2 = b2
         return not (x2 + margin <= X1 or X2 + margin <= x1

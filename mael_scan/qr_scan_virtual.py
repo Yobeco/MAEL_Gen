@@ -34,6 +34,7 @@ class VirtualScanner(QrScanner):
         mode: str = "aleatoire",
         seed: int | None = None,
     ) -> None:
+        'Configure la liste de QR et le mode de sélection.'
         if mode not in {"aleatoire", "sequentiel", "index"}:
             raise ValueError(f"Mode de scan inconnu : {mode!r}")
         self._texts = list(_DEFAULT_OBFUSCATED_TEXTS if texts is None else texts)
@@ -45,6 +46,7 @@ class VirtualScanner(QrScanner):
         self._previous_cycle_last: int | None = None
 
     def _next_random_index(self) -> int:
+        'Tire un index sans répétition au passage entre cycles.'
         if not self._cycle or self._cycle_position >= len(self._cycle):
             self._cycle = list(range(len(self._texts)))
             self._random.shuffle(self._cycle)
@@ -60,6 +62,7 @@ class VirtualScanner(QrScanner):
         return index
 
     def scan(self, source: object = None) -> list[RawQr]:
+        'Émet un RawQr selon l’index ou le mode choisi.'
         if not self._texts:
             raise ScanError("La liste des textes du scanner virtuel est vide.")
         if isinstance(source, int):
@@ -80,6 +83,7 @@ __all__ = ["VirtualScanner", "_DEFAULT_OBFUSCATED_TEXTS"]
 
 
 def _cli() -> None:
+    'Permet de tester le scanner virtuel dans le terminal.'
     scanner = VirtualScanner()
     print("Scanner virtuel MAEL — Entrée : suivant, numéro : index, q : quitter")
     while True:

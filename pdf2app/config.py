@@ -13,6 +13,7 @@ class Pdf2AppConfig:
     verbose: bool = True
 
     def __post_init__(self) -> None:
+        'Valide les résolutions et options d’encodage.'
         if self.dpi <= 0 or self.fallback_dpi <= 0 or self.display_dpi <= 0:
             raise ValueError("Les DPI doivent être strictement positifs.")
         if not 0 <= self.avif_quality <= 100:

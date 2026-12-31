@@ -14,6 +14,7 @@ from .two_pass_scanner import TwoPassQrScanner
 class VerifPdf:
     """Orchestre le rendu, la détection, l’annotation et la fusion."""
     def __init__(self, config: ProcessingConfig, renderer: PdfRenderer | None = None, detector: QrDetector | None = None, annotator: QrAnnotator | None = None, pdf_writer: PDFWriter | None = None, two_pass_scanner: TwoPassQrScanner | None = None) -> None:
+        'Configure les composants de traitement PDF.'
         self.config=config
         self.renderer=renderer or PdfRenderer()
         self.detector=detector or QrDetector()
@@ -23,6 +24,7 @@ class VerifPdf:
             self.renderer, self.detector, config.dpi, config.fallback_dpi
         )
     def _log(self, msg: str) -> None:
+        'Affiche un message si le mode détaillé est actif.'
         if self.config.verbose: print(msg)
     def process_single_page(self, png_path: Path, work_dir: Path, page_number: int | None = None) -> Path:
         """Annote une page et en produit le PDF enrichi."""
@@ -32,6 +34,7 @@ class VerifPdf:
         self.pdf_writer.write_page(annotated_png, page_pdf, source_image_path=png_path, verbose=False, detector=self.detector)
         return page_pdf
     def _png_to_pdf(self, png_path: Path, output_pdf_path: Path) -> Path:
+        'Convertit un PNG en PDF via le générateur configuré.'
         return self.pdf_writer.png_to_pdf(png_path, output_pdf_path)
     def merge_pdfs(self, pdf_paths: list[Path], output_path: Path) -> Path:
         """Fusionne les PDF des pages dans l’ordre d’origine."""

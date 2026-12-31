@@ -13,6 +13,7 @@ from .qr_parse import parse_all
 class QrDetector:
     """Adapte le scanner QR du projet et retourne des objets RawQr."""
     def __init__(self, scanner: Any | None = None) -> None:
+        'Associe le scanner QR utilisé par le détecteur.'
         self._scanner = scanner
     def scan(self, image_path: str | Path) -> list[RawQr]:
         """Détecte les QR d’une image sans interprétation sémantique."""
@@ -42,14 +43,17 @@ class ColoredTtsItem:
     # `colored.item.raw.position` partout.
     @property
     def position(self) -> object:
+        'Renvoie la position QR de l’élément source.'
         return self.item.raw.position
 
     @property
     def mode(self) -> str:
+        'Renvoie le mode de l’élément source.'
         return self.item.mode
 
     @property
     def text(self) -> str:
+        'Renvoie le texte de l’élément source.'
         return self.item.text
 
     @property

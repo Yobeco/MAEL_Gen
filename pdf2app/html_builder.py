@@ -7,6 +7,7 @@ from .page_model import PageAsset
 class HtmlBuilder:
     """Insère les données JSON dans le template HTML embarqué."""
     def __init__(self, template_path: Path | None = None) -> None:
+        'Choisit le modèle HTML à remplir.'
         self.template_path = template_path or Path(__file__).parent / "templates" / "viewer.html"
 
     def build(self, pages: list[PageAsset]) -> str:

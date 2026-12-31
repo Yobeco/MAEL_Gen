@@ -250,41 +250,7 @@ def _spell(payload: str, epel_dict: dict) -> tuple[str, ...]:
 # ----------------------------------------------------------------------
 
 class TtsSetupBuilder:
-    """
-    Construit un :class:`TtsSetup` à partir d'un :class:`TtsItem`.
-
-    Le builder est sans état : la même instance peut être réutilisée
-    pour plusieurs items successifs. Il n'effectue aucune I/O et ne
-    s'appuie sur aucun moteur TTS réel ; il se contente de produire
-    une configuration que la couche de lecture exploitera ensuite.
-
-    Algorithme de résolution de langue
-    ----------------------------------
-    1. ``item.lang`` ``None`` → français (``"fr"``).
-    2. Clé exacte présente dans ``lang_tts`` avec un code gTTS valide →
-       on l'utilise tel quel.
-    3. Clé exacte présente mais code gTTS ``None`` → repli sur la
-       langue de référence (2 premières lettres). Si la référence a
-       aussi un code gTTS valide, on l'utilise (avec avertissement).
-       Sinon, on bascule en erreur.
-    4. Variante régionale inconnue (référence connue) → repli sur la
-       référence avec un ``logging.warning``.
-    5. Langue totalement inconnue → erreur :
-       configuration de repli construite par ``_fallback_setup``.
-
-    Ventilation par mode
-    --------------------
-    * ``"lire"`` → ``to_pronounce = (item.text,)``,
-      ``to_show = item.text``.
-    * ``"cacher"`` → ``to_pronounce = (item.text,)``,
-      ``to_show = "Écoute bien."`` (localisé).
-    * ``"epeler"`` → ``to_pronounce = épellation de item.text``,
-      ``to_show = "Écoute les lettres."`` (localisé), ou message
-      d'erreur court si la langue est sans dictionnaire
-      d'épellation ou si le payload contient un émoji.
-    * autre mode → configuration de repli localisée via ``_fallback_setup``
-      + ``logging.warning`` en console.
-    """
+    'Construit une configuration TTS selon la langue résolue et le mode demandé.'
 
     # --------------------------------------------------------------
     # Construction

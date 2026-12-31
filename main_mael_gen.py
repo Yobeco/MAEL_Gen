@@ -279,13 +279,16 @@ class _QWriter:
     """Adaptateur de sortie texte vers une file de messages."""
 
     def __init__(self, output_queue):
+        'Associe le flux de texte à la file de messages.'
         self._output_queue = output_queue
 
     def write(self, text):
+        'Envoie le texte écrit dans la file.'
         if text:
             self._output_queue.put(text)
 
     def flush(self):
+        'Respecte l’interface de flux sans opération supplémentaire.'
         pass
 
 
@@ -293,6 +296,7 @@ class _ProgressWindow:
     """Fenêtre réutilisable de progression; les widgets Tk sont actualisés par Tk."""
 
     def __init__(self, root, title, header):
+        'Construit la fenêtre modale de progression.'
         self.window = ttkb.Toplevel(root)
         self.window.title(title)
         self.window.attributes('-topmost', 1)
@@ -341,6 +345,7 @@ class _ProgressWindow:
             sys.stdout = self._stdout_writer
 
         def run_worker():
+            'Exécute le traitement et transmet son résultat ou son erreur.'
             try:
                 result = worker(self._messages.put)
                 self._messages.put(("__PROGRESS_DONE__", True, result, None))
@@ -352,6 +357,7 @@ class _ProgressWindow:
         self.window.after(100, lambda: self._poll(success_status, on_success, on_error))
 
     def _poll(self, success_status, on_success, on_error):
+        'Récupère les messages du traitement et actualise la fenêtre.'
         completed = None
         try:
             while True:
@@ -387,6 +393,7 @@ class _ProgressWindow:
         self.window.grab_release()
 
     def _on_close(self):
+        'Ferme la fenêtre si le traitement est terminé.'
         if self._done:
             if self._stdout_writer is not None and sys.stdout is self._stdout_writer:
                 sys.stdout = self._old_stdout
@@ -495,6 +502,7 @@ def application(disp):
     # Le thème est choisi dynamiquement depuis global_theme, de manière
     # à ce que le choix "clair / sombre" de l'utilisateur survive à un
     # changement de disposition (qui détruit et recrée la fenêtre).
+    'Construit la fenêtre principale et ses commandes MAEL Gen.'
     root = ttkb.Window(themename=global_theme)
 
     # Choisir l'outil Linux au premier lancement seulement. XDG_SESSION_TYPE
@@ -543,6 +551,7 @@ def application(disp):
     # Création de la fonction pour rendre locale la recherche des fichiers sons (Nécessaire pour le paquet exécutable)
     # --> Pointe désormais vers le dossier du script, pas le cwd.
     def resourcePath(relativePath):
+        'Résout le chemin d’une ressource de l’application.'
         return os.path.join(BASE_DIR, relativePath)
 
     # Sélection d'icône selon le thème courant.
@@ -563,6 +572,7 @@ def application(disp):
 
     # Chemin des fichiers temporaires (hors dossier des ressources)
     def tempPath(filename):
+        'Résout le chemin d’un fichier temporaire.'
         return os.path.join(TEMP_DIR, filename)
 
     # Ajout d'une icône de l'application
@@ -572,10 +582,12 @@ def application(disp):
 
     # Fonction pour actualiser le texte d'un menu avec un nouveau texte
     def clicked(menu, index, new_text):
+        'Met à jour le libellé d’une entrée de menu.'
         menu.entryconfigure(index, label=new_text)
 
     # 4 fonctions changeant la robustesse des codes RQ et actualisant les menus en conséquence
     def Robust_Bas():
+        'Choisit la correction QR faible et actualise le code.'
         global global_errCorr
         ec = 1  # qrcode.constants.ERROR_CORRECT_L
         qr_actu(None, ec,
@@ -587,6 +599,7 @@ def application(disp):
         clicked(menuRobust, 3, "  30% : plus robuste - plus grand")
 
     def Robust_Moy():
+        'Choisit la correction QR moyenne et actualise le code.'
         global global_errCorr
         ec = 0  # qrcode.constants.ERROR_CORRECT_M
         qr_actu(None, ec, 1)
@@ -597,6 +610,7 @@ def application(disp):
         clicked(menuRobust, 3, "  30% : plus robuste - plus grand")
 
     def Robust_Qua():
+        'Choisit la correction QR élevée et actualise le code.'
         global global_errCorr
         ec = 3  # qrcode.constants.ERROR_CORRECT_Q
         qr_actu(None, ec, 1)
@@ -607,6 +621,7 @@ def application(disp):
         clicked(menuRobust, 3, "  30% : plus robuste - plus grand")
 
     def Robust_Haut():
+        'Choisit la correction QR maximale et actualise le code.'
         global global_errCorr
         ec = 2  # qrcode.constants.ERROR_CORRECT_H
         qr_actu(None, ec, 1)
@@ -621,6 +636,7 @@ def application(disp):
     # copy --> 0 = ne copie pas le code QR dans le presse papier / 1 = copie-le
     def qr_actu(event, ec, copy):
 
+        'Régénère le QR selon le texte et les options courants.'
         nonlocal qr_deja_genere
 
         # Réinitialiser la couleur du fond et la couleur du texte du widget "text_saisi"
@@ -661,12 +677,14 @@ def application(disp):
 
         # Fonction qui modifie les URL pour les rendre compatibles avec MAEL
         def adapt_url():
+            'Normalise les liens cloud reconnus dans le texte.'
             nonlocal text_colle
-            # Normalize recognized cloud source links using shared URL rules.
+            # Normalise les liens cloud reconnus selon les règles communes.
             text_colle = normalize_source_urls(text_colle)
 
          # Création d'une fonction pour créer la balise courte à partir de la balise longue.
         def compres_balise(bl):
+            'Détermine le suffixe de mode à ajouter au contenu QR.'
             global global_balise
 
             if global_type == 0:
@@ -711,8 +729,8 @@ def application(disp):
         # --------   Création du texte qui sera mis dans le code QR   --------#
 
         adapt_url()
-        # Canonical cloud payloads (Drive or La Suite) must remain bare IDs;
-        # URLs embedded in other text retain the ordinary mode-suffix behavior.
+        # Les données cloud canoniques (Drive ou La Suite) doivent rester des identifiants seuls ;
+        # Les URL incluses dans un texte gardent le suffixe de mode habituel.
         is_cloud_payload = text_colle.startswith(("/gd/", "/ls/"))
 
         text = balise_courte + text_colle
@@ -799,6 +817,7 @@ def application(disp):
     # --------   Fonction copiant l'image dans le presse papier   --------#
 
     def copie_png(image_path):
+        'Copie l’image QR dans le presse-papiers.'
         if platform.system() == 'Windows':
 
             try:
@@ -816,6 +835,7 @@ def application(disp):
                 return
 
             def send_to_clipboard(clip_type, data):
+                'Copie l’image au presse-papiers.'
                 win32clipboard.OpenClipboard()
                 win32clipboard.EmptyClipboard()
                 win32clipboard.SetClipboardData(clip_type, data)
@@ -905,6 +925,7 @@ def application(disp):
 
     # Fonction qui extrait du nom du menu le code du pays et le code de la langue
     def extract_lang_pays(name):
+        'Met à jour les codes de langue et de pays sélectionnés.'
         langue.set(name[len(name) - 6] + name[len(name) - 5])
         global global_lang
         global_lang = langue.get()
@@ -921,6 +942,7 @@ def application(disp):
 
     # Fonction qui place -bm- devant le son de la liste Borel Maisonny
     def borel_Maisonny():
+        'Sélectionne le mode Borel-Maisonny en français.'
         print("borel_Maisonny")
 
         langue.set("bm")
@@ -939,6 +961,7 @@ def application(disp):
 
     # Fonction qui place *fr* devant les lettres et mots de l'abécedaire de Albane Consigny
     def abeced_Consigny_fr():
+        'Sélectionne l’abécédaire Consigny français.'
         print("Abécédaire Consigny FR")
 
         langue.set("ac")
@@ -957,6 +980,7 @@ def application(disp):
 
     # Fonction qui place *es* devant les lettres et mots de l'abécedaire de Albane Consigny
     def abeced_Consigny_es():
+        'Sélectionne l’abécédaire Consigny espagnol.'
         print("Abécédaire Consigny ES")
 
         langue.set("ac")
@@ -986,18 +1010,21 @@ def application(disp):
         )
 
         def worker(_emit):
+            'Traite le PDF source et renvoie le chemin du résultat.'
             VerifPdf(ProcessingConfig(dpi=250, fallback_dpi=400, verbose=True)).run(
                 input_pdf, output_pdf
             )
             return output_pdf
 
         def show_success(_result):
+            'Affiche la confirmation de création du PDF.'
             Messagebox.show_info(
                 f"Le PDF annoté a été généré :\n\n{output_pdf}",
                 "Traitement terminé", parent=prog.window,
             )
 
         def show_error(error):
+            'Affiche l’erreur de traitement du PDF.'
             Messagebox.show_error(
                 f"Une erreur est survenue :\n\n{error}",
                 "Erreur de traitement", parent=prog.window,
@@ -1082,7 +1109,8 @@ def application(disp):
 
         def worker(emit):
             # Le subprocess ne touche jamais aux widgets Tk. stdout/stderr combinés
-            # sont lus ici, puis acheminés vers la fenêtre par la file thread-safe.
+            # sont lus ici, puis acheminés vers la fenêtre par la file d’attente sûre entre threads.
+            'Convertit le PDF sélectionné en lecteur HTML autonome.'
             process = subprocess.Popen(
                 [sys.executable, "-u", str(script_path), input_pdf],
                 cwd=str(project_dir),
@@ -1122,6 +1150,7 @@ def application(disp):
 
     # Méthode grid() qui dépend de la disposition choisie
     def disp_horiz():
+        'Dispose la saisie et l’aperçu QR côte à côte.'
         root.geometry(geom_horiz)
         frame_input.grid(row=0, column=0, sticky="nsew", padx=2, pady=0)
         frame_qr.grid(row=0, column=1, padx=2, pady=2)
@@ -1129,6 +1158,7 @@ def application(disp):
         root.columnconfigure(1, weight=1, minsize=155)
 
     def disp_vertic():
+        'Dispose la saisie au-dessus de l’aperçu QR.'
         root.geometry(geom_verti)
         frame_input.grid(row=0, column=0, sticky="nsew", padx=2, pady=0)
         frame_qr.grid(row=1, column=0, padx=2, pady=2)
@@ -1163,6 +1193,7 @@ def application(disp):
     # ---------   Création fenêtre "toplevel" - Aide   ---------#
 
     def toplevel_aide():
+        'Affiche la fenêtre d’aide.'
         toplevel = ttkb.Toplevel(root)
         toplevel.title(f"Aide pour MAEL Gen {qrgen_version}")
         toplevel.attributes('-topmost', 1)
@@ -1203,6 +1234,7 @@ def application(disp):
     # ---------   Création fenêtre "toplevel" - Informations   ---------#
 
     def toplevel_info():
+        'Affiche les informations sur l’application.'
         toplevel = ttkb.Toplevel(root)
         toplevel.title(f"À propos de MAEL Gen {qrgen_version}")
         toplevel.attributes('-topmost', 1)
@@ -1239,6 +1271,7 @@ def application(disp):
     # ---------   Création fenêtre "toplevel" - Borel-Maisonny   ---------#
 
     def toplevel_BM():
+        'Affiche les sons Borel-Maisonny.'
         toplevel = ttkb.Toplevel(root)
         toplevel.title(f"Sons Borel-Maisonny - MAEL Gen {qrgen_version}")
         toplevel.attributes('-topmost', 1)
@@ -1255,6 +1288,7 @@ def application(disp):
         image_BM.pack(side="bottom", fill="both", expand=True)
 
     def toplevel_AC():
+        'Affiche l’abécédaire Consigny.'
         toplevel = ttkb.Toplevel(root)
         toplevel.title(f"Abécédaire Consigny - MAEL Gen {qrgen_version}")
         toplevel.attributes('-topmost', 1)
@@ -1410,6 +1444,7 @@ def application(disp):
         text_menu = "Disposition horizontal"
 
     def relaunch_new_disp_param(d=dp, txt=text_menu):
+        'Recrée la fenêtre selon le paramètre d’affichage choisi.'
         nonlocal id_boucle
         nonlocal id_debounce
         global global_text_saisi
@@ -1466,6 +1501,7 @@ def application(disp):
     # de saisie et les icônes sensibles au thème sont réinstallés/mis à jour.
 
     def toggle_theme():
+        'Bascule le thème et actualise les couleurs.'
         global global_theme
         nonlocal TEXT_SAISI_BG, TEXT_SAISI_FG, photo_copy
 
@@ -1536,6 +1572,7 @@ def application(disp):
         toplevel.attributes("-topmost", True)
 
         def raise_mael_scan_once():
+            'Rend visible et active la fenêtre MAEL Scan existante.'
             if toplevel.winfo_exists():
                 toplevel.deiconify()
                 toplevel.attributes("-topmost", True)
@@ -1637,6 +1674,7 @@ def application(disp):
     # ---------   Bouton pour copier le code QR    ---------#
 
     def copy_QR():
+        'Copie le QR courant s’il a été généré.'
         if not qr_deja_genere:
             return
         copie_png(tempPath("QR_Tempor.png"))
@@ -1662,12 +1700,14 @@ def application(disp):
     text_saisi.configure(bg=TEXT_SAISI_BG, fg=TEXT_SAISI_FG)
 
     def delete_png(event):
+        'Retire du champ texte le contenu identifié comme PNG.'
         string = "0x89 0x50"
         index = text_saisi.search(string, "1.0", "end")
         if index:
             text_saisi.delete(index, "end")
 
     def paste_text(event):
+        'Remplace le texte par le presse-papiers puis actualise le QR.'
         text_saisi.delete("1.0", tk.END)
         text_saisi.event_generate('<<Paste>>')
 
@@ -1677,6 +1717,7 @@ def application(disp):
     text_saisi.bind("<Control-v>", delete_png)
 
     def on_key_release(event):
+        'Programme l’actualisation du QR après la frappe.'
         nonlocal id_debounce
         if id_debounce is not None:
             root.after_cancel(id_debounce)
@@ -1742,24 +1783,28 @@ def application(disp):
     # ce qui remplace l'ancien bind_hover() manuel.
 
     def mode_lire():
+        'Active le mode de lecture et régénère le QR.'
         global global_mode
         global_mode = "lire"
         label_mode.config(text="Lect", foreground=color_mode["lire"])
         qr_actu(None, global_errCorr, 1)
 
     def mode_epeler():
+        'Active le mode d’épellation et régénère le QR.'
         global global_mode
         global_mode = "epeler"
         label_mode.config(text="Épel", foreground=color_mode["epeler"])
         qr_actu(None, global_errCorr, 1)
 
     def mode_dicter():
+        'Active le mode de dictée et régénère le QR.'
         global global_mode
         global_mode = "dicter"
         label_mode.config(text="Dict", foreground=color_mode["dicter"])
         qr_actu(None, global_errCorr, 1)
 
     def mode_cacher():
+        'Active le mode de dissimulation et régénère le QR.'
         global global_mode
         global_mode = "cacher"
         label_mode.config(text="Cach", foreground=color_mode["cacher"])
@@ -1819,6 +1864,7 @@ def application(disp):
 
     def actu_icon_mem(mem):
         # Icône sélectionnée selon le thème courant (variante "-W" en mode sombre).
+        'Actualise l’icône selon le type de presse-papiers.'
         icon_mem_png = ImageTk.PhotoImage(Image.open(icon_path(f"PP-{mem}-20px.png")))
         label_mem.configure(image=icon_mem_png)
         label_mem.image = icon_mem_png
@@ -1829,6 +1875,7 @@ def application(disp):
         # compositeur et fournit les types proposés sans dépendre du focus.
         # Cette voie est volontairement limitée à Linux/Wayland ; les autres
         # plateformes conservent exactement leur détection Tk habituelle.
+        'Détecte si le presse-papiers contient une image ou du texte.'
         if platform.system() == "Linux" and _session_clip == "wayland":
             try:
                 resultat_types = subprocess.run(
@@ -1881,6 +1928,7 @@ def application(disp):
                     pass
 
     def periodic_scan_clipboard():
+        'Planifie la prochaine vérification du presse-papiers.'
         nonlocal id_boucle
         scan_clipboard()
         id_boucle = root.after(500, periodic_scan_clipboard)
@@ -1901,6 +1949,7 @@ def application(disp):
     # ---------   Fermer l'application avec "ctrl+q"   ---------#
 
     def quit_application(event):
+        'Annule les rappels et ferme l’application.'
         nonlocal id_boucle
         nonlocal id_debounce
         if id_boucle is not None:
@@ -1918,6 +1967,7 @@ def application(disp):
     # applicatifs); fermeture par la croix de la fenêtre reste opérationnelle.
     if linux_copie_indisponible:
         def neutraliser_actions():
+            'Désactive les actions si la copie Linux échoue.'
             try:
                 if not root.winfo_exists():
                     return
@@ -1925,6 +1975,7 @@ def application(disp):
                 # La fenêtre a pu être détruite entre deux callbacks Tk.
                 return
             def parcourir(parent):
+                'Parcourt et neutralise les commandes interactives.'
                 for widget in parent.winfo_children():
                     # Les fenêtres séparées (notamment la boîte de dialogue
                     # d'installation) ne font pas partie des commandes MAEL.
@@ -1943,6 +1994,7 @@ def application(disp):
                         if est_bouton and not getattr(widget, "_mael_locked", False):
                             original_configure = widget.configure
                             def configure_verrouille(cnf=None, _original=original_configure, **kwargs):
+                                'Force le widget à rester désactivé.'
                                 if isinstance(cnf, dict):
                                     cnf = dict(cnf)
                                     if "state" in cnf:
@@ -1955,6 +2007,7 @@ def application(disp):
                             if hasattr(widget, "state"):
                                 original_state = widget.state
                                 def state_verrouille(statespec=None, _original=original_state):
+                                    'Empêche la réactivation du widget.'
                                     if statespec is None:
                                         return _original()
                                     states = [statespec] if isinstance(statespec, str) else list(statespec)
@@ -1973,6 +2026,7 @@ def application(disp):
                                 original_bind = widget.bind
                                 def bind_verrouille(sequence=None, func=None, add=None,
                                                     _original=original_bind):
+                                    'Empêche le rétablissement des clics.'
                                     if sequence == "<Button-1>" and func is not None:
                                         return None
                                     return _original(sequence, func, add)
@@ -1987,6 +2041,7 @@ def application(disp):
                             original_entryconfigure = widget.entryconfigure
                             def entryconfigure_verrouille(index, cnf=None,
                                                           _original=original_entryconfigure, **kwargs):
+                                'Maintient les entrées du menu désactivées.'
                                 if isinstance(cnf, dict):
                                     cnf = dict(cnf)
                                     cnf["state"] = "disabled"
@@ -2008,6 +2063,7 @@ def application(disp):
             # Les menus Tk ne sont pas toujours renvoyés par winfo_children();
             # partir explicitement de la barre attachée à la fenêtre.
             def neutraliser_menu(menu):
+                'Désactive les entrées du menu et sous-menus.'
                 if getattr(menu, "_mael_menu_locked", False):
                     # Les états peuvent avoir été retouchés par un callback.
                     pass
@@ -2015,6 +2071,7 @@ def application(disp):
                     original_entryconfigure = menu.entryconfigure
                     def entryconfigure_verrouille(index, cnf=None,
                                                   _original=original_entryconfigure, **kwargs):
+                        'Maintient les entrées du menu désactivées.'
                         if isinstance(cnf, dict):
                             cnf = dict(cnf)
                             cnf["state"] = "disabled"
