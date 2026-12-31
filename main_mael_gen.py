@@ -101,6 +101,7 @@ from tkinter import filedialog           # Sélecteur de fichiers (pas d'équiva
 import qrcode
 from PIL import Image, ImageTk
 
+import re
 import os           # Chemins, dossier temporaire et environnement de session
 import subprocess   # Pour appeler wl-copy/xclip sans passer par le shell
 import sys          # Pour chemin relatif
@@ -117,6 +118,12 @@ import platform  # Pour détecter l'OS et choisir le module correspondant
 # Import de la classe d'obfuscation depuis le fichier externe mael_obfus.py
 from mael_obfus import Obfus
 from drive_urls import has_source_url, normalize_source_urls
+
+
+def clean_for_obfusor(text: str) -> str:
+    """Nettoie les retours à la ligne avant l'obfuscation."""
+    text = re.sub(r"\r\n?", "\n", text)
+    return re.sub(r"\n{1,2}|[\t\u2028\u2029]", " ", text)
 
 # Import conditionnel du traitement PDF (peut échouer si les dépendances ne sont pas installées).
 # Un flag et un message d'erreur permettent de dégrader proprement l'application au lieu de planter au démarrage.
@@ -720,7 +727,7 @@ def application(disp):
                 text = text + "#c"
 
         # Obfusquer le texte à mettre dans le code QR (remplace l'ancienne fonction encrypt())
-        text = obfusor.enobfus(text)
+        text = obfusor.enobfus(clean_for_obfusor(text))
 
         qr.add_data(text)
         qr.make(fit=True)
