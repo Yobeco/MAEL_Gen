@@ -77,8 +77,10 @@ Python 3.13
 
 ------------------------------------------------------------------------------
 - Pas de module python à installer pour Linux
-Cependant, l'ordinateur Linux hôte nécessite "xclip" pour gérer le presse papier :
-    sudo apt-get install xclip
+Sous Linux, MAEL Gen utilise wl-copy sous Wayland (paquet wl-clipboard)
+ou xclip sous X11 pour gérer le presse-papier :
+    sudo apt install wl-clipboard   # Wayland
+    sudo apt install xclip         # X11
 
 - Aide à comprendre la gestion du presse papier :
 Pour vider le presse papier pour tester le programme :
@@ -99,10 +101,10 @@ from tkinter import filedialog           # Sélecteur de fichiers (pas d'équiva
 import qrcode
 from PIL import Image, ImageTk
 
-import os           # Chemins, dossier temporaire et fichiers (os.path, os.makedirs)
-import subprocess   # Pour appeler "xclip" sans passer par le shell
+import os           # Chemins, dossier temporaire et environnement de session
+import subprocess   # Pour appeler wl-copy/xclip sans passer par le shell
 import sys          # Pour chemin relatif
-import shutil       # Pour vérifier la présence de "xclip" sous Linux
+import shutil       # Pour vérifier la présence de l’outil presse-papier Linux
 import webbrowser   # Pour ouvrir MAEL Scan dans le navigateur
 import tempfile     # Pour écrire les fichiers temporaires hors du dossier des ressources
 import threading    # Pour lancer le traitement PDF dans un thread séparé
@@ -142,6 +144,28 @@ _qrgen_os_label = {
 }.get(platform.system(), platform.system())
 
 qrgen_version = f"- V6.1 pour {_qrgen_os_label}"
+
+# Outil presse-papier Linux choisi une seule fois pour toute la durée du processus.
+outil_clip = None
+_outil_clip_verifie = False
+_session_clip = None
+_clip_alert_shown = False
+
+
+def _detect_linux_clipboard(env=None, which=shutil.which):
+    """Retourne (session, outil disponible) selon l'environnement Wayland/X11."""
+    env = os.environ if env is None else env
+    type_session = env.get("XDG_SESSION_TYPE", "").strip().lower()
+    if type_session in ("wayland", "x11"):
+        session = type_session
+    elif env.get("WAYLAND_DISPLAY"):
+        session = "wayland"
+    elif env.get("DISPLAY"):
+        session = "x11"
+    else:
+        session = None
+    outil = {"wayland": "wl-copy", "x11": "xclip"}.get(session)
+    return session, outil if outil and which(outil) else None
 
 # ----------------------------
 #     >>>> Couleurs <<<<
@@ -466,6 +490,15 @@ def application(disp):
     # changement de disposition (qui détruit et recrée la fenêtre).
     root = ttkb.Window(themename=global_theme)
 
+    # Choisir l'outil Linux au premier lancement seulement. XDG_SESSION_TYPE
+    # est prioritaire; les variables d'affichage servent de repli.
+    global outil_clip, _outil_clip_verifie, _session_clip, _clip_alert_shown
+    if platform.system() == "Linux" and not _outil_clip_verifie:
+        _session_clip, outil_clip = _detect_linux_clipboard()
+        _outil_clip_verifie = True
+        print(f"Session Linux : {_session_clip or 'inconnue'} ; outil presse-papier : {outil_clip or 'aucun'}")
+    linux_copie_indisponible = platform.system() == "Linux" and outil_clip is None
+
     # Installer les styles personnalisés pour les boutons de mode.
     # À faire une fois la Window créée, avant toute création de widget.
     _install_custom_button_styles(root.style)
@@ -750,9 +783,10 @@ def application(disp):
         # Le QR existe maintenant : activer le bouton "Copier"
         if not qr_deja_genere:
             qr_deja_genere = True
-            button_copy.config(state="normal")
+            if not linux_copie_indisponible:
+                button_copy.config(state="normal")
 
-        if copy == 1:
+        if copy == 1 and not linux_copie_indisponible:
             copie_png(tempPath("QR_Tempor.png"))
 
     # --------   Fonction copiant l'image dans le presse papier   --------#
@@ -823,30 +857,26 @@ def application(disp):
 
         elif platform.system() == 'Linux':
 
-            if shutil.which("xclip") is None:
-                Messagebox.show_error(
-                    "Le programme 'xclip' est requis pour copier le code QR "
-                    "dans le presse-papier sous Linux.\n\n"
-                    "Installez-le avec la commande :\n"
-                    "    sudo apt-get install xclip",
-                    "Programme manquant",
-                    parent=root,
-                )
+            image_path = str(image_path)
+            if linux_copie_indisponible:
                 return
 
-            image_path = QR_TEMP_PATH
             try:
-                subprocess.run(
-                    ["xclip", "-selection", "clipboard",
-                     "-t", "image/png", "-i", str(image_path)],
-                    check=True,
-                    timeout=5,
-                )
+                if outil_clip == "wl-copy":
+                    commande = ["wl-copy", "--type", "image/png"]
+                else:
+                    commande = ["xclip", "-selection", "clipboard", "-t", "image/png", "-i"]
+                with open(image_path, "rb") as image_file:
+                    subprocess.run(
+                        commande, stdin=image_file, check=True, timeout=5,
+                    )
+                print(f"Copie réussie avec {outil_clip}")
+                actu_icon_mem("png")
             except (subprocess.CalledProcessError, subprocess.TimeoutExpired,
-                    FileNotFoundError) as err:
+                    FileNotFoundError, OSError) as err:
                 Messagebox.show_error(
                     f"La copie du code QR dans le presse-papier a échoué :\n{err}",
-                    "Erreur xclip",
+                    f"Erreur {outil_clip or 'presse-papier'}",
                     parent=root,
                 )
 
@@ -1157,7 +1187,7 @@ def application(disp):
         if platform.system() == 'Linux':
             install_xclip = ttkb.Label(
                 frame_Image,
-                text="Sous Linux, installez \"xclip\" avant la première utilisation --> sudo apt-get install xclip",
+                text="Sous Wayland : sudo apt install wl-clipboard (wl-copy). Sous X11 : sudo apt install xclip.",
                 font=("Arial", 11),
                 bootstyle="warning",
             )
@@ -1800,6 +1830,13 @@ def application(disp):
 
             if platform.system() in ('Windows', 'Darwin'):
                 actu_icon_mem("png")
+            elif platform.system() == 'Linux':
+                try:
+                    targets = root.clipboard_get(type="TARGETS")
+                    if "image/png" in str(targets).lower():
+                        actu_icon_mem("png")
+                except tk.TclError:
+                    pass
 
     def periodic_scan_clipboard():
         nonlocal id_boucle
@@ -1833,6 +1870,155 @@ def application(disp):
         root.destroy()
 
     root.bind_all("<Control-q>", quit_application)
+
+    # En cas d'outil Linux absent, rendre toute action de l'interface
+    # indisponible. Les champs de saisie restent éditables (sans raccourcis
+    # applicatifs); fermeture par la croix de la fenêtre reste opérationnelle.
+    if linux_copie_indisponible:
+        def neutraliser_actions():
+            try:
+                if not root.winfo_exists():
+                    return
+            except tk.TclError:
+                # La fenêtre a pu être détruite entre deux callbacks Tk.
+                return
+            def parcourir(parent):
+                for widget in parent.winfo_children():
+                    # Les fenêtres séparées (notamment la boîte de dialogue
+                    # d'installation) ne font pas partie des commandes MAEL.
+                    if isinstance(widget, tk.Toplevel):
+                        continue
+                    classe = widget.winfo_class().lower()
+                    est_bouton = any(nom in classe for nom in
+                                     ("button", "menubutton", "checkbutton", "radiobutton"))
+                    try:
+                        a_bind_clic = bool(widget.bind("<Button-1>"))
+                    except tk.TclError:
+                        a_bind_clic = False
+                    if est_bouton or a_bind_clic:
+                        # Intercepter config/configure afin que les callbacks
+                        # ne puissent jamais réactiver un bouton verrouillé.
+                        if est_bouton and not getattr(widget, "_mael_locked", False):
+                            original_configure = widget.configure
+                            def configure_verrouille(cnf=None, _original=original_configure, **kwargs):
+                                if isinstance(cnf, dict):
+                                    cnf = dict(cnf)
+                                    if "state" in cnf:
+                                        cnf["state"] = "disabled"
+                                if "state" in kwargs:
+                                    kwargs["state"] = "disabled"
+                                return _original(cnf, **kwargs)
+                            widget.configure = configure_verrouille
+                            widget.config = configure_verrouille
+                            if hasattr(widget, "state"):
+                                original_state = widget.state
+                                def state_verrouille(statespec=None, _original=original_state):
+                                    if statespec is None:
+                                        return _original()
+                                    states = [statespec] if isinstance(statespec, str) else list(statespec)
+                                    states = [state for state in states if state != "!disabled"]
+                                    if "disabled" not in states:
+                                        states.append("disabled")
+                                    return _original(states)
+                                widget.state = state_verrouille
+                            widget._mael_locked = True
+                        if a_bind_clic and not est_bouton:
+                            try:
+                                widget.unbind("<Button-1>")
+                            except tk.TclError:
+                                pass
+                            if not getattr(widget, "_mael_click_locked", False):
+                                original_bind = widget.bind
+                                def bind_verrouille(sequence=None, func=None, add=None,
+                                                    _original=original_bind):
+                                    if sequence == "<Button-1>" and func is not None:
+                                        return None
+                                    return _original(sequence, func, add)
+                                widget.bind = bind_verrouille
+                                widget._mael_click_locked = True
+                        try:
+                            widget.configure(state="disabled")
+                        except (tk.TclError, TypeError):
+                            pass
+                    if isinstance(widget, tk.Menu):
+                        if not getattr(widget, "_mael_menu_locked", False):
+                            original_entryconfigure = widget.entryconfigure
+                            def entryconfigure_verrouille(index, cnf=None,
+                                                          _original=original_entryconfigure, **kwargs):
+                                if isinstance(cnf, dict):
+                                    cnf = dict(cnf)
+                                    cnf["state"] = "disabled"
+                                kwargs["state"] = "disabled"
+                                return _original(index, cnf, **kwargs)
+                            widget.entryconfigure = entryconfigure_verrouille
+                            widget.entryconfig = entryconfigure_verrouille
+                            widget._mael_menu_locked = True
+                        try:
+                            dernier = widget.index("end")
+                            if dernier is not None:
+                                for index in range(dernier + 1):
+                                    widget.entryconfigure(index, state="disabled")
+                        except tk.TclError:
+                            pass
+                    parcourir(widget)
+            parcourir(root)
+
+            # Les menus Tk ne sont pas toujours renvoyés par winfo_children();
+            # partir explicitement de la barre attachée à la fenêtre.
+            def neutraliser_menu(menu):
+                if getattr(menu, "_mael_menu_locked", False):
+                    # Les états peuvent avoir été retouchés par un callback.
+                    pass
+                else:
+                    original_entryconfigure = menu.entryconfigure
+                    def entryconfigure_verrouille(index, cnf=None,
+                                                  _original=original_entryconfigure, **kwargs):
+                        if isinstance(cnf, dict):
+                            cnf = dict(cnf)
+                            cnf["state"] = "disabled"
+                        kwargs["state"] = "disabled"
+                        return _original(index, cnf, **kwargs)
+                    menu.entryconfigure = entryconfigure_verrouille
+                    menu.entryconfig = entryconfigure_verrouille
+                    menu._mael_menu_locked = True
+                dernier = menu.index("end")
+                if dernier is None:
+                    return
+                for index in range(dernier + 1):
+                    try:
+                        if menu.type(index) == "cascade":
+                            sous_menu = menu.nametowidget(menu.entrycget(index, "menu"))
+                            neutraliser_menu(sous_menu)
+                        menu.entryconfigure(index, state="disabled")
+                    except tk.TclError:
+                        pass
+            try:
+                nom_menu = root.cget("menu")
+                if nom_menu:
+                    neutraliser_menu(root.nametowidget(nom_menu))
+            except tk.TclError:
+                pass
+
+            # La seule touche de commande globale est Ctrl+Q; désactiver sa
+            # commande sans toucher à la fermeture native de la fenêtre.
+            root.bind_all("<Control-q>", lambda event: "break")
+            root.after(250, neutraliser_actions)
+
+        neutraliser_actions()
+
+        if not _clip_alert_shown:
+            _clip_alert_shown = True
+            if _session_clip == "wayland":
+                message_install = "Wayland détecté, mais wl-copy est absent.\n\nInstallez-le avec :\n    sudo apt install wl-clipboard\n\nPuis relancez MAEL Gen."
+            elif _session_clip == "x11":
+                message_install = "X11 détecté, mais xclip est absent.\n\nInstallez-le avec :\n    sudo apt install xclip\n\nPuis relancez MAEL Gen."
+            else:
+                message_install = ("Session graphique Linux inconnue : aucun outil de presse-papier adapté n'a été détecté.\n\n"
+                                  "Wayland : sudo apt install wl-clipboard\n"
+                                  "X11 : sudo apt install xclip\n\nPuis relancez MAEL Gen.")
+            root.after(200, lambda: Messagebox.show_error(
+                message_install, "Outil presse-papier Linux manquant", parent=root
+            ))
 
     ###### BOUCLE PRINCIPALE DE TKinter ######
 
